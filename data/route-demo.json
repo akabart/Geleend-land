@@ -1,0 +1,51 @@
+{
+  "naam": "Demo (alleen simulatie)",
+  "standaardStraal": 35,
+  "punten": [
+    {
+      "id": 1,
+      "naam": "Komen",
+      "lat": 52.6385,
+      "lng": 5.7718,
+      "straal": 35,
+      "zoek": "demopunt 1",
+      "hint": ""
+    },
+    {
+      "id": 2,
+      "naam": "Gaan",
+      "lat": 52.63715,
+      "lng": 5.7725,
+      "straal": 35,
+      "zoek": "demopunt 2",
+      "hint": ""
+    },
+    {
+      "id": 3,
+      "naam": "Land kwijt",
+      "lat": 52.6358,
+      "lng": 5.7732,
+      "straal": 35,
+      "zoek": "demopunt 3",
+      "hint": ""
+    },
+    {
+      "id": 4,
+      "naam": "Gaan (1859)",
+      "lat": 52.63445,
+      "lng": 5.7725,
+      "straal": 35,
+      "zoek": "demopunt 4",
+      "hint": ""
+    },
+    {
+      "id": 5,
+      "naam": "Blijven",
+      "lat": 52.6331,
+      "lng": 5.7718,
+      "straal": 35,
+      "zoek": "demopunt 5",
+      "hint": ""
+    }
+  ]
+}

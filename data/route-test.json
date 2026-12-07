@@ -1,0 +1,51 @@
+{
+  "naam": "Testroute (droge test)",
+  "standaardStraal": 35,
+  "punten": [
+    {
+      "id": 1,
+      "naam": "Komen",
+      "lat": null,
+      "lng": null,
+      "straal": 35,
+      "zoek": "",
+      "hint": ""
+    },
+    {
+      "id": 2,
+      "naam": "Gaan",
+      "lat": null,
+      "lng": null,
+      "straal": 35,
+      "zoek": "",
+      "hint": ""
+    },
+    {
+      "id": 3,
+      "naam": "Land kwijt",
+      "lat": null,
+      "lng": null,
+      "straal": 35,
+      "zoek": "",
+      "hint": ""
+    },
+    {
+      "id": 4,
+      "naam": "Gaan (1859)",
+      "lat": null,
+      "lng": null,
+      "straal": 35,
+      "zoek": "",
+      "hint": ""
+    },
+    {
+      "id": 5,
+      "naam": "Blijven",
+      "lat": null,
+      "lng": null,
+      "straal": 35,
+      "zoek": "",
+      "hint": ""
+    }
+  ]
+}

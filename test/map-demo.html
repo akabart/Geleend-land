@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kaart-demo</title>
+<link rel="stylesheet" href="../css/tokens.css">
+<style>body{margin:0;font-family:var(--font);padding:var(--page-margin)}p{font-size:var(--type-small-size);color:var(--ink-muted)}</style>
+</head><body>
+<div id="host"></div><p id="info"></p>
+<script type="module">
+import { createMap } from '../js/map.js';
+const q = new URLSearchParams(location.search);
+const route = await (await fetch('../data/route-demo.json')).json();
+const map = createMap(route, { onTap: (lat, lng) => { document.getElementById('info').textContent = `Tik: ${lat.toFixed(5)}, ${lng.toFixed(5)}`; map.setPosition(lat, lng, 15); } });
+document.getElementById('host').appendChild(map.el);
+map.setCurrent(Number(q.get('current') ?? 2));
+const pos = (q.get('pos') ?? '52.6366,5.7728').split(',').map(Number);
+map.setPosition(pos[0], pos[1], Number(q.get('acc') ?? 20));
+</script></body></html>
