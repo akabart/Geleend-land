@@ -1,0 +1,176 @@
+{
+  "_uitleg": "Voorbeeld van het schema (docs/contracten.md, fase 2) met punt 4. Teksten tussen [ ] moeten uit het opdrachtendocument komen; de rest is letterlijk uit docs/midfi-teksten.md. Velden die met _ beginnen negeert de app.",
+  "versie": 1,
+  "punten": [
+    {
+      "id": 4,
+      "status": "concept",
+      "thema": "Gaan",
+      "periode": "1859",
+      "lopen": {
+        "titel": "Naar de terp ten zuiden van de Middelbuurt",
+        "zoek": "de verhoging van de terp",
+        "noot": null
+      },
+      "verhaal": {
+        "titel": "Hier zit geen toekomst",
+        "alineas": [
+          "Rond 1800 is Schokland een smalle strook veen in de Zuiderzee. De mensen wonen op terpen aan de oostkant, uit de westenwind. Het eiland overstroomt vaak en wordt steeds kleiner.",
+          "Boeren lukt niet meer: het land is te nat. Dus wordt er gevist, met kleine, oude schuiten. Maar er zit weinig vis in de Zuiderzee. Elke winter is er honger.",
+          "In 1825 raast een zware stormvloed over het eiland. Huizen en kerken worden vernield. In 1859 besluit de regering dat het eiland ontruimd wordt. Waarom eigenlijk?"
+        ],
+        "audio": { "label": "[label audiobalk]", "bestand": null, "duur": null }
+      },
+      "dossier": {
+        "eyebrow": "Opdracht · het dossier",
+        "titel": "Waarom moesten de Schokkers weg?",
+        "intro": "Vier stukken uit het archief. Ze spreken elkaar deels tegen. Lees ze en koppel daarna elk stuk aan een reden."
+      },
+      "bewijsstukken": [
+        {
+          "id": "A",
+          "kort": "Kaart en brief, 1825",
+          "titel": "De storm van februari 1825",
+          "type": "kaart",
+          "afbeelding": { "src": "assets/bewijs/[bestandsnaam].jpg", "alt": "[beschrijving van de kaart]" },
+          "bijschrift": "“Kaart der doorbraken en overstroming van Overysel en Gelderland op den 4 feb.y 1825.” De rode lijn: dijken die niet alleen doorgebroken zijn, maar geheel weggespoeld.",
+          "bron": "Universiteitsbibliotheek Utrecht, Bijzondere Collecties.",
+          "inhoud": [
+            {
+              "kop": "Brief van de burgemeester, februari 1825",
+              "citaat": "… niet meer dan zeven huizen bewoonbaar.",
+              "noot": "Genoemd door Eva Vriend in Het eiland van Anna (2024). Een scan van de brief is nog niet gevonden (B9)."
+            }
+          ]
+        },
+        {
+          "id": "B",
+          "kort": "Bevolkingslijst",
+          "titel": "Bevolkingslijst van Schokland",
+          "type": "lijst",
+          "afbeelding": null,
+          "bijschrift": null,
+          "bron": "Bron: burgerlijke stand van Schokland. Het Flevolands Archief, archief 0709.",
+          "inhoud": [
+            { "kop": "Wat erin staat", "tekst": "Bij bijna iedereen staat als beroep:", "citaat": "visscher" }
+          ]
+        },
+        {
+          "id": "C",
+          "kort": "Rapport van Ortt, 1857",
+          "titel": "Rapport van waterstaatsingenieur Jacob Ortt",
+          "type": "rapport",
+          "afbeelding": null,
+          "bijschrift": null,
+          "bron": "Genoemd in De Groene Amsterdammer, “Weerloos in de wind”.",
+          "inhoud": [
+            { "kop": "Wat erin staat", "tekst": "[Citaat uit het rapport volgt. Het origineel is nog niet gevonden: vraag B11 aan Henk.]" }
+          ]
+        },
+        {
+          "id": "D",
+          "kort": "Ontruimingswet, 1858",
+          "titel": "Toelichting bij de ontruimingswet",
+          "type": "wet",
+          "afbeelding": null,
+          "bijschrift": null,
+          "bron": "Bron: Kamerstuk Tweede Kamer 1858–1859, nr. IX (Memorie van Toelichting).",
+          "inhoud": [
+            {
+              "kop": "Wat minister Van Tets schrijft",
+              "lijst": [
+                "De visserij levert al jaren geen bestaan meer op.",
+                "De grond levert niets op.",
+                "Het eiland ligt maar 50 duim boven zee en overstroomt.",
+                "Emmeloord en Ens tellen samen 588 inwoners.",
+                "Het Rijk geeft elk jaar f 8.820 uit aan het eiland.",
+                "De ontruiming kost f 140.000."
+              ]
+            }
+          ]
+        }
+      ],
+      "opdracht": {
+        "status": "concept",
+        "stappen": [
+          {
+            "id": "4-1",
+            "type": "koppelen",
+            "vraag": "Welke reden laat elk stuk zien?",
+            "instructie": "Koppel elk stuk aan een reden. Je kunt de stukken altijd opnieuw openen.",
+            "items": [
+              { "id": "A", "tekst": "A · Kaart en brief, 1825", "fout": "[Lees de kaart en de brief nog eens.]" },
+              { "id": "B", "tekst": "B · Bevolkingslijst", "fout": "[Lees de bevolkingslijst nog eens.]" },
+              { "id": "C", "tekst": "C · Rapport van Ortt, 1857", "vraag": "Welke reden laat het rapport van Ortt zien?", "fout": "Lees het rapport van Ortt nog eens." },
+              { "id": "D", "tekst": "D · Ontruimingswet, 1858", "fout": "[Lees de ontruimingswet nog eens.]" }
+            ],
+            "kolommen": [
+              {
+                "id": "reden",
+                "vraag": "Welke reden laat {item} zien?",
+                "labels": [
+                  { "id": "r1", "tekst": "[reden 1 uit opdrachtendocument]" },
+                  { "id": "r2", "tekst": "[reden 2]" },
+                  { "id": "r3", "tekst": "[reden 3]" },
+                  { "id": "r4", "tekst": "[reden 4]" }
+                ]
+              }
+            ],
+            "juist": { "A": ["r1"], "B": ["r2"], "C": ["r3"], "D": ["r4"] },
+            "hints": [],
+            "feedback": { "goed": "[optioneel]", "fout": null }
+          },
+          {
+            "id": "4-2",
+            "type": "keuze",
+            "vraag": "Wat was dé reden voor het vertrek?",
+            "instructie": "Weeg de stukken tegen elkaar af, zoals een historicus.",
+            "opties": [
+              { "id": "A", "tekst": "[optie A]", "fout": null },
+              { "id": "B", "tekst": "[optie B]", "fout": null },
+              { "id": "C", "tekst": "[optie C]", "fout": null },
+              { "id": "D", "tekst": "Een opeenstapeling", "fout": null }
+            ],
+            "juist": "D",
+            "hints": [
+              "Na de storm van 1825 bleven de Schokkers nog 34 jaar op het eiland.",
+              "[hint 2]"
+            ],
+            "feedback": {
+              "goed": null,
+              "fout": "Kies opnieuw, kijk terug in het dossier of neem een hint."
+            }
+          }
+        ],
+        "antwoord": {
+          "label": "Antwoord: D",
+          "titel": "Een opeenstapeling",
+          "tekst": "De storm van 1825 was een zware klap, maar daarna bleven de Schokkers nog 34 jaar. Het bestaan werd langzaam onmogelijk, en de regering vond het goedkoper als de bewoners vertrokken.",
+          "onthulling": {
+            "id": "besluit-1859",
+            "kort": "Het besluit, 1859",
+            "titel": "Het besluit, 1 maart 1859",
+            "type": "publicatie",
+            "afbeelding": { "src": "assets/bewijs/[bestandsnaam].jpg", "alt": "[beschrijving van de publicatie]" },
+            "bijschrift": "Publicatie van de burgemeester van Schokland.",
+            "bron": "Afbeelding via Schokland door de eeuwen heen. Transcriptie: eigen lezing.",
+            "inhoud": [
+              {
+                "kop": "Transcriptie",
+                "tekst": "De Burgemeester der gemeente Schokland maakt bij deze aan de ingezetene der gemeente bekend dat op heden den 1 Maart 1859 bij hem is ontvangen eene missive van Z.E. den Commissaris des Konings in de Provincie Overijssel inhoudende dat door de Minister van Binnenlandsche zaken de ontvolking van het eiland Schokland is goedgekeurd met bepaling dat binnen vier maanden na de dagteekening dezes alle eigendommen moeten zijn afgebroken en weggevoerd."
+              }
+            ]
+          },
+          "brug": "Binnen vier maanden moest alles weg. Wat betekent dit voor nu?"
+        }
+      },
+      "naarNu": {
+        "kop": "Stel dat jouw woonplek over vijftig jaar niet meer veilig is.",
+        "vraag": "Wanneer wil je dat er besloten wordt: nu al, of pas als het niet anders kan?",
+        "tekst": null,
+        "invoer": "geen",
+        "keuzes": null
+      }
+    }
+  ]
+}

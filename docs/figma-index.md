@@ -72,3 +72,9 @@ Gebruik `get_design_context` per node; niet de hele pagina ophalen (te groot).
 - `114:2201` M.2 Eindvraagstuk stap 1
 - `114:2323` M.3 Eindvraagstuk stap 2
 - `114:2390` M.4 Antwoord
+
+## Componenten (style guide)
+Pagina `2:2` bevat alleen Iconen (`2:3`), Logo (`2:82`), Pijlcirkel (`3:14`), Knop (`3:55`), Label (`3:60`), Filterpil (`3:65`). Optie, Keuzeveld, Bewijsstuk, Audio, Fotovak, Vondstkaart staan als lokale componenten in de midfi (fileKey `b6v1Mx8cycjvBtwUS1iiI7`):
+- `2:124` Audio, `2:173` Fotovak, `2:153` Optie (`2:133` standaard, `2:147` fout), `20:471` Keuzeveld (`20:455` leeg, `20:459` gekozen), `2:172` Bewijsstuk, `111:798` Vondstkaart
+- Signaalbalk "Goed" = node `7:235` in scherm `7:224`; feedbackblok fout/hint = `22:789` in `22:724`; blad = `22:623` in `22:598`
+- Style guide: Knop `2:67` (varianten `3:15`…`3:50`), Pijlcirkel `2:55`, Label `2:41`

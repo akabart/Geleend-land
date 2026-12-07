@@ -4,6 +4,8 @@ import { loadRoute } from './route.js';
 import { loadStrings, t } from './strings.js';
 import { log } from './log.js';
 import * as geo from './geo.js';
+import { createEngine } from './engine.js';
+import { checks } from './tasks/index.js';
 
 const progressEl = document.getElementById('progress');
 const barEl = document.getElementById('action-bar');
@@ -37,6 +39,7 @@ export function showScreen(el) {
 
 // ── Toestand fase 1 ─────────────────────────────────────────
 let route = null;
+let engine = null;
 let target = 0;
 let deniedSeen = false;           // na het denied-scherm niet opnieuw doorsturen
 let wakeLock = null;
@@ -81,6 +84,7 @@ const app = {
 };
 
 // ── Schermwissel ────────────────────────────────────────────
+const PROGRESS_SCREENS = new Set(['walk', 'arrived', 'story', 'dossier', 'evidence', 'task', 'answer', 'now']);
 let currentName = null;
 let goToken = 0;
 
@@ -95,12 +99,12 @@ export async function go(name, params = {}) {
   }
   if (token !== goToken) return;
   currentName = name;
-  if (route && (name === 'walk' || name === 'arrived')) setProgress(target + 1, route.punten.length);
+  if (route && PROGRESS_SCREENS.has(name)) setProgress(target + 1, route.punten.length);
   else setProgress(null);
   setAction(null);
   // Eerst het event: het vorige scherm ruimt zijn listeners op (AbortController), daarna bouwt het nieuwe.
   window.dispatchEvent(new CustomEvent('screen:change', { detail: { name } }));
-  const ctx = { route, geo, app, config, params, go };
+  const ctx = { route, geo, app, config, params, go, engine };
   showScreen(mod.render(ctx));
 }
 export const currentScreen = () => currentName;
@@ -121,7 +125,7 @@ function showError(msg) {
 // ── Opstart ─────────────────────────────────────────────────
 async function boot() {
   try {
-    await loadStrings();
+    await loadStrings('data/content.json');
   } catch {
     return showError('De teksten kunnen niet worden geladen.');
   }
@@ -130,11 +134,19 @@ async function boot() {
   } catch (e) {
     return showError(t('fout.route', { fout: e.message }));
   }
+  try {
+    const res = await fetch(new URL('../data/punten.json', import.meta.url), { cache: 'no-cache' });
+    if (!res.ok) throw new Error('punten.json ontbreekt');
+    engine = createEngine({ punten: await res.json(), checks });
+  } catch (e) {
+    console.error('Inhoud niet geladen; punten werken als in fase 1', e);
+    engine = createEngine({ punten: [], checks });
+  }
   log.init(config);
   geo.init(route, config);
   geo.setTarget(0);
   if (isDebug()) {
-    try { (await import('./debug.js')).initDebug({ route, geo, app, config, log, go }); }
+    try { (await import('./debug.js')).initDebug({ route, geo, app, config, log, go, engine }); }
     catch (e) { console.error('Testmodus niet geladen', e); }
   }
   go('start');

@@ -1,0 +1,1097 @@
+{
+  "versie": 1,
+  "punten": [
+    {
+      "id": 1,
+      "status": "concept",
+      "thema": "Komen",
+      "periode": "vanaf ±4500 v.Chr.",
+      "lopen": {
+        "titel": "Begin in het museum",
+        "zoek": "de prehistorische fuik",
+        "noot": "Je staat er al"
+      },
+      "verhaal": {
+        "titel": "Een plek om te blijven",
+        "alineas": [
+          "Stel je voor: geen polder, geen dijk, geen zee. Na de laatste ijstijd is dit een moeras vol rivieren. Een oude tak van de IJssel stroomt hier langs.",
+          "Rond 4500 voor Christus komen hier mensen wonen. Archeologen vonden hun sporen terug: vuursteen, aardewerk en resten van fuiken.",
+          "Maar waar woonden ze precies, in dit natte land? En waarom juist daar?"
+        ],
+        "audio": {
+          "label": "[ontbreekt: label audiobalk]",
+          "bestand": null,
+          "duur": null
+        }
+      },
+      "dossier": null,
+      "bewijsstukken": [
+        {
+          "id": "A",
+          "kort": "Vondstkaart",
+          "titel": "Wat archeologen vonden",
+          "type": "kaart",
+          "afbeelding": null,
+          "_afbeeldingNaam": "p1-vondstkaart.png",
+          "_afbeeldingAlt": "Vereenvoudigde opgravingstekening met hoogtelijnen, de oude rivierloop en symbolen voor vondsten (naar Ten Anscher e.a. 2021 en de paleogeografische kaart van 3850 v.Chr.)",
+          "bijschrift": null,
+          "bron": "Vereenvoudigd naar Ten Anscher e.a. (2021) en de paleogeografische kaart van 3850 v.Chr. (RCE). Natekenen nog te bevestigen (B1).",
+          "inhoud": [
+            {
+              "kop": "Zo lees je de tekening",
+              "lijst": [
+                "Lijnen rond een plek zijn hoogtelijnen: hoe meer lijnen, hoe hoger.",
+                "Blauw is de oude rivierloop.",
+                "● zijn bewoningssporen, zoals vuursteen en aardewerk.",
+                "▲ zijn resten van fuiken."
+              ]
+            }
+          ]
+        }
+      ],
+      "opdracht": {
+        "status": "concept",
+        "stappen": [
+          {
+            "id": "1-1",
+            "type": "aantikken",
+            "vraag": "Waar stonden de huizen?",
+            "instructie": "Tik op de tekening waar de mensen woonden.",
+            "afbeelding": null,
+            "_afbeeldingNaam": "p1-vondstkaart-tikken.png",
+            "zones": [
+              {
+                "id": "B",
+                "label": "[ontbreekt: tikzones]",
+                "x": null,
+                "y": null,
+                "w": null,
+                "h": null
+              }
+            ],
+            "_zones": "[ontbreekt: tikzones]",
+            "n": 1,
+            "juist": [
+              "B"
+            ],
+            "hints": [],
+            "feedback": {
+              "goed": null,
+              "fout": null
+            }
+          },
+          {
+            "id": "1-2",
+            "type": "kiesN",
+            "vraag": "Waarom juist daar?",
+            "instructie": "Kies er twee.",
+            "opties": [
+              {
+                "id": "a",
+                "tekst": "Hoog en droog"
+              },
+              {
+                "id": "b",
+                "tekst": "Dicht bij vis en drinkwater"
+              },
+              {
+                "id": "c",
+                "tekst": "Ver van het water"
+              },
+              {
+                "id": "d",
+                "tekst": "Beschut door bos"
+              }
+            ],
+            "n": 2,
+            "juist": [
+              "a",
+              "b"
+            ],
+            "hints": [],
+            "feedback": {
+              "goed": null,
+              "fout": null
+            }
+          }
+        ],
+        "antwoord": {
+          "label": "Antwoord",
+          "titel": "Hoog en droog, aan het water",
+          "tekst": "Op de hoge plek, waar de bewoningssporen liggen; de fuiken liggen in het water ernaast. De redenen: hoog en droog, en dicht bij vis en drinkwater.",
+          "onthulling": {
+            "id": "duin",
+            "kort": "Waar dat duin nu ligt",
+            "titel": "Waar dat duin nu ligt",
+            "type": "kaart",
+            "afbeelding": null,
+            "_afbeeldingNaam": "p1-kaart-3850.png",
+            "_afbeeldingAlt": "Paleogeografische kaart 3850 v.Chr. (RCE) met de omtrek van het eiland: rivierduin op de Zuidpunt, keileem dwars door het midden",
+            "bijschrift": "Alleen onder aan het eiland lag een rivierduin, langs een oude tak van de IJssel. Het duin is niet meer te zien: het ligt onder veen en klei.",
+            "bron": "Kaart: RCE, eigen bewerking.",
+            "inhoud": [
+              {
+                "tekst": "Paleogeografische kaart 3850 v.Chr. (RCE) over de kadastrale minuutplans 1811–1832. Grijze lijn = omtrek van het eiland, geel = rivierduin, oranje = keileem, lichtblauw = rivier, bruin = veen."
+              }
+            ]
+          },
+          "brug": "Het water was de reden om hier te komen. Wat gebeurt er als dat water stijgt?"
+        }
+      },
+      "naarNu": {
+        "kop": "Ook nu wonen veel mensen dicht bij het water, omdat het er goed wonen is.",
+        "vraag": "Waarom woon jij waar je woont?",
+        "tekst": null,
+        "invoer": "geen",
+        "keuzes": null
+      },
+      "_bronnen": [
+        {
+          "bron": "Ten Anscher e.a. (2021), Resurfacing the submerged past",
+          "laatZien": "Opgravingsgegevens van P14 en de omgeving van Schokland en Urk, 5000–1250 v.Chr."
+        },
+        {
+          "bron": "RCE, Paleogeografische kaarten",
+          "laatZien": "Het landschap rond 3850 v.Chr.: rivieren, veen en hogere zandgronden"
+        },
+        {
+          "bron": "De Boer (RAAP) (2014), Zuidelijk rivierduincomplex Schokland",
+          "laatZien": "Booronderzoek naar het rivierduin op de Zuidpunt"
+        },
+        {
+          "bron": "Van Balen (2008), De ondergrond van Schokland",
+          "laatZien": "Bewerkt vuursteen op het rivierduin aan de Zuidpunt"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "status": "concept",
+      "thema": "Gaan",
+      "periode": "±1000 v.Chr.",
+      "lopen": {
+        "titel": "Naar de rand van het eiland",
+        "zoek": "het hoogteverschil met de polder",
+        "noot": null
+      },
+      "verhaal": {
+        "titel": "Het duin raakt leeg",
+        "alineas": [
+          "Duizenden jaren wonen hier mensen op het duin, in een landschap van rivieren en moeras. Generatie na generatie.",
+          "Maar langzaam verandert er iets. Rond 1000 voor Christus woont hier niemand meer.",
+          "Daarna is het hier lang stil. Wat dreef hen weg? Het antwoord zit in de grond onder je voeten."
+        ],
+        "audio": {
+          "label": "[ontbreekt: label audiobalk]",
+          "bestand": null,
+          "duur": null
+        }
+      },
+      "dossier": null,
+      "bewijsstukken": [
+        {
+          "id": "A",
+          "kort": "Bodemprofiel",
+          "titel": "De lagen in de grond",
+          "type": "profiel",
+          "afbeelding": null,
+          "_afbeeldingNaam": "p2-bodemprofiel.png",
+          "_afbeeldingAlt": "Bodemprofiel met drie lagen: zand onderaan, veen daarboven, klei bovenaan (naar Van Balen 2008, afb. 4)",
+          "bijschrift": null,
+          "bron": "Naar Van Balen (2008), afb. 4. Foto: Museum Schokland, uit Laban & Kloosterman (2017), afb. 12 (B5).",
+          "inhoud": [
+            {
+              "kop": "Zo lees je het profiel",
+              "lijst": [
+                "Elke laag is een landschap van vroeger.",
+                "Lees van onder naar boven: de onderste laag is het oudst."
+              ]
+            }
+          ]
+        }
+      ],
+      "opdracht": {
+        "status": "concept",
+        "stappen": [
+          {
+            "id": "2-1",
+            "type": "koppelen",
+            "vraag": "Wat was het landschap per laag?",
+            "instructie": "Zet bij elke laag wat het landschap toen was. Begin onderaan: dat is het oudst.",
+            "items": [
+              {
+                "id": "laag1",
+                "tekst": "Laag 1 · zand (onderaan)"
+              },
+              {
+                "id": "laag2",
+                "tekst": "Laag 2 · veen"
+              },
+              {
+                "id": "laag3",
+                "tekst": "Laag 3 · klei (bovenaan)"
+              }
+            ],
+            "kolommen": [
+              {
+                "id": "landschap",
+                "labels": [
+                  {
+                    "id": "droog",
+                    "tekst": "Droog land om te wonen"
+                  },
+                  {
+                    "id": "moeras",
+                    "tekst": "Nat moeras"
+                  },
+                  {
+                    "id": "zee",
+                    "tekst": "Zee"
+                  }
+                ]
+              }
+            ],
+            "juist": {
+              "laag1": [
+                "droog"
+              ],
+              "laag2": [
+                "moeras"
+              ],
+              "laag3": [
+                "zee"
+              ]
+            },
+            "hints": [],
+            "feedback": {
+              "goed": null,
+              "fout": null
+            }
+          },
+          {
+            "id": "2-2",
+            "type": "keuze",
+            "vraag": "Wat dreef de mensen weg?",
+            "instructie": "Kijk naar de volgorde van de lagen.",
+            "opties": [
+              {
+                "id": "A",
+                "tekst": "Een grote stormvloed"
+              },
+              {
+                "id": "B",
+                "tekst": "Het land werd langzaam te nat, en veel later kwam de zee"
+              },
+              {
+                "id": "C",
+                "tekst": "De rivier verlegde zijn loop"
+              }
+            ],
+            "juist": "B",
+            "hints": [],
+            "feedback": {
+              "goed": null,
+              "fout": null
+            }
+          }
+        ],
+        "antwoord": {
+          "label": "Antwoord",
+          "titel": "Geen ramp, maar langzaam te nat",
+          "tekst": "Zand is droog land, veen is moeras, klei is zee. Dus B: geen ramp, maar een landschap dat over vele generaties natter werd.",
+          "onthulling": {
+            "id": "slootprofiel",
+            "kort": "Het slootprofiel",
+            "titel": "Het slootprofiel op de Zuidpunt",
+            "type": "foto",
+            "afbeelding": null,
+            "_afbeeldingNaam": "p2-slootprofiel.jpg",
+            "_afbeeldingAlt": "Slootprofiel op de Zuidpunt van Schokland: zand van het rivierduin, een zwarte veenlaag en grijze zeeklei",
+            "bijschrift": "Wit uitgeloogd zand, veen, zeeklei.",
+            "bron": "Foto: Museum Schokland, uit Laban & Kloosterman (2017), Fietsen rond Schokland, afb. 12.",
+            "inhoud": []
+          },
+          "brug": "Het land werd te nat om te wonen. Wanneer komen er weer mensen?"
+        }
+      },
+      "naarNu": {
+        "kop": "Toen kon niemand er iets aan doen.",
+        "vraag": "Nu kennen we de oorzaak: onze eigen uitstoot. Hoeveel de zee stijgt, hangt daarom ook van ons af.",
+        "tekst": "KNMI: tot 2100 stijgt de zee 26–73 cm bij lage uitstoot en 59–124 cm bij hoge uitstoot.",
+        "invoer": "geen",
+        "keuzes": null
+      },
+      "_bronnen": [
+        {
+          "bron": "Laban & Kloosterman (2017), Fietsen rond Schokland, afb. 12",
+          "laatZien": "Foto van het slootprofiel op de Zuidpunt"
+        },
+        {
+          "bron": "Van Balen (2008), De ondergrond van Schokland, afb. 4",
+          "laatZien": "Doorsnede van het rivierduin op de Zuidpunt: zand met een oude bodem, veen, Zuiderzeeklei"
+        },
+        {
+          "bron": "Van den Biggelaar e.a. (2014), Storms in a lagoon",
+          "laatZien": "Boringen dwars door Schokland: zand, veen en klei, met de ouderdom van de lagen"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "status": "concept",
+      "thema": "Terugkomen",
+      "periode": "±1000–1450",
+      "lopen": {
+        "titel": "Naar het middeleeuwse dijkje",
+        "zoek": "een donkere lijn in het land",
+        "noot": "In de winter zie je het dijkje niet"
+      },
+      "verhaal": {
+        "titel": "Terug naar het veen",
+        "alineas": [
+          "Rond het jaar 1000 komen er weer mensen, uit Friesland en Overijssel. Ze willen het veen in gebruik nemen om op te boeren.",
+          "Ze bouwen boerderijen, dorpen en kerken. Rond 1100 is hier een groot veengebied met bewoning.",
+          "Maar rond 1450 is van al dat land nog maar één smalle strook over. Schokland is een eiland geworden. Wat is er gebeurd?"
+        ],
+        "audio": {
+          "label": "[ontbreekt: label audiobalk]",
+          "bestand": null,
+          "duur": null
+        }
+      },
+      "dossier": null,
+      "bewijsstukken": [
+        {
+          "id": "A",
+          "kort": "Kaarten 1100 en 1400",
+          "titel": "Hetzelfde gebied, 300 jaar later",
+          "type": "kaart",
+          "afbeelding": null,
+          "bijschrift": null,
+          "bron": "Van Popta, Cohen, Vos & Spek (2020), fig. 8 en 9.",
+          "inhoud": [
+            {
+              "kop": "Kaart A",
+              "bijschrift": "Kaart A: het landschap rond 1100.",
+              "_afbeeldingNaam": "p3-kaart-1100.png",
+              "_afbeeldingAlt": "Reconstructie van de noordoostelijke Zuiderzee rond 1100: groot veengebied met bewoning rond Schokland"
+            },
+            {
+              "kop": "Kaart B",
+              "bijschrift": "Kaart B: het landschap rond 1400.",
+              "_afbeeldingNaam": "p3-kaart-1400.png",
+              "_afbeeldingAlt": "Reconstructie van de noordoostelijke Zuiderzee rond 1400: van het veengebied is alleen een smalle strook over met Emmeloord, Middelbuurt, Zuiderbuurt en Zuidert"
+            },
+            {
+              "kop": "Vergelijk de kaarten",
+              "lijst": [
+                "Zoek op allebei de kaarten het gebied rond het latere Schokland.",
+                "Wat is er over van het land, en waar is water gekomen?"
+              ]
+            }
+          ]
+        }
+      ],
+      "opdracht": {
+        "status": "concept",
+        "stappen": [
+          {
+            "id": "3-1",
+            "type": "kiesN",
+            "vraag": "Wat is er tussen de kaarten veranderd?",
+            "instructie": "Kies er twee.",
+            "opties": [
+              {
+                "id": "a",
+                "tekst": "Het veen is gezakt"
+              },
+              {
+                "id": "b",
+                "tekst": "Het water is gestegen"
+              },
+              {
+                "id": "c",
+                "tekst": "Het veen is gegroeid"
+              },
+              {
+                "id": "d",
+                "tekst": "Eén storm in één nacht"
+              }
+            ],
+            "n": 2,
+            "juist": [
+              "a",
+              "b"
+            ],
+            "hints": [],
+            "feedback": {
+              "goed": null,
+              "fout": null
+            }
+          },
+          {
+            "id": "3-2",
+            "type": "keuze",
+            "vraag": "Wat deden de bewoners zelf, waardoor hun land zakte?",
+            "instructie": "Kies er één.",
+            "opties": [
+              {
+                "id": "A",
+                "tekst": "Sloten graven om het veen droog te maken"
+              },
+              {
+                "id": "B",
+                "tekst": "Dijken bouwen"
+              },
+              {
+                "id": "C",
+                "tekst": "Terpen opwerpen"
+              }
+            ],
+            "juist": "A",
+            "hints": [],
+            "feedback": {
+              "goed": null,
+              "fout": null
+            }
+          }
+        ],
+        "antwoord": {
+          "label": "Antwoord",
+          "titel": "Ze hielpen zelf mee",
+          "tekst": "Het veen is gezakt en het water is gestegen. De bewoners groeven sloten om het veen droog te krijgen, en droog veen klinkt in. Herhaalde stormen sloegen daarna het lage land weg. Dijken en terpen waren hun verdediging, niet de oorzaak.",
+          "onthulling": {
+            "id": "terpen-dijken",
+            "kort": "Terpen en dijken",
+            "titel": "Terpen en dijken",
+            "type": "kaart",
+            "afbeelding": null,
+            "_afbeeldingNaam": "p3-landschapskaart-terpen.png",
+            "_afbeeldingAlt": "Archeologische landschapskaart van laatmiddeleeuws Schokland: tientallen kleine terpen en dijken op een luchtfoto",
+            "bijschrift": "Laatmiddeleeuws Schokland met tientallen terpen en dijken. De bewoners verdedigden zich, en toch verdween het land.",
+            "bron": "Van Popta e.a. (2020), fig. 5.",
+            "inhoud": []
+          },
+          "brug": "Zo werd Schokland een eiland: een smalle strook in een grote zee."
+        }
+      },
+      "naarNu": {
+        "kop": "Zij wisten het niet. Wij wel.",
+        "vraag": "In de Nederlandse veenweidegebieden zakt de bodem nu gemiddeld zo’n 1 centimeter per jaar, door hetzelfde ontwateren.",
+        "tekst": null,
+        "invoer": "geen",
+        "keuzes": null
+      },
+      "_bronnen": [
+        {
+          "bron": "Van Popta, Cohen, Vos & Spek (2020), Reconstructing eroded medieval landscapes of the Noordoostpolder",
+          "laatZien": "Landschapskaarten rond 1100 en 1400; bodemdaling door veenontginning vanaf de 10e eeuw; landverlies door herhaalde stormen"
+        },
+        {
+          "bron": "Van den Biggelaar e.a. (2014), Storms in a lagoon, afb. 5",
+          "laatZien": "Hoe Schokland sinds 800 n.Chr. kromp"
+        },
+        {
+          "bron": "Van Balen (2008), De ondergrond van Schokland, afb. 8",
+          "laatZien": "Een gefossiliseerde veendijk onder de Zuiderzee-afzettingen"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "status": "concept",
+      "thema": "Gaan",
+      "periode": "1859",
+      "lopen": {
+        "titel": "Naar de terp ten zuiden van de Middelbuurt",
+        "zoek": "de verhoging van de terp",
+        "noot": null
+      },
+      "verhaal": {
+        "titel": "Hier zit geen toekomst",
+        "alineas": [
+          "Rond 1800 is Schokland een smalle strook veen in de Zuiderzee. De mensen wonen op terpen aan de oostkant, uit de westenwind. Het eiland overstroomt vaak en wordt steeds kleiner.",
+          "Boeren lukt niet meer: het land is te nat. Dus wordt er gevist, met kleine, oude schuiten. Maar er zit weinig vis in de Zuiderzee. Elke winter is er honger.",
+          "In 1825 raast een zware stormvloed over het eiland. Huizen en kerken worden vernield. In 1859 besluit de regering dat het eiland ontruimd wordt. Waarom eigenlijk?"
+        ],
+        "audio": {
+          "label": "[ontbreekt: label audiobalk]",
+          "bestand": null,
+          "duur": null
+        }
+      },
+      "dossier": {
+        "eyebrow": "Opdracht · het dossier",
+        "titel": "Waarom moesten de Schokkers weg?",
+        "intro": "Vier stukken uit het archief. Ze spreken elkaar deels tegen. Lees ze en koppel daarna elk stuk aan een reden."
+      },
+      "bewijsstukken": [
+        {
+          "id": "A",
+          "kort": "Kaart en brief, 1825",
+          "titel": "De storm van februari 1825",
+          "type": "kaart",
+          "afbeelding": null,
+          "bijschrift": "“Kaart der doorbraken en overstroming van Overysel en Gelderland op den 4 feb.y 1825.” De rode lijn: dijken die niet alleen doorgebroken zijn, maar geheel weggespoeld.",
+          "bron": "Universiteitsbibliotheek Utrecht, Bijzondere Collecties.",
+          "inhoud": [
+            {
+              "kop": "Brief van de burgemeester, februari 1825",
+              "citaat": "… niet meer dan zeven huizen bewoonbaar.",
+              "noot": "Genoemd door Eva Vriend in Het eiland van Anna (2024). Een scan van de brief is nog niet gevonden (B9)."
+            }
+          ],
+          "_afbeeldingNaam": "p4-kaart-1825.jpg",
+          "_afbeeldingAlt": "Kaart der doorbraken en overstroming van Overijssel en Gelderland op 4 februari 1825, uitsnede met Schokland, Urk, Kampen en Vollenhove"
+        },
+        {
+          "id": "B",
+          "kort": "Bevolkingslijst",
+          "titel": "Bevolkingslijst van Schokland",
+          "type": "lijst",
+          "afbeelding": null,
+          "bijschrift": null,
+          "bron": "Bron: burgerlijke stand van Schokland. Het Flevolands Archief, archief 0709.",
+          "inhoud": [
+            {
+              "kop": "Wat erin staat",
+              "tekst": "Bij bijna iedereen staat als beroep:",
+              "citaat": "visscher"
+            }
+          ]
+        },
+        {
+          "id": "C",
+          "kort": "Rapport van Ortt, 1857",
+          "titel": "Rapport van waterstaatsingenieur Jacob Ortt",
+          "type": "rapport",
+          "afbeelding": null,
+          "bijschrift": null,
+          "bron": "Genoemd in De Groene Amsterdammer, “Weerloos in de wind”.",
+          "inhoud": [
+            {
+              "kop": "Wat erin staat",
+              "tekst": "[ontbreekt: citaat uit het rapport van Ortt (origineel nog niet gevonden, B11)]"
+            }
+          ]
+        },
+        {
+          "id": "D",
+          "kort": "Ontruimingswet, 1858",
+          "titel": "Toelichting bij de ontruimingswet",
+          "type": "wet",
+          "afbeelding": null,
+          "bijschrift": null,
+          "bron": "Bron: Kamerstuk Tweede Kamer 1858–1859, nr. IX (Memorie van Toelichting).",
+          "inhoud": [
+            {
+              "kop": "Wat minister Van Tets schrijft",
+              "lijst": [
+                "De visserij levert al jaren geen bestaan meer op.",
+                "De grond levert niets op.",
+                "Het eiland ligt maar 50 duim boven zee en overstroomt.",
+                "Emmeloord en Ens tellen samen 588 inwoners.",
+                "Het Rijk geeft elk jaar f 8.820 uit aan het eiland.",
+                "De ontruiming kost f 140.000."
+              ]
+            }
+          ]
+        }
+      ],
+      "opdracht": {
+        "status": "concept",
+        "stappen": [
+          {
+            "id": "4-1",
+            "type": "koppelen",
+            "vraag": "Welke reden laat elk stuk zien?",
+            "instructie": "Koppel elk stuk aan een reden. Je kunt de stukken altijd opnieuw openen.",
+            "items": [
+              {
+                "id": "A",
+                "tekst": "A · Kaart en brief, 1825"
+              },
+              {
+                "id": "B",
+                "tekst": "B · Bevolkingslijst"
+              },
+              {
+                "id": "C",
+                "tekst": "C · Rapport van Ortt, 1857",
+                "vraag": "Welke reden laat het rapport van Ortt zien?",
+                "fout": "Lees het rapport van Ortt nog eens."
+              },
+              {
+                "id": "D",
+                "tekst": "D · Ontruimingswet, 1858"
+              }
+            ],
+            "kolommen": [
+              {
+                "id": "reden",
+                "vraag": "Welke reden laat {item} zien?",
+                "labels": [
+                  {
+                    "id": "r1",
+                    "tekst": "De storm"
+                  },
+                  {
+                    "id": "r2",
+                    "tekst": "Armoede: alles hing aan de visserij"
+                  },
+                  {
+                    "id": "r3",
+                    "tekst": "Het eiland is niet meer te beschermen"
+                  },
+                  {
+                    "id": "r4",
+                    "tekst": "Geen bestaan meer, en het kost de staat te veel"
+                  }
+                ]
+              }
+            ],
+            "juist": {
+              "A": [
+                "r1"
+              ],
+              "B": [
+                "r2"
+              ],
+              "C": [
+                "r3"
+              ],
+              "D": [
+                "r4"
+              ]
+            },
+            "hints": [],
+            "feedback": {
+              "goed": null,
+              "fout": null
+            }
+          },
+          {
+            "id": "4-2",
+            "type": "keuze",
+            "vraag": "Wat was dé reden voor het vertrek?",
+            "instructie": "Weeg de stukken tegen elkaar af, zoals een historicus.",
+            "opties": [
+              {
+                "id": "A",
+                "tekst": "De stormvloed van 1825"
+              },
+              {
+                "id": "B",
+                "tekst": "Honger en armoede"
+              },
+              {
+                "id": "C",
+                "tekst": "Het eiland kostte de staat te veel"
+              },
+              {
+                "id": "D",
+                "tekst": "Een opeenstapeling: het eiland werd kleiner en armer, en blijven kostte de staat te veel"
+              }
+            ],
+            "juist": "D",
+            "hints": [
+              "Na de storm van 1825 bleven de Schokkers nog 34 jaar op het eiland."
+            ],
+            "feedback": {
+              "goed": null,
+              "fout": "Kies opnieuw, kijk terug in het dossier of neem een hint."
+            }
+          }
+        ],
+        "antwoord": {
+          "label": "Antwoord: D",
+          "titel": "Een opeenstapeling",
+          "tekst": "De storm van 1825 was een zware klap, maar daarna bleven de Schokkers nog 34 jaar. Het bestaan werd langzaam onmogelijk, en de regering vond het goedkoper als de bewoners vertrokken.",
+          "onthulling": {
+            "id": "besluit-1859",
+            "kort": "Het besluit, 1859",
+            "titel": "Het besluit, 1 maart 1859",
+            "type": "publicatie",
+            "afbeelding": null,
+            "bijschrift": "Publicatie van de burgemeester van Schokland.",
+            "bron": "Afbeelding via Schokland door de eeuwen heen. Transcriptie: eigen lezing.",
+            "inhoud": [
+              {
+                "kop": "Transcriptie",
+                "tekst": "De Burgemeester der gemeente Schokland maakt bij deze aan de ingezetene der gemeente bekend dat op heden den 1 Maart 1859 bij hem is ontvangen eene missive van Z.E. den Commissaris des Konings in de Provincie Overijssel inhoudende dat door de Minister van Binnenlandsche zaken de ontvolking van het eiland Schokland is goedgekeurd met bepaling dat binnen vier maanden na de dagteekening dezes alle eigendommen moeten zijn afgebroken en weggevoerd."
+              }
+            ],
+            "_afbeeldingNaam": "p4-publicatie-1859.jpg",
+            "_afbeeldingAlt": "Handgeschreven publicatie van de burgemeester van Schokland, 1 maart 1859, over de ontvolking van het eiland"
+          },
+          "brug": "Binnen vier maanden moest alles weg. Wat betekent dit voor nu?"
+        }
+      },
+      "naarNu": {
+        "kop": "Stel dat jouw woonplek over vijftig jaar niet meer veilig is.",
+        "vraag": "Wanneer wil je dat er besloten wordt: nu al, of pas als het niet anders kan?",
+        "tekst": null,
+        "invoer": "geen",
+        "keuzes": null
+      },
+      "_bronnen": [
+        {
+          "bron": "Kaart der doorbraken en overstroming van Overysel en Gelderland op den 4 feb.y 1825 (Universiteitsbibliotheek Utrecht); brief burgemeester feb. 1825 genoemd door Eva Vriend via Wynia's Week (B9)",
+          "laatZien": "De storm"
+        },
+        {
+          "bron": "Burgerlijke stand van Schokland, Het Flevolands Archief, archief 0709",
+          "laatZien": "Armoede: alles hing aan de visserij"
+        },
+        {
+          "bron": "Rapport Jacob Ortt 1857, genoemd in De Groene Amsterdammer (B11)",
+          "laatZien": "Het eiland is niet meer te beschermen"
+        },
+        {
+          "bron": "Memorie van Toelichting ontruimingswet, sept. 1858: Kamerstuk Tweede Kamer 1858–1859, nr. IX; tekst via Schokland door de eeuwen heen",
+          "laatZien": "Geen bestaan meer, en het kost de staat te veel; ontruiming f 140.000, bewoners krijgen 2¼ keer de geschatte waarde plus f 100 verhuiskosten"
+        },
+        {
+          "bron": "Publicatie burgemeester Schokland, 1 maart 1859 (afbeelding via Schokland door de eeuwen heen)",
+          "laatZien": "Onthulling: de afloop"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "status": "concept",
+      "thema": "Blijven",
+      "periode": "1859 tot nu",
+      "lopen": {
+        "titel": "Naar de Zuidpunt",
+        "zoek": "de resten van de kerk",
+        "noot": null
+      },
+      "verhaal": {
+        "titel": "Het eiland dat bleef",
+        "alineas": [
+          "Na 1859 is het eiland bijna leeg. De overheid denkt erover een deel op te geven aan de zee. Maar vissers en schippers willen de haven houden, als vluchthaven bij storm. Hun lobby redt het eiland.",
+          "Er blijven een paar mensen achter: havenmeesters, een kantonnier in de lege pastorie, en hier op de Zuidpunt een lichtwachter. Zijn licht wijst schepen de weg naar de IJssel.",
+          "In de jaren veertig wordt de Noordoostpolder drooggelegd. Het eiland ligt ineens midden in het land. Maar blijft het hier vanzelf droog?"
+        ],
+        "audio": {
+          "label": "[ontbreekt: label audiobalk]",
+          "bestand": null,
+          "duur": null
+        }
+      },
+      "dossier": null,
+      "bewijsstukken": [
+        {
+          "id": "A",
+          "kort": "Bodemdalingskaart",
+          "titel": "Kijk om je heen",
+          "type": "landschap",
+          "afbeelding": null,
+          "_afbeeldingNaam": "p5-bodemdalingskaart.png",
+          "_afbeeldingAlt": "Kaart van de verwachte bodemdaling in de Noordoostpolder tot 2100 (Bodemdalingsprognose Flevoland, versie 2023)",
+          "bijschrift": null,
+          "bron": "Kaart: Bodemdalingsprognose Flevoland, versie 2023 (Waterschap Zuiderzeeland en Provincie Flevoland).",
+          "inhoud": [
+            {
+              "kop": "Het bewijsstuk is het landschap zelf",
+              "lijst": [
+                "Zoek rond de Zuidpunt wat het water hier regelt.",
+                "De kaart laat zien hoeveel de bodem tot 2100 daalt."
+              ]
+            }
+          ]
+        }
+      ],
+      "opdracht": {
+        "status": "concept",
+        "stappen": [
+          {
+            "id": "5-1",
+            "type": "fototegels",
+            "vraag": "Wat regelt hier het water?",
+            "instructie": "Kies drie dingen die je om je heen ziet.",
+            "tegels": [
+              {
+                "id": "sloot",
+                "afbeelding": null,
+                "bijschrift": "Sloot",
+                "_afbeeldingNaam": "p5-tegel-sloot.jpg"
+              },
+              {
+                "id": "stuw",
+                "afbeelding": null,
+                "bijschrift": "Stuw",
+                "_afbeeldingNaam": "p5-tegel-stuw.jpg"
+              },
+              {
+                "id": "gemaal",
+                "afbeelding": null,
+                "bijschrift": "Gemaal",
+                "_afbeeldingNaam": "p5-tegel-gemaal.jpg"
+              },
+              {
+                "id": "dijk",
+                "afbeelding": null,
+                "bijschrift": "Dijk aan de horizon",
+                "_afbeeldingNaam": "p5-tegel-dijk.jpg"
+              },
+              {
+                "id": "terp",
+                "afbeelding": null,
+                "bijschrift": "Terp",
+                "_afbeeldingNaam": "p5-tegel-terp.jpg"
+              },
+              {
+                "id": "ruine",
+                "afbeelding": null,
+                "bijschrift": "Ruïne",
+                "_afbeeldingNaam": "p5-tegel-ruine.jpg"
+              },
+              {
+                "id": "bos",
+                "afbeelding": null,
+                "bijschrift": "Bos",
+                "_afbeeldingNaam": "p5-tegel-bos.jpg"
+              }
+            ],
+            "n": 3,
+            "juist": [
+              "sloot",
+              "stuw",
+              "gemaal",
+              "dijk"
+            ],
+            "hints": [],
+            "feedback": {
+              "goed": null,
+              "fout": null
+            }
+          },
+          {
+            "id": "5-2",
+            "type": "keuze",
+            "vraag": "Wat gebeurt er met het land rond Schokland als de bodem blijft dalen?",
+            "instructie": "Kijk naar de kaart in het bewijsstuk.",
+            "opties": [
+              {
+                "id": "A",
+                "tekst": "Het land wordt natter, en bij zware regen loopt het eerder onder"
+              },
+              {
+                "id": "B",
+                "tekst": "[ontbreekt: keuze B (afleider)]"
+              },
+              {
+                "id": "C",
+                "tekst": "[ontbreekt: keuze C (afleider)]"
+              }
+            ],
+            "juist": "A",
+            "hints": [],
+            "feedback": {
+              "goed": null,
+              "fout": null
+            }
+          }
+        ],
+        "antwoord": {
+          "label": "Antwoord",
+          "titel": "Dat werk stopt nooit",
+          "tekst": "Sloot, stuw of gemaal, en de dijk. Bij de kaart: het land wordt natter, en bij zware regen loopt het eerder onder. Rond Schokland wordt juist water bijgepompt, zodat het veen niet uitdroogt; in de rest van de polder wordt het weggepompt.",
+          "onthulling": {
+            "id": "bodemdaling",
+            "kort": "Wat de kaart laat zien",
+            "titel": "Wat de kaart laat zien",
+            "type": "kaart",
+            "afbeelding": null,
+            "_afbeeldingNaam": "p5-bodemdalingskaart.png",
+            "_afbeeldingAlt": "Kaart van de verwachte bodemdaling in de Noordoostpolder tot 2100 (Bodemdalingsprognose Flevoland, versie 2023)",
+            "bijschrift": "In de Noordoostpolder daalt de bodem op plekken 40 tot 75 cm tot 2100, vooral door veenoxidatie, ook bij Schokland.",
+            "bron": "Bodemdalingsprognose Flevoland (2023).",
+            "inhoud": []
+          },
+          "brug": "Het land is geleend, en wij betalen de huur."
+        }
+      },
+      "naarNu": {
+        "kop": "Ongeveer een kwart van Nederland ligt onder zeeniveau.",
+        "vraag": "Het blijft alleen droog dankzij dijken en pompen. Hoe lang houden we dat vol als de zee stijgt en de bodem daalt?",
+        "tekst": null,
+        "invoer": "geen",
+        "keuzes": null
+      },
+      "_bronnen": [
+        {
+          "bron": "Waterschap Zuiderzeeland (2021), Nieuwsbrief vernatting",
+          "laatZien": "Een gemaal voert water aan naar de hydrologische zone rond Schokland; bij zware regen gaat een stuw omhoog"
+        },
+        {
+          "bron": "Bodemdalingsprognose Flevoland, versie 2023",
+          "laatZien": "In de Noordoostpolder daalt de bodem op plekken 40 tot 75 cm tot 2100, vooral door veenoxidatie, ook bij Schokland"
+        },
+        {
+          "bron": "Van Balen (2008), De ondergrond van Schokland",
+          "laatZien": "Sinds 2003 wordt de grondwaterstand op en rond het eiland verhoogd"
+        },
+        {
+          "bron": "Algemeen Handelsblad, 8 oktober 1860, via Flevoland Erfgoed",
+          "laatZien": "Na de ontruiming ruimt aannemer P. de Waal voor f 22.000 de zeedijk en paalwerken van Schokland op"
+        }
+      ]
+    },
+    {
+      "id": "eind",
+      "status": "concept",
+      "thema": "Eindvraagstuk",
+      "periode": null,
+      "lopen": {
+        "titel": "Terug naar het museum",
+        "zoek": "de ingang van het museum",
+        "noot": "Het eindvraagstuk doe je binnen."
+      },
+      "verhaal": null,
+      "dossier": null,
+      "bewijsstukken": [],
+      "opdracht": {
+        "status": "concept",
+        "eyebrow": "Eindvraagstuk · stap {n} van {totaal}",
+        "stappen": [
+          {
+            "id": "eind-1",
+            "type": "koppelen",
+            "vraag": "Wat gebeurde er, en waardoor?",
+            "instructie": "Leg je bewijsstukken op een tijdlijn. Geef bij elk aan wat er gebeurde (de zee steeg, het land zakte, of allebei) en wat de oorzaak was (natuur, mens of allebei).",
+            "items": [
+              {
+                "id": "p2",
+                "tekst": "Punt 2 · Bodemprofiel"
+              },
+              {
+                "id": "p3",
+                "tekst": "Punt 3 · Kaarten 1100 en 1400"
+              },
+              {
+                "id": "p4",
+                "tekst": "Punt 4 · Archiefdossier"
+              },
+              {
+                "id": "p5",
+                "tekst": "Punt 5 · Bodemdalingskaart"
+              }
+            ],
+            "kolommen": [
+              {
+                "id": "gebeurde",
+                "vraag": "{item} — wat gebeurde er?",
+                "labels": [
+                  {
+                    "id": "zee",
+                    "tekst": "De zee steeg"
+                  },
+                  {
+                    "id": "land",
+                    "tekst": "Het land zakte"
+                  },
+                  {
+                    "id": "beide",
+                    "tekst": "Allebei"
+                  }
+                ]
+              },
+              {
+                "id": "oorzaak",
+                "vraag": "{item} — oorzaak",
+                "labels": [
+                  {
+                    "id": "natuur",
+                    "tekst": "Natuur"
+                  },
+                  {
+                    "id": "mens",
+                    "tekst": "Mens"
+                  },
+                  {
+                    "id": "beide",
+                    "tekst": "Allebei"
+                  }
+                ]
+              }
+            ],
+            "juist": {
+              "p2": [
+                "[ontbreekt: juiste keuze \"wat gebeurde er\" punt 2]",
+                "natuur"
+              ],
+              "p3": [
+                "beide",
+                "beide"
+              ],
+              "p4": [
+                "[ontbreekt: juiste keuze \"wat gebeurde er\" punt 4]",
+                "beide"
+              ],
+              "p5": [
+                "land",
+                "mens"
+              ]
+            },
+            "hints": [],
+            "feedback": {
+              "goed": null,
+              "fout": null
+            }
+          },
+          {
+            "id": "eind-2",
+            "type": "keuze",
+            "vraag": "Wat is er in 2100 anders dan bij alle eerdere keren?",
+            "instructie": "Kijk naar je tijdlijn.",
+            "opties": [
+              {
+                "id": "A",
+                "tekst": "We weten nu wat de oorzaak is, en we kunnen nog kiezen."
+              },
+              {
+                "id": "B",
+                "tekst": "De zee stijgt niet meer."
+              },
+              {
+                "id": "C",
+                "tekst": "Met onze techniek blijven we altijd droog."
+              },
+              {
+                "id": "D",
+                "tekst": "Er is niets anders: het klimaat verandert altijd al."
+              }
+            ],
+            "juist": "A",
+            "hints": [],
+            "feedback": {
+              "goed": null,
+              "fout": null
+            }
+          }
+        ],
+        "antwoord": {
+          "label": "Antwoord: A",
+          "titel": "We weten de oorzaak, en we kunnen nog kiezen",
+          "tekst": "Steeds opnieuw moesten mensen hier weg door het water. Op het eind hadden zij geen keuze meer. Wij nog wel.",
+          "onthulling": null,
+          "brug": "Wat laat jij achter voor wie na ons komt?"
+        }
+      },
+      "naarNu": {
+        "kop": "Wat laat jij achter?",
+        "vraag": "[ontbreekt: stelling (midfi: \"Voorbeeldformulering, nog niet vastgesteld.\")]",
+        "tekst": null,
+        "invoer": "tekst",
+        "keuzes": null
+      },
+      "_doc": {
+        "tijdlijnPunt1": "Doc-tabel heeft ook punt 1 · Vondstkaart: \"Hoog en droog genoeg om te wonen\", oorzaak \"–\"; midfi M.2 toont alleen punten 2–5.",
+        "toelichtingD": "Doc: D is de afleider waar het om draait: klinkt redelijk, en precies die conclusie wil de route voorkomen."
+      }
+    }
+  ]
+}

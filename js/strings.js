@@ -1,7 +1,7 @@
-// Teksten uit data/strings-fase1.json. t(key, vars) vervangt {naam} door vars.naam.
+// Teksten uit data/content.json. t(key, vars) vervangt {naam} door vars.naam.
 let strings = {};
 
-export async function loadStrings(file = 'data/strings-fase1.json') {
+export async function loadStrings(file = 'data/content.json') {
   const res = await fetch(new URL(`../${file}`, import.meta.url), { cache: 'no-cache' });
   if (!res.ok) throw new Error(`${file} ontbreekt.`);
   strings = await res.json();

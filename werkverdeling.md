@@ -22,7 +22,7 @@ Dit is de grootste besparing. Subagents beginnen leeg; wat ze meekrijgen bepaalt
 3. **`CLAUDE.md` kort houden** (± 20 regels): stack-regels (geen framework, geen bouwstap), taal (NL, je-vorm), huisstijlregels in één blok, verwijzing naar `docs/contracten.md`. Wordt in elke sessie automatisch geladen, dus elke regel telt.
 4. **Terugmelding is kort:** elke subagent eindigt met max. ±10 regels: gewijzigde bestanden, wat werkt, open punten/vragen. Geen code in de terugmelding.
 5. **Review op diffs, niet op hele bestanden** (`git diff` van de fase/taak).
-6. **Figma zuinig** (toegang gecontroleerd op 7 dec: midfi-bestand, pagina `0:1` "Midfi · Geleend land"; style guide, pagina's `0:1` "Style guide" en `2:2` "Componenten"): eerst `get_metadata` voor de schermlijst, dan per scherm `get_design_context`; screenshots alleen bij twijfel over opmaak. Resultaat één keer vastleggen (`data/content.json`, `docs/schermen.md`), daarna nooit opnieuw uit Figma halen. Hetzelfde voor het opdrachtendocument: één keer naar `data/opdrachten.json`, daarna is de JSON de bron.
+6. **Figma zuinig** (toegang gecontroleerd op 7 dec: midfi-bestand, pagina `0:1` "Midfi · Geleend land"; style guide, pagina's `0:1` "Style guide" en `2:2` "Componenten"): eerst `get_metadata` voor de schermlijst, dan per scherm `get_design_context`; screenshots alleen bij twijfel over opmaak. Resultaat één keer vastleggen (`data/content.json`, `docs/schermen.md`), daarna nooit opnieuw uit Figma halen. Hetzelfde voor het opdrachtendocument: één keer naar `data/punten.json`, daarna is de JSON de bron.
 7. **Parallel alleen bij losse bestanden** die via het contract praten (bijv. `log.js` en `tokens.css`). Nooit twee agents in hetzelfde bestand.
 
 ### Sjabloon taakkaart
@@ -89,8 +89,8 @@ Bron: het document "Geleend land – opdrachten en bewijsstukken (voor Henk)" (C
   | `fototegels` (meerdere goed, met afleiders) | P5 |
 
   Punt 4 (fase 2) bouwt al `koppelen` en `keuze`; daarmee is in fase 3 een groot deel van de route hergebruik.
-- **Inhoud is voorlopig.** Henk (conservator) moet de antwoorden nog controleren (vragen B1–B15). Daarom staan opdrachten, antwoorden, hints en uitleg **alleen in JSON** (`data/opdrachten.json`), zodat correcties geen code raken. Elke opdracht krijgt een veld `status: "concept"`.
-- **Afbeeldingen uit het document gebruiken we direct** (het is een prototype). Ze gaan één keer naar `assets/bewijs/`, met bijschrift en bron in `opdrachten.json`.
+- **Inhoud is voorlopig.** Henk (conservator) moet de antwoorden nog controleren (vragen B1–B15). Daarom staan opdrachten, antwoorden, hints en uitleg **alleen in JSON** (`data/punten.json`), zodat correcties geen code raken. Elke opdracht krijgt een veld `status: "concept"`.
+- **Afbeeldingen uit het document gebruiken we direct** (het is een prototype). Ze gaan één keer naar `assets/bewijs/`, met bijschrift en bron in `punten.json`.
 
 ### Fase 2 · Schermen en punt 4
 
@@ -99,9 +99,9 @@ Bron: het document "Geleend land – opdrachten en bewijsstukken (voor Henk)" (C
 | 2.1 | teksten per scherm uit de Figma-midfi naar `data/content.json` (letterlijk, niets verzinnen) + `docs/schermen.md` (schermnaam → componenten, één regel per scherm) | Sonnet | Figma lezen vraagt begrip van de structuur; Haiku mist hier te vaak iets |
 | 2.2 | controle 2.1: elk scherm uit de lijst `0.1`, `x.1–x.7`, `4.4a–d`, `M.1–M.4`, `E.1–E.2` heeft een entry; JSON geldig | Haiku | afvinken |
 | 2.3 | **opdrachtschema + puntmotor + score-regels**: schema voor de vijf bouwstenen, de vaste puntopbouw, score (alleen laatste stap +10, fout −2, hints −2/−3, na 3 fouten antwoord), dossierstatus. Vastleggen in contract en `js/app.js` | **Opus** | hier rust de hele route op; een slecht schema kost in fase 3 vijf keer |
-| 2.4 | `data/opdrachten.json` vullen voor alle vijf punten + eindvraagstuk uit het opdrachtendocument, volgens het schema van 2.3, letterlijk, met bron per bewijsstuk | Sonnet | het document vertalen naar het schema vraagt begrip (stappen, afleiders) |
+| 2.4 | `data/punten.json` vullen voor alle vijf punten + eindvraagstuk uit het opdrachtendocument, volgens het schema van 2.3, letterlijk, met bron per bewijsstuk | Sonnet | het document vertalen naar het schema vraagt begrip (stappen, afleiders) |
 | 2.5 | controle 2.4: elke opdracht, elk antwoord en elke afleider uit het document staat erin, woordelijk gelijk; `status: "concept"` overal | Haiku | vergelijken, niet interpreteren |
-| 2.5b | afbeeldingen van de bewijsstukken uit het opdrachtendocument ophalen naar `assets/bewijs/` (betekenisvolle namen, verkleind voor mobiel) en koppelen in `opdrachten.json` | Haiku | mechanisch |
+| 2.5b | afbeeldingen van de bewijsstukken uit het opdrachtendocument ophalen naar `assets/bewijs/` (betekenisvolle namen, verkleind voor mobiel) en koppelen in `punten.json` | Haiku | mechanisch |
 | 2.6 | componenten (bron: pagina "Componenten" in de style guide, per component één `get_design_context`): App-kop, Actiebalk, Audio-balk, Optie (4 toestanden), Keuzeveld + blad, Bewijsstuk-kaart, Fotovak | Sonnet | eventueel in 2 parallelle taken, elk eigen bestanden |
 | 2.7 | bouwstenen `keuze` en `koppelen` + punt 4 volledig: lus → aankomen → verhaal → dossier (4 stukken) → koppelen → reden kiezen → onthulling (publicatie 1859) → naar nu, inclusief foutpad | Sonnet | |
 | ✔ | **review:** schema en score-regels, goed/fout nooit alleen kleur, contrast, één primaire knop per scherm, geen inhoud in code | Opus | |
@@ -133,7 +133,7 @@ Bron: het document "Geleend land – opdrachten en bewijsstukken (voor Henk)" (C
 **Haiku-checks** (goedkoop, na elke Sonnet-taak die UI raakt):
 - geen `box-shadow`, `gradient`, `border-radius` behalve op knoppen;
 - alleen kleuren via `var(--…)` (geen losse hex buiten `tokens.css`);
-- alle zichtbare tekst komt uit `content.json`, `opdrachten.json` of de route-JSON, Nederlands, je-vorm (zoek op "u ", "uw ");
+- alle zichtbare tekst komt uit `content.json`, `punten.json` of de route-JSON, Nederlands, je-vorm (zoek op "u ", "uw ");
 - geen externe requests behalve Google Fonts;
 - JSON-bestanden geldig;
 - geen GPS-reeks in de log als `logRoute` false is (grep op wat er in `localStorage` gaat).
@@ -156,5 +156,5 @@ De hoofdsessie draait op Opus als regisseur. Start een fase met bijvoorbeeld:
 ## 6. Nog nodig van Bart
 
 - Opgelost: repo is `akabart/Geleend-land`, de lo-fi gebruiken we niet (Figma is de bron), Figma en het opdrachtendocument zijn bereikbaar.
-- De antwoorden van Henk (B1–B15) kunnen later in `data/opdrachten.json` worden verwerkt; dat is dan een Haiku-taak, tenzij een opdracht van vorm verandert (dan Sonnet).
+- De antwoorden van Henk (B1–B15) kunnen later in `data/punten.json` worden verwerkt; dat is dan een Haiku-taak, tenzij een opdracht van vorm verandert (dan Sonnet).
 - Nog open: beslissing 2 (vijf plekken voor de testroute) blokkeert alleen het invullen van 1.7, niet het bouwen.

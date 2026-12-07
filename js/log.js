@@ -60,6 +60,10 @@ function init(config = {}) {
   on('geo:ok', (d) => event('ok', d));
   on('screen:change', (d) => event('screen', { name: d.name }));
   on('geo:first-fix', (d) => event('first-fix', { ms: d.ms }));
+  // Puntmotor (alleen samenvattingen; nooit antwoordtekst of GPS)
+  for (const type of ['point:enter', 'evidence:open', 'task:answer', 'task:hint', 'task:reveal', 'task:done', 'now:answer']) {
+    on(type, (d) => event(type, d));
+  }
   on('geo:position', (d) => {
     if (cfg.logRoute === true) event('position', d);
   });

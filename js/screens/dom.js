@@ -29,3 +29,26 @@ export function secondaryButton(label, onClick) {
   b.addEventListener('click', onClick);
   return b;
 }
+
+// Tertiaire knop: tekst + omlijnde pijlcirkel (Figma "Knop · Tertiary").
+export function tertiaryButton(label, onClick, iconName = 'arrow') {
+  const b = el('button', 'btn-tertiary');
+  b.type = 'button';
+  const c = el('span', 'btn-tertiary__circle');
+  c.setAttribute('aria-hidden', 'true');
+  c.append(el('span', `icon icon--${iconName}`));
+  b.append(el('span', 'btn-tertiary__label', label), c);
+  b.addEventListener('click', onClick);
+  return b;
+}
+
+// Tekstknop met chevron-links ("‹ Dossier").
+export function backLink(label, onClick) {
+  const b = el('button', 'back-link');
+  b.type = 'button';
+  const i = el('span', 'icon icon--chevron-left');
+  i.setAttribute('aria-hidden', 'true');
+  b.append(i, el('span', '', label));
+  b.addEventListener('click', onClick);
+  return b;
+}

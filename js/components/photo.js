@@ -1,0 +1,21 @@
+import { h } from './dom.js';
+
+// Fotovak: image null => vlak in --surface-alt. ratio bv. '4/3'. snede: schuine snede rechtsonder (uit bij scans).
+export function photoSlot({ caption, image = null, ratio = '4 / 3', alt = '', snede = true }) {
+  const fig = h('figure', 'photo-slot');
+  const box = h('div', 'photo-slot__box');
+  box.style.aspectRatio = ratio.replace('/', ' / ');
+  if (image) {
+    const img = h('img', 'photo-slot__img');
+    img.src = image; img.alt = alt; img.loading = 'lazy';
+    box.append(img);
+  } else {
+    box.classList.add('photo-slot__box--empty');
+    box.setAttribute('role', 'img');
+    box.setAttribute('aria-label', alt || caption || '');
+  }
+  if (snede) box.append(h('span', 'photo-slot__cut'));
+  fig.append(box);
+  if (caption) fig.append(h('figcaption', 'photo-slot__caption', caption));
+  return fig;
+}

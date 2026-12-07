@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Componenten-demo</title>
+<link rel="stylesheet" href="../css/tokens.css"><link rel="stylesheet" href="../css/app.css"><link rel="stylesheet" href="../css/components.css">
+<style>body{height:auto}.demo{padding:16px;display:flex;flex-direction:column;gap:16px}.demo h2{margin:16px 0 0;font-size:14px;letter-spacing:.56px;text-transform:uppercase;color:var(--ink-muted)}</style>
+</head><body><div class="app" style="height:auto;overflow:visible"><div class="demo" id="d"></div></div>
+<script type="module">
+import { audioBar } from '../js/components/audio.js';
+import { option } from '../js/components/option.js';
+import { selectField } from '../js/components/select.js';
+import { evidenceCard } from '../js/components/evidence.js';
+import { photoSlot } from '../js/components/photo.js';
+import { feedbackBar } from '../js/components/feedback.js';
+const d = document.getElementById('d');
+const sec = (t, ...els) => { const h = document.createElement('h2'); h.textContent = t; d.append(h, ...els); };
+sec('Audio', audioBar({ label: 'Luister naar het verhaal (nep)', duration: 20 }));
+sec('Optie', option({ label: 'Standaard antwoord', letter: 'A' }), option({ label: 'Gekozen antwoord', letter: 'B', state: 'selected' }),
+  option({ label: 'Goed antwoord', letter: 'C', state: 'correct' }), option({ label: 'Fout antwoord dat wat langer is en over twee regels loopt', letter: 'D', state: 'wrong' }),
+  option({ label: 'Meerkeuze gekozen', letter: 'E', state: 'selected', multi: true }));
+const opts = [{id:'a',label:'De storm'},{id:'b',label:'Armoede: alles hing aan de visserij'},{id:'c',label:'Het eiland is niet meer te beschermen'}];
+sec('Keuzeveld', selectField({ label: 'A · Nep-stuk', placeholder: 'Kies een reden', options: opts }),
+  selectField({ label: 'B · Nep-stuk', placeholder: 'Kies een reden', options: opts, value: 'b' }));
+sec('Bewijsstuk', evidenceCard({ letter: 'A', type: 'Kaart · 1825', title: 'Nep-titel van een bron', caption: 'Nep-fragment uit de bron.', read: true }),
+  evidenceCard({ letter: 'B', type: 'Akte', title: 'Nep-bevolkingslijst', caption: 'Nep-bijschrift.', source: 'Nep-bron' }));
+sec('Fotovak', photoSlot({ caption: 'Foto: nep-omschrijving', image: null, ratio: '4/3' }), photoSlot({ caption: 'Scan zonder snede', image: null, ratio: '3/2', snede: false }));
+sec('Feedback', feedbackBar({ kind: 'correct', title: 'Goed · +10 punten' }), feedbackBar({ kind: 'wrong', title: 'Fout · −2 punten', text: 'Nep-uitleg: kies opnieuw.' }), feedbackBar({ kind: 'hint', title: 'Hint', text: 'Nep-hint: kijk nog eens naar het rapport.' }));
+</script></body></html>

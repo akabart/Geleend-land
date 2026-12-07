@@ -1,0 +1,66 @@
+/* Fase 2 · herbruikbare componenten. Alleen tokens. Haaks; geen schaduwen/verlopen. */
+.icon--check { --icon: url(../assets/icons/check.svg); width: 24px; height: 24px; flex: none; }
+.icon--close { --icon: url(../assets/icons/close.svg); width: 24px; height: 24px; flex: none; }
+.icon--play { --icon: url(../assets/icons/play.svg); width: 24px; height: 24px; flex: none; }
+.icon--pause { --icon: url(../assets/icons/pause.svg); width: 24px; height: 24px; flex: none; }
+.icon--chevron-down { --icon: url(../assets/icons/chevron-down.svg); width: 24px; height: 24px; flex: none; }
+.icon--chevron-right { --icon: url(../assets/icons/chevron-right.svg); width: 24px; height: 24px; flex: none; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Audio */
+.audio-bar { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2); background: var(--surface-alt); }
+.audio-bar__btn { flex: none; display: grid; place-items: center; width: var(--tap); height: var(--tap); padding: 0; border: 2px solid var(--surface-brand); border-radius: 999px; background: var(--surface-brand); color: var(--on-brand); cursor: pointer; }
+.audio-bar__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-1); }
+.audio-bar__track { height: 4px; background: var(--line); }
+.audio-bar__fill { height: 100%; width: 0; background: var(--surface-brand); }
+.audio-bar__label { margin: 0; font-size: var(--type-small-size); line-height: var(--type-small-line); color: var(--ink-muted); }
+
+/* Optie */
+.option { display: flex; align-items: center; gap: var(--space-2); width: 100%; min-height: 64px; padding: 12px var(--space-2); text-align: left; background: var(--surface); color: var(--ink); border: 1px solid var(--ink); border-radius: 0; cursor: pointer; font-size: var(--type-body-size); line-height: var(--type-body-line); }
+.option__letter { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid currentColor; font-size: var(--type-subhead-size); font-weight: var(--type-subhead-weight); line-height: 1; }
+.option__label { flex: 1; min-width: 0; }
+.option__mark { flex: none; display: flex; align-items: center; gap: 4px; }
+.option__mark:empty { display: none; }
+.option__mark-text { font-size: var(--type-small-size); font-weight: var(--type-emphasis-weight); }
+.option[data-state="selected"] { border: 3px solid var(--surface-brand); padding: 10px 14px; }
+.option[data-state="correct"] { background: var(--surface-signal); border-color: var(--ink); color: var(--ink); }
+.option[data-state="wrong"] { background: var(--surface-alt); border-color: var(--ink-muted); color: var(--ink-muted); }
+
+/* Keuzeveld + blad */
+.select-field { display: flex; flex-direction: column; gap: var(--space-1); }
+.select-field__label { margin: 0; font-weight: var(--type-emphasis-weight); }
+.select-field__btn { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 12px var(--space-2); text-align: left; background: var(--surface); color: var(--ink-muted); border: 1px solid var(--ink); border-radius: 0; cursor: pointer; font-size: var(--type-body-size); line-height: var(--type-body-line); }
+.select-field__value { flex: 1; min-width: 0; }
+.select-field__btn[data-filled="1"] { color: var(--ink); border: 2px solid var(--surface-brand); padding: 11px 15px; }
+.select-field__btn[data-status="correct"] { background: var(--surface-signal); border-color: var(--ink); color: var(--ink); }
+.select-field__btn[data-status="wrong"] { background: var(--surface-alt); border-color: var(--ink-muted); color: var(--ink-muted); }
+.sheet-layer { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; justify-content: flex-end; }
+.sheet-scrim { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.45); }
+.sheet { position: relative; display: flex; flex-direction: column; gap: 12px; max-height: 80dvh; overflow-y: auto; padding: var(--space-3) var(--page-margin) calc(var(--space-3) + env(safe-area-inset-bottom)); background: var(--surface); }
+.sheet__title { margin: 0; font-size: var(--type-subhead-size); font-weight: var(--type-subhead-weight); line-height: var(--type-subhead-line); }
+
+/* Fotovak */
+.photo-slot { margin: 0; }
+.photo-slot__box { position: relative; width: 100%; overflow: hidden; background: var(--surface-alt); }
+.photo-slot__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.photo-slot__cut { position: absolute; right: 0; bottom: 0; width: 40%; aspect-ratio: 195 / 86; background: var(--surface); clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+.photo-slot__caption { margin-top: var(--space-1); font-size: var(--type-small-size); line-height: var(--type-small-line); color: var(--ink-muted); }
+
+/* Bewijsstuk-kaart */
+.evidence-card { display: flex; align-items: center; gap: var(--space-2); width: 100%; min-height: var(--tap); padding: var(--space-2); text-align: left; background: var(--surface-alt); color: var(--ink); border: 0; border-radius: 0; cursor: pointer; }
+.evidence-card__thumb { flex: none; width: 64px; height: 80px; background: var(--line); overflow: hidden; }
+.evidence-card__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.evidence-card__text { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); }
+.evidence-card__tag { padding: 8px 10px; background: var(--ink); color: var(--surface); font-size: var(--type-eyebrow-size); font-weight: var(--type-eyebrow-weight); line-height: 1; letter-spacing: var(--type-eyebrow-tracking); text-transform: uppercase; }
+.evidence-card__title { font-size: var(--type-subhead-size); font-weight: var(--type-subhead-weight); line-height: 1.2; }
+.evidence-card__caption { font-size: var(--type-small-size); line-height: var(--type-small-line); color: var(--ink-muted); }
+.evidence-card__end { flex: none; display: flex; }
+
+/* Feedback */
+.feedback { display: flex; gap: 12px; align-items: flex-start; padding: var(--space-2); background: var(--surface-alt); color: var(--ink); }
+.feedback--correct { background: var(--surface-signal); align-items: center; }
+.feedback--correct .feedback__title { font-size: var(--type-intro-size); font-weight: 500; line-height: 1.2; }
+.feedback--wrong { border-left: 4px solid var(--ink); }
+.feedback__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.feedback__title { margin: 0; font-weight: var(--type-emphasis-weight); }
+.feedback__text { margin: 0; }

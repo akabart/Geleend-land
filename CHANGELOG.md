@@ -12,3 +12,11 @@
 - Fix: op het walk-scherm is "Ik ben er" de primaire actie in de actiebalk (setAction).
 - Fix: createMap heeft optie `maxHeight`; de `.map-slot svg { height: 300px !important }`-hack is uit css/app.css verwijderd.
 - Review: first-fix als eigen event (`geo:first-fix`), kaartkleuren via style zodat Safari ze toont, ontbrekende teksten ingevuld (voorlopig, aan te passen in `data/strings-fase1.json`).
+
+## Fase 2 · Schermen en punt 4
+
+- Punt 4 loopt volledig: lopen → "Je bent er" → verhaal → dossier (4 stukken) → bewijsstuk → koppelen → kies de reden → antwoord/onthulling → naar nu → lopen. Inclusief foutpad (−2), hints (−2/−3, gratis op denkstappen) en antwoord tonen na 3 fouten. Punt 1–3 en 5 lopen tot de eerste bouwsteen die nog ontbreekt (aantikken/kiesN/fototegels, fase 3) en tonen dan een melding + "Verder".
+- Nieuw: `render()` in js/tasks/keuze.js en koppelen.js (check() ongewijzigd), js/tasks/index.js (register + checks), schermen story, dossier, evidence, task, answer, now en js/screens/flow.js, css/screens.css, tertiaire knop en terug-link in js/screens/dom.js.
+- Koppelingen: app.js laadt data/content.json + data/punten.json en zet `engine` in ctx; arrived.js gaat naar het verhaal als het punt inhoud heeft; log.js bewaart point:/evidence:/task:/now:-events (alleen samenvattingen); debug.js heeft "Spring naar punt n (inhoud)".
+- content.json: knoplabels uit Figma (Open het dossier, Naar de opdracht, Controleer, Hint (−{kosten} punten), Naar nu, Naar punt {n}, Terug naar het dossier, Opnieuw controleren, Probeer opnieuw, Hint {n} (−{kosten} punten), Terug naar de vraag, Kies een reden). Nog [ontbreekt]: knop.naarVerhaal, verder, naarAntwoord, naarMuseum, groepVerder, uitlegVerder, plaats, naarBewijs, task.goed, task.onthuld. Eigen tekst (niet uit Figma) voor o.a. knop.hintGratis/hintBekijk/terugNaarOpdracht, task.foutDenk, answer.onthuld, melding.*.
+- Review: ontbrekende knoplabels voorlopig ingevuld, `strings-fase1.json` opgegaan in `content.json`, contract aangevuld (bouwsteenregister, terugleesparameters).

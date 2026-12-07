@@ -1,0 +1,25 @@
+import { t } from '../strings.js';
+import { feedbackBar } from '../components/feedback.js';
+import { el, heading } from './dom.js';
+import { goTo, currentPunt } from './flow.js';
+import { stukBody } from './evidence.js';
+
+export function render(ctx) {
+  const { engine, app } = ctx;
+  const punt = currentPunt(ctx);
+  const a = punt?.opdracht?.antwoord;
+  const root = el('div', 'screen-body');
+  if (!a) { root.append(el('p', '', t('melding.geenInhoud'))); app.setAction(t('arrived.verder'), () => goTo(ctx, engine.next())); return root; }
+  const p = engine.progress(punt.id);
+  const last = p.stappen.at(-1);
+  const punten = engine.taskScore(punt.id) ?? 0;
+  root.append(last.opgelost
+    ? feedbackBar({ kind: 'correct', title: t('answer.goed', { punten }) })
+    : feedbackBar({ kind: 'wrong', title: t('answer.onthuld', { punten }) }));
+  root.append(heading(a.label, a.titel));
+  if (a.tekst) root.append(el('p', '', a.tekst));
+  if (a.onthulling) root.append(stukBody(a.onthulling, { withTitle: false }));
+  if (a.brug) root.append(el('p', 'emphasis', a.brug));
+  app.setAction(t('knop.naarNu'), () => goTo(ctx, engine.next()));
+  return root;
+}

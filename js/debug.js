@@ -23,7 +23,7 @@ const CSS = `
 
 const fmt = (v, d = 1) => (v == null || Number.isNaN(v) ? '–' : Number(v).toFixed(d));
 
-export function initDebug({ route, geo, app, config, log, go }) {
+export function initDebug({ route, geo, app, config, log, go, engine }) {
   const style = document.createElement('style');
   style.textContent = CSS;
   document.head.append(style);
@@ -80,6 +80,18 @@ export function initDebug({ route, geo, app, config, log, go }) {
       geo.simulate({ lat: p.lat, lng: p.lng, accuracy: 5 });
     }));
   });
+  const contentRow = document.createElement('div'); contentRow.className = 'dbg__row';
+  if (engine) {
+    route.punten.forEach((p, i) => {
+      if (!engine.has(p.id)) return;
+      contentRow.append(button(`Spring naar punt ${i + 1} (inhoud)`, () => {
+        engine.reset();
+        app.resetRoute();
+        for (let k = 0; k < i; k++) app.nextTarget();
+        go('arrived');
+      }));
+    });
+  }
   const stepRow = document.createElement('div'); stepRow.className = 'dbg__row';
   stepRow.append(button('Loop 10 m dichterbij', () => {
     const p = target();
@@ -122,7 +134,7 @@ export function initDebug({ route, geo, app, config, log, go }) {
     routeRow.append(a);
   }
 
-  body.append(dl, simTitle, jumpRow, stepRow, tuneTitle, radius.wrap, accMax.wrap, leadTitle, leadRow, routeRow);
+  body.append(dl, simTitle, jumpRow, contentRow, stepRow, tuneTitle, radius.wrap, accMax.wrap, leadTitle, leadRow, routeRow);
 
   function button(label, onClick) {
     const b = document.createElement('button');
