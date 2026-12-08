@@ -124,8 +124,11 @@
             "kort": "Waar dat duin nu ligt",
             "titel": "Waar dat duin nu ligt",
             "type": "kaart",
-            "afbeelding": null,
-            "_afbeeldingNaam": "p1-kaart-3850.png",
+            "afbeelding": {
+              "src": "assets/bewijs/p1-kaart-3850.jpg",
+              "alt": "Paleogeografische kaart 3850 v.Chr. (RCE) met de omtrek van het eiland: rivierduin op de Zuidpunt, keileem dwars door het midden"
+            },
+            "_afbeeldingNaam": "p1-kaart-3850.jpg",
             "_afbeeldingAlt": "Paleogeografische kaart 3850 v.Chr. (RCE) met de omtrek van het eiland: rivierduin op de Zuidpunt, keileem dwars door het midden",
             "bijschrift": "Alleen onder aan het eiland lag een rivierduin, langs een oude tak van de IJssel. Het duin is niet meer te zien: het ligt onder veen en klei.",
             "bron": "Kaart: RCE, eigen bewerking.",
@@ -304,7 +307,10 @@
             "kort": "Het slootprofiel",
             "titel": "Het slootprofiel op de Zuidpunt",
             "type": "foto",
-            "afbeelding": null,
+            "afbeelding": {
+              "src": "assets/bewijs/p2-slootprofiel.jpg",
+              "alt": "Slootprofiel op de Zuidpunt van Schokland: zand van het rivierduin, een zwarte veenlaag en grijze zeeklei"
+            },
             "_afbeeldingNaam": "p2-slootprofiel.jpg",
             "_afbeeldingAlt": "Slootprofiel op de Zuidpunt van Schokland: zand van het rivierduin, een zwarte veenlaag en grijze zeeklei",
             "bijschrift": "Wit uitgeloogd zand, veen, zeeklei.",
@@ -373,14 +379,22 @@
             {
               "kop": "Kaart A",
               "bijschrift": "Kaart A: het landschap rond 1100.",
-              "_afbeeldingNaam": "p3-kaart-1100.png",
-              "_afbeeldingAlt": "Reconstructie van de noordoostelijke Zuiderzee rond 1100: groot veengebied met bewoning rond Schokland"
+              "_afbeeldingNaam": "p3-kaart-1100.jpg",
+              "_afbeeldingAlt": "Reconstructie van de noordoostelijke Zuiderzee rond 1100: groot veengebied met bewoning rond Schokland",
+              "afbeelding": {
+                "src": "assets/bewijs/p3-kaart-1100.jpg",
+                "alt": "Reconstructie van de noordoostelijke Zuiderzee rond 1100: groot veengebied met bewoning rond Schokland"
+              }
             },
             {
               "kop": "Kaart B",
               "bijschrift": "Kaart B: het landschap rond 1400.",
-              "_afbeeldingNaam": "p3-kaart-1400.png",
-              "_afbeeldingAlt": "Reconstructie van de noordoostelijke Zuiderzee rond 1400: van het veengebied is alleen een smalle strook over met Emmeloord, Middelbuurt, Zuiderbuurt en Zuidert"
+              "_afbeeldingNaam": "p3-kaart-1400.jpg",
+              "_afbeeldingAlt": "Reconstructie van de noordoostelijke Zuiderzee rond 1400: van het veengebied is alleen een smalle strook over met Emmeloord, Middelbuurt, Zuiderbuurt en Zuidert",
+              "afbeelding": {
+                "src": "assets/bewijs/p3-kaart-1400.jpg",
+                "alt": "Reconstructie van de noordoostelijke Zuiderzee rond 1400: van het veengebied is alleen een smalle strook over met Emmeloord, Middelbuurt, Zuiderbuurt en Zuidert"
+              }
             },
             {
               "kop": "Vergelijk de kaarten",
@@ -465,8 +479,11 @@
             "kort": "Terpen en dijken",
             "titel": "Terpen en dijken",
             "type": "kaart",
-            "afbeelding": null,
-            "_afbeeldingNaam": "p3-landschapskaart-terpen.png",
+            "afbeelding": {
+              "src": "assets/bewijs/p3-landschapskaart-terpen.jpg",
+              "alt": "Archeologische landschapskaart van laatmiddeleeuws Schokland: tientallen kleine terpen en dijken op een luchtfoto"
+            },
+            "_afbeeldingNaam": "p3-landschapskaart-terpen.jpg",
             "_afbeeldingAlt": "Archeologische landschapskaart van laatmiddeleeuws Schokland: tientallen kleine terpen en dijken op een luchtfoto",
             "bijschrift": "Laatmiddeleeuws Schokland met tientallen terpen en dijken. De bewoners verdedigden zich, en toch verdween het land.",
             "bron": "Van Popta e.a. (2020), fig. 5.",
@@ -531,7 +548,10 @@
           "kort": "Kaart en brief, 1825",
           "titel": "De storm van februari 1825",
           "type": "kaart",
-          "afbeelding": null,
+          "afbeelding": {
+            "src": "assets/bewijs/p4-kaart-1825.jpg",
+            "alt": "Kaart der doorbraken en overstroming van Overijssel en Gelderland op 4 februari 1825, uitsnede met Schokland, Urk, Kampen en Vollenhove"
+          },
           "bijschrift": "“Kaart der doorbraken en overstroming van Overysel en Gelderland op den 4 feb.y 1825.” De rode lijn: dijken die niet alleen doorgebroken zijn, maar geheel weggespoeld.",
           "bron": "Universiteitsbibliotheek Utrecht, Bijzondere Collecties.",
           "inhoud": [
@@ -712,7 +732,10 @@
             "kort": "Het besluit, 1859",
             "titel": "Het besluit, 1 maart 1859",
             "type": "publicatie",
-            "afbeelding": null,
+            "afbeelding": {
+              "src": "assets/bewijs/p4-publicatie-1859.jpg",
+              "alt": "Handgeschreven publicatie van de burgemeester van Schokland, 1 maart 1859, over de ontvolking van het eiland"
+            },
             "bijschrift": "Publicatie van de burgemeester van Schokland.",
             "bron": "Afbeelding via Schokland door de eeuwen heen. Transcriptie: eigen lezing.",
             "inhoud": [

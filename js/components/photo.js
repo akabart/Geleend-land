@@ -1,11 +1,18 @@
 import { h } from './dom.js';
 
-// Fotovak: image null => vlak in --surface-alt. ratio bv. '4/3'. snede: schuine snede rechtsonder (uit bij scans).
+// Fotovak: image null => vlak in --surface-alt. ratio bv. '4/3'; ratio null => hele afbeelding, natuurlijke verhouding, tik opent groot. snede: schuine snede rechtsonder (uit bij scans).
 export function photoSlot({ caption, image = null, ratio = '4 / 3', alt = '', snede = true }) {
   const fig = h('figure', 'photo-slot');
   const box = h('div', 'photo-slot__box');
-  box.style.aspectRatio = ratio.replace('/', ' / ');
-  if (image) {
+  if (ratio) box.style.aspectRatio = ratio.replace('/', ' / ');
+  if (image && !ratio) {
+    box.classList.add('photo-slot__box--natural');
+    const a = h('a', 'photo-slot__zoom');
+    a.href = image; a.target = '_blank'; a.rel = 'noopener';
+    const img = h('img', 'photo-slot__img');
+    img.src = image; img.alt = alt; img.loading = 'lazy';
+    a.append(img); box.append(a);
+  } else if (image) {
     const img = h('img', 'photo-slot__img');
     img.src = image; img.alt = alt; img.loading = 'lazy';
     box.append(img);

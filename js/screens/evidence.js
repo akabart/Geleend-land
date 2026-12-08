@@ -15,13 +15,14 @@ export function stukBody(stuk, { withTitle = true } = {}) {
   }
   wrap.append(head);
   const img = stuk.afbeelding;
-  wrap.append(photoSlot({ caption: null, image: img?.src || null, alt: img?.alt || stuk.titel, ratio: '3/2', snede: false }));
+  const blokBeeld = (stuk.inhoud || []).some((b) => b.afbeelding);
+  if (img || !blokBeeld) wrap.append(photoSlot({ caption: null, image: img?.src || null, alt: img?.alt || stuk.titel, ratio: img ? null : '3/2', snede: false }));
   const cap = [stuk.bijschrift, stuk.bron].filter(Boolean).join(' ');
   if (cap) wrap.append(el('p', 'small', cap));
   for (const b of stuk.inhoud || []) {
     const blok = el('div', 'evidence-block');
     if (b.kop) blok.append(el('p', 'evidence-block__kop', b.kop));
-    if (b.afbeelding) blok.append(photoSlot({ caption: b.bijschrift, image: b.afbeelding.src, alt: b.afbeelding.alt, snede: false }));
+    if (b.afbeelding) blok.append(photoSlot({ caption: b.bijschrift, image: b.afbeelding.src, alt: b.afbeelding.alt, ratio: null, snede: false }));
     if (b.tekst) blok.append(el('p', '', b.tekst));
     if (b.citaat) blok.append(el('p', 'intro', `“${b.citaat}”`));
     if (b.lijst?.length) {

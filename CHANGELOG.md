@@ -20,3 +20,7 @@
 - Koppelingen: app.js laadt data/content.json + data/punten.json en zet `engine` in ctx; arrived.js gaat naar het verhaal als het punt inhoud heeft; log.js bewaart point:/evidence:/task:/now:-events (alleen samenvattingen); debug.js heeft "Spring naar punt n (inhoud)".
 - content.json: knoplabels uit Figma (Open het dossier, Naar de opdracht, Controleer, Hint (−{kosten} punten), Naar nu, Naar punt {n}, Terug naar het dossier, Opnieuw controleren, Probeer opnieuw, Hint {n} (−{kosten} punten), Terug naar de vraag, Kies een reden). Nog [ontbreekt]: knop.naarVerhaal, verder, naarAntwoord, naarMuseum, groepVerder, uitlegVerder, plaats, naarBewijs, task.goed, task.onthuld. Eigen tekst (niet uit Figma) voor o.a. knop.hintGratis/hintBekijk/terugNaarOpdracht, task.foutDenk, answer.onthuld, melding.*.
 - Review: ontbrekende knoplabels voorlopig ingevuld, `strings-fase1.json` opgegaan in `content.json`, contract aangevuld (bouwsteenregister, terugleesparameters).
+
+## Afbeeldingen bewijsstukken
+- Zeven afbeeldingen uit de PDF van het opdrachtendocument in `assets/bewijs/` (max. 1600 px, JPEG) en gekoppeld in `data/punten.json`.
+- Bewijsstukken tonen de hele afbeelding (niet bijgesneden); tik opent hem groot om in te zoomen.
