@@ -5,7 +5,11 @@ export function render({ route, geo, app, go }) {
   const root = el('div', 'screen-body');
 
   const foto = el('div', 'fotovak');
-  foto.append(el('p', 'fotovak__caption', t('start.foto')));
+  const img = document.createElement('img');
+  img.className = 'fotovak__img';
+  img.src = t('start.foto.src');
+  img.alt = t('start.foto');
+  foto.append(img);
 
   root.append(
     foto,

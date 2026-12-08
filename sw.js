@@ -9,7 +9,7 @@
 
 // <precache> (gegenereerd door tools/precache.mjs, niet met de hand aanpassen)
 const PRECACHE = {
-  version: "135a9539e20b",
+  version: "04edb6e989b3",
   fonts: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap",
   files: [
     ["assets/bewijs/p1-kaart-3850.jpg", "e5665852ae9d416d"],
@@ -20,6 +20,7 @@ const PRECACHE = {
     ["assets/bewijs/p3-landschapskaart-terpen.jpg", "7011e38856c7e4b9"],
     ["assets/bewijs/p4-kaart-1825.jpg", "b5a3f623237f0364"],
     ["assets/bewijs/p4-publicatie-1859.jpg", "3d45e2ee167c7f33"],
+    ["assets/foto/schokland-luchtfoto.jpg", "8073e80a24783a2c"],
     ["assets/icons/arrow-left.svg", "6cfd69ecae910ccd"],
     ["assets/icons/arrow-right.svg", "d3d26839fcc48e5b"],
     ["assets/icons/check.svg", "f851cae8bc82f6c4"],
@@ -32,12 +33,12 @@ const PRECACHE = {
     ["assets/icons/play.svg", "644ceb0de7555647"],
     ["assets/icons/warning.svg", "f6a6ece6ddf173f1"],
     ["assets/logo.svg", "e266cbf52a7f89dd"],
-    ["css/app.css", "472203fc41d63d37"],
+    ["css/app.css", "460a9541850eeba9"],
     ["css/components.css", "364fe8780001fa06"],
     ["css/leader.css", "d9cfd470cb467036"],
     ["css/screens.css", "2579b9d39a437f30"],
     ["css/tokens.css", "b478c61f28bf1044"],
-    ["data/content.json", "a5c161c310bab6d6"],
+    ["data/content.json", "d4272b7180044d9c"],
     ["data/punten.json", "d60574d8e16458a0"],
     ["data/punten.voorbeeld.json", "dd51cc7896efc749"],
     ["data/route-demo.json", "fdf378fb615a434c"],
@@ -75,7 +76,7 @@ const PRECACHE = {
     ["js/screens/museum.js", "225fec6bcf6caa51"],
     ["js/screens/now.js", "f5fe2dc5abdc6ffe"],
     ["js/screens/resume.js", "c141b0c407d1e855"],
-    ["js/screens/start.js", "f407d95d2af19dd2"],
+    ["js/screens/start.js", "534b5c4ed349b75b"],
     ["js/screens/statement.js", "ee3df8880c412dad"],
     ["js/screens/story.js", "ff45dbbd87208232"],
     ["js/screens/task.js", "8c4e3c2df8b0caf5"],

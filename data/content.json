@@ -166,5 +166,6 @@
   "knop.gaVerder": "Ga verder",
   "update.titel": "Nieuwe versie beschikbaar",
   "update.tekst": "Herlaad de app om de nieuwste versie te gebruiken.",
-  "update.knop": "Nu herladen"
+  "update.knop": "Nu herladen",
+  "start.foto.src": "assets/foto/schokland-luchtfoto.jpg"
 }

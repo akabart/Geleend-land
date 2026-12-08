@@ -155,6 +155,7 @@ img { display: block; }
 .emphasis { margin: 0; font-weight: var(--type-emphasis-weight); }
 
 .fotovak { position: relative; height: 200px; margin: calc(-1 * var(--space-5)) calc(-1 * var(--page-margin)) 0; background: var(--surface-alt); }
+.fotovak__img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .fotovak__caption { position: absolute; left: var(--page-margin); bottom: var(--space-1); margin: 0; color: var(--ink-muted); font-size: var(--type-small-size); }
 
 .info { margin: 0; }
