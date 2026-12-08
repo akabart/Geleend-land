@@ -95,6 +95,16 @@ img { display: block; }
   color: var(--on-brand);
 }
 .action-bar[hidden] { display: none; }
+.action-bar__score {
+  margin-right: auto;                 /* score links, knop rechts */
+  padding-right: var(--space-2);
+  font-size: var(--type-button-size);
+  line-height: var(--type-button-line);
+  font-weight: var(--type-button-weight);
+  color: var(--on-brand);
+  white-space: nowrap;
+}
+.action-bar__score[hidden] { display: none; }
 .btn-primary {
   display: flex;
   align-items: center;

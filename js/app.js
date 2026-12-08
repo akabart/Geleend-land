@@ -6,20 +6,25 @@ import { log } from './log.js';
 import * as geo from './geo.js';
 import { createEngine } from './engine.js';
 import { checks } from './tasks/index.js';
+import { createProgress, contentVersion, restoreScreen, INTRO_SCREENS } from './progress.js';
+import { END_ID } from './screens/flow.js';
 
 const progressEl = document.getElementById('progress');
 const barEl = document.getElementById('action-bar');
 const actionEl = document.getElementById('action');
 const labelEl = actionEl.querySelector('.btn-primary__label');
+const scoreEl = document.getElementById('score');
 const screenEl = document.getElementById('screen');
 
 let onAction = null;
 actionEl.addEventListener('click', () => { if (onAction) onAction(); });
 
+// setProgress(n, total) → "Punt n/total"; setProgress('Eindvraagstuk') → vaste kop; setProgress(null) verbergt.
 export function setProgress(n, total) {
   if (n == null) { progressEl.hidden = true; return; }
   progressEl.hidden = false;
   progressEl.innerHTML = '';
+  if (typeof n === 'string') { progressEl.textContent = n; return; }
   const b = document.createElement('b');
   b.textContent = `Punt ${n}`;
   progressEl.append(b, `/${total}`);
@@ -30,6 +35,13 @@ export function setAction(label, onClick) {
   barEl.hidden = false;
   labelEl.textContent = label;
   onAction = onClick || null;
+}
+
+// Totaalscore links in de actiebalk ("30 punten"); null verbergt. Zichtbaar zolang de actiebalk dat is.
+export function setScore(n) {
+  if (n == null) { scoreEl.hidden = true; scoreEl.textContent = ''; return; }
+  scoreEl.hidden = false;
+  scoreEl.textContent = t('actie.score', { punten: n });
 }
 
 export function showScreen(el) {
@@ -53,6 +65,7 @@ export const nextTarget = () => {
   return true;
 };
 export const resetRoute = () => { target = 0; geo.setTarget(0); };
+export const isLastTarget = () => !!route && target + 1 >= route.punten.length;
 export const permissionDenied = () => deniedSeen;
 export const acknowledgeDenied = () => { deniedSeen = true; };
 
@@ -78,15 +91,67 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible' && wantWake && !wake.active) requestWakeLock();
 });
 
+// Locatie + scherm aan: alleen aanroepen vanuit een tik (iOS).
+export function startWalking() {
+  geo.start();
+  keepAwake();
+  geo.setTarget(target);
+}
+
+// ── Groep (0.2) en voortgang (fase 3) ───────────────────────
+let group = { naam: '', aantal: null };
+let progress = null;
+export const getGroup = () => ({ ...group });
+export function setGroup({ naam = group.naam, aantal = group.aantal } = {}) {
+  group = { naam: String(naam ?? '').trim().slice(0, 60), aantal: aantal ?? null };
+  persist();
+}
+
+function persist() {
+  if (!progress || !engine || !currentName || currentName === 'resume') return;
+  progress.save({
+    engine: engine.state(),
+    target,
+    screen: { name: currentName, params: currentParams },
+    group,
+    score: engine.score(),
+  });
+}
+
+/** Testleider: alles terug naar het begin (voortgang, motor, doelpunt, groep). Het logboek blijft. */
+export function resetProgress() {
+  progress?.reset();
+  engine?.reset();
+  group = { naam: '', aantal: null };
+  geo.stop();
+  resetRoute();
+  log.event('progress:reset', {});
+  go('start');
+}
+
 const app = {
-  setProgress, setAction, showScreen, getTarget, nextTarget, resetRoute,
-  keepAwake, wake, acknowledgeDenied, permissionDenied,
+  setProgress, setAction, setScore, showScreen, getTarget, nextTarget, resetRoute, isLastTarget,
+  keepAwake, startWalking, wake, acknowledgeDenied, permissionDenied,
+  getGroup, setGroup, resetProgress,
 };
 
 // ── Schermwissel ────────────────────────────────────────────
-const PROGRESS_SCREENS = new Set(['walk', 'arrived', 'story', 'dossier', 'evidence', 'task', 'answer', 'now']);
+// Kop en score per scherm (midfi): puntschermen "Punt n/5" + score; eindvraagstuk "Eindvraagstuk" + score.
+const POINT_SCREENS = new Set(['walk', 'arrived', 'story', 'dossier', 'evidence', 'task', 'answer', 'now']);
+const HEADER_KEYS = { group: 'kop.groep', howto: 'kop.uitleg', museum: 'kop.eindvraagstuk', finish: 'kop.routeKlaar', statement: 'kop.totSlot' };
+const SCORE_SCREENS = new Set([...POINT_SCREENS, 'museum']);
 let currentName = null;
+let currentParams = {};
 let goToken = 0;
+
+function applyChrome(name, params) {
+  const end = String(params?.punt) === END_ID;
+  if (POINT_SCREENS.has(name) && end) setProgress(t('kop.eindvraagstuk'));
+  else if (POINT_SCREENS.has(name) && route) setProgress(target + 1, route.punten.length);
+  else if (HEADER_KEYS[name]) setProgress(t(HEADER_KEYS[name]));
+  else setProgress(null);
+  setScore(engine && SCORE_SCREENS.has(name) ? engine.score() : null);
+}
 
 export async function go(name, params = {}) {
   if (!/^[a-z-]+$/.test(name)) return;
@@ -99,13 +164,14 @@ export async function go(name, params = {}) {
   }
   if (token !== goToken) return;
   currentName = name;
-  if (route && PROGRESS_SCREENS.has(name)) setProgress(target + 1, route.punten.length);
-  else setProgress(null);
+  currentParams = params && typeof params === 'object' ? params : {};
+  applyChrome(name, currentParams);
   setAction(null);
   // Eerst het event: het vorige scherm ruimt zijn listeners op (AbortController), daarna bouwt het nieuwe.
   window.dispatchEvent(new CustomEvent('screen:change', { detail: { name } }));
   const ctx = { route, geo, app, config, params, go, engine };
   showScreen(mod.render(ctx));
+  persist();
 }
 export const currentScreen = () => currentName;
 
@@ -134,22 +200,52 @@ async function boot() {
   } catch (e) {
     return showError(t('fout.route', { fout: e.message }));
   }
+  let punten = [];
+  let version = 'geen';
   try {
     const res = await fetch(new URL('../data/punten.json', import.meta.url), { cache: 'no-cache' });
     if (!res.ok) throw new Error('punten.json ontbreekt');
-    engine = createEngine({ punten: await res.json(), checks });
+    const text = await res.text();
+    punten = JSON.parse(text);
+    version = contentVersion(text);
   } catch (e) {
     console.error('Inhoud niet geladen; punten werken als in fase 1', e);
-    engine = createEngine({ punten: [], checks });
   }
   log.init(config);
+
+  // Voortgang: zelfde route en zelfde punten.json → verder waar je was; anders schoon beginnen.
+  progress = createProgress({ route: routeName(), content: version });
+  const saved = progress.load();
+  const data = saved.status === 'ok' ? saved.data : null;
+  engine = createEngine({ punten, checks, state: data?.engine });
+  if (data) {
+    target = Math.min(data.target, route.punten.length - 1);
+    if (data.group && typeof data.group === 'object') group = { naam: String(data.group.naam ?? ''), aantal: data.group.aantal ?? null };
+  }
   geo.init(route, config);
-  geo.setTarget(0);
+  geo.setTarget(target);
+  const resume = data ? restoreScreen(data.screen, engine) : null;
+  log.event('progress:restore', {
+    status: saved.status,
+    scherm: data?.screen?.name ?? null,
+    naar: resume?.name ?? 'start',
+    doel: data ? target : null,
+    score: data ? engine.score() : null,
+  });
+  window.addEventListener('pagehide', () => progress.flush());
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') progress.flush(); });
+  for (const type of ['point:enter', 'evidence:open', 'task:answer', 'task:hint', 'task:reveal', 'task:done', 'now:answer']) {
+    window.addEventListener(type, () => persist());
+  }
+  window.addEventListener('task:done', () => { if (!scoreEl.hidden) setScore(engine.score()); });
+
   if (isDebug()) {
     try { (await import('./debug.js')).initDebug({ route, geo, app, config, log, go, engine }); }
     catch (e) { console.error('Testmodus niet geladen', e); }
   }
-  go('start');
+  if (!resume) go('start');
+  else if (INTRO_SCREENS.has(resume.name)) go(resume.name, resume.params);
+  else go('resume', { naar: resume });     // één tik: locatie + wake lock, dan verder
 }
 
 boot();

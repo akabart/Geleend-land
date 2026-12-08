@@ -122,6 +122,7 @@ export function initDebug({ route, geo, app, config, log, go, engine }) {
     button('Exporteer CSV', () => log.exportCSV()),
     button('Exporteer JSON', () => log.exportJSON()),
     button('Reset sessie', () => { log.reset(); location.reload(); }),
+    button('Voortgang wissen', () => app.resetProgress?.()),
   );
   const routeRow = document.createElement('div'); routeRow.className = 'dbg__row';
   const current = new URLSearchParams(location.search).get('route') || 'test';

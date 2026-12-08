@@ -24,3 +24,11 @@
 ## Afbeeldingen bewijsstukken
 - Zeven afbeeldingen uit de PDF van het opdrachtendocument in `assets/bewijs/` (max. 1600 px, JPEG) en gekoppeld in `data/punten.json`.
 - Bewijsstukken tonen de hele afbeelding (niet bijgesneden); tik opent hem groot om in te zoomen.
+
+## Fase 3 · Hele route
+- Nieuwe schermen: group (0.2, naam + aantal direct bewaard), howto (0.3), museum (M.1), finish (E.1, score, nepgetal "beter dan 72%", schematische waterstandgrafiek als inline SVG), statement (E.2, tekst lokaal bewaard bij input/blur/change/verlaten, "Plaats als" anoniem of met groepsnaam, alleen-lezen na "Achterlaten").
+- start.js gaat nu alleen naar group; locatie + wake lock starten bij de tik op howto ("Begin bij punt 1").
+- css/screens.css: velden, pillen, genummerde stappen, puntentabel, grafiek, radio's.
+- Volledige doorloop in headless Chrome (393x852, ?route=demo&debug=1): start t/m stelling zonder crash of console-fout; herladen midden in punt 3 geeft "Ga verder" en hervat de opdracht.
+- Nog [ontbreekt] in de inhoud: stap 2 uitleg, stelling, bevestiging na achterlaten, tekst "Kom je er niet?", audiolabel, Ortt-citaat, afleiders punt 5 en eindvraagstuk-antwoorden voor punt 2 en 4 ("wat gebeurde er").
+- Review: voortgang blijft bewaard bij tekstcorrecties in `punten.json` (alleen een andere opbouw start opnieuw); eindvraagstuk punt 2 en 4 "wat gebeurde er" telt voorlopig elk antwoord goed tot de juiste keuze vaststaat.

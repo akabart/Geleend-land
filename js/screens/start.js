@@ -22,11 +22,6 @@ export function render({ route, geo, app, go }) {
   root.append(info, el('p', 'small', t('start.browser')), el('p', 'emphasis', t('start.toestemming')));
   if (route.missingCoords) root.append(notice(t('start.missingCoords'), 'warning'));
 
-  app.setAction(t('start.actie'), () => {
-    geo.start();            // gebruikerstik: toestemming vragen
-    app.keepAwake();        // Wake Lock na dezelfde tik
-    geo.setTarget(0);
-    go('walk');
-  });
+  app.setAction(t('start.actie'), () => go('group'));   // toestemming/wake lock volgen op howto
   return root;
 }

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 361 300" width="361" height="300" font-family="Inter, system-ui, sans-serif" font-size="14">
+  <rect width="361" height="300" fill="#F5F5F5"/>
+  <!-- oude rivierloop -->
+  <path d="M -10 232 C 60 232 110 162 180 162 C 250 162 300 226 371 226" fill="none" stroke="#007D96" stroke-width="34"/>
+  <!-- duin (hoge plek): hoogtelijnen -->
+  <g fill="none" stroke="#000" stroke-width="1">
+    <ellipse cx="176" cy="102" rx="72" ry="41"/>
+    <ellipse cx="176" cy="102" rx="52" ry="29"/>
+    <ellipse cx="176" cy="102" rx="32" ry="16" fill="#F5F5F5"/>
+    <!-- hoge rug -->
+    <ellipse cx="306" cy="44" rx="46" ry="22"/>
+    <ellipse cx="306" cy="44" rx="26" ry="11"/>
+  </g>
+  <!-- bewoningssporen -->
+  <g fill="#000">
+    <circle cx="160" cy="91" r="3"/><circle cx="171" cy="88" r="3"/><circle cx="182" cy="85" r="3"/>
+    <circle cx="176" cy="96" r="3"/><circle cx="190" cy="92" r="3"/><circle cx="196" cy="100" r="3"/>
+    <circle cx="168" cy="104" r="3"/><circle cx="184" cy="105" r="3"/><circle cx="164" cy="109" r="3"/>
+  </g>
+  <!-- fuiken -->
+  <g fill="#000">
+    <path d="M 150 156 l 7 12 h -14 z"/><path d="M 176 151 l 7 12 h -14 z"/><path d="M 202 155 l 7 12 h -14 z"/>
+  </g>
+  <!-- labels -->
+  <g fill="#595959">
+    <text x="16" y="26">veen (nat)</text>
+    <text x="210" y="68">duin</text>
+    <text x="254" y="80">hoge rug</text>
+    <text x="268" y="260">rivier</text>
+  </g>
+</svg>

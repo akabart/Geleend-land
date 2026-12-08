@@ -31,8 +31,11 @@
           "kort": "Vondstkaart",
           "titel": "Wat archeologen vonden",
           "type": "kaart",
-          "afbeelding": null,
-          "_afbeeldingNaam": "p1-vondstkaart.png",
+          "afbeelding": {
+            "src": "assets/bewijs/p1-vondstkaart.svg",
+            "alt": "Vereenvoudigde opgravingstekening met hoogtelijnen, de oude rivierloop en symbolen voor vondsten (naar Ten Anscher e.a. 2021 en de paleogeografische kaart van 3850 v.Chr.)"
+          },
+          "_afbeeldingNaam": "p1-vondstkaart.svg",
           "_afbeeldingAlt": "Vereenvoudigde opgravingstekening met hoogtelijnen, de oude rivierloop en symbolen voor vondsten (naar Ten Anscher e.a. 2021 en de paleogeografische kaart van 3850 v.Chr.)",
           "bijschrift": null,
           "bron": "Vereenvoudigd naar Ten Anscher e.a. (2021) en de paleogeografische kaart van 3850 v.Chr. (RCE). Natekenen nog te bevestigen (B1).",
@@ -57,19 +60,37 @@
             "type": "aantikken",
             "vraag": "Waar stonden de huizen?",
             "instructie": "Tik op de tekening waar de mensen woonden.",
-            "afbeelding": null,
-            "_afbeeldingNaam": "p1-vondstkaart-tikken.png",
+            "afbeelding": {
+              "src": "assets/bewijs/p1-vondstkaart.svg",
+              "alt": "Vereenvoudigde opgravingstekening met hoogtelijnen, de oude rivierloop en symbolen voor vondsten (naar Ten Anscher e.a. 2021 en de paleogeografische kaart van 3850 v.Chr.)"
+            },
+            "_afbeeldingNaam": "p1-vondstkaart.svg",
             "zones": [
               {
+                "id": "A",
+                "label": "Plek A",
+                "x": 10,
+                "y": 30.7,
+                "w": 15.5,
+                "h": 18.7
+              },
+              {
                 "id": "B",
-                "label": "[ontbreekt: tikzones]",
-                "x": null,
-                "y": null,
-                "w": null,
-                "h": null
+                "label": "Plek B",
+                "x": 33.2,
+                "y": 27.7,
+                "w": 31,
+                "h": 29.3
+              },
+              {
+                "id": "C",
+                "label": "Plek C",
+                "x": 77,
+                "y": 5.3,
+                "w": 15.5,
+                "h": 18.7
               }
             ],
-            "_zones": "[ontbreekt: tikzones]",
             "n": 1,
             "juist": [
               "B"
@@ -1043,7 +1064,11 @@
             ],
             "juist": {
               "p2": [
-                "[ontbreekt: juiste keuze \"wat gebeurde er\" punt 2]",
+                [
+                  "zee",
+                  "land",
+                  "beide"
+                ],
                 "natuur"
               ],
               "p3": [
@@ -1051,7 +1076,11 @@
                 "beide"
               ],
               "p4": [
-                "[ontbreekt: juiste keuze \"wat gebeurde er\" punt 4]",
+                [
+                  "zee",
+                  "land",
+                  "beide"
+                ],
                 "beide"
               ],
               "p5": [
@@ -1063,7 +1092,8 @@
             "feedback": {
               "goed": null,
               "fout": null
-            }
+            },
+            "_open": "Voor p2 en p4 'wat gebeurde er' telt nu elk antwoord goed, tot Bart/Henk de juiste keuze vastlegt (B15)."
           },
           {
             "id": "eind-2",

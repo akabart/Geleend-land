@@ -66,3 +66,28 @@
 .feedback__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 .feedback__title { margin: 0; font-weight: var(--type-emphasis-weight); }
 .feedback__text { margin: 0; }
+
+/* fototegels */
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.tile { position: relative; display: block; width: 100%; min-height: 48px; padding: 0; text-align: left; background: var(--surface); color: var(--ink); border: 1px solid var(--ink); border-radius: 0; cursor: pointer; }
+.tile .photo-slot__caption { margin: 0; padding: var(--space-1); color: var(--ink); }
+.tile__mark { position: absolute; top: 8px; right: 8px; display: flex; align-items: center; gap: 4px; padding: 2px 6px; background: var(--surface); color: var(--ink); }
+.tile__mark:empty { display: none; }
+.tile__mark-text { font-size: var(--type-small-size); font-weight: var(--type-emphasis-weight); }
+.tile[data-state="selected"] { outline: 3px solid var(--surface-brand); outline-offset: -3px; }
+.tile[data-state="correct"] { background: var(--surface-signal); }
+.tile[data-state="wrong"] { background: var(--surface-alt); color: var(--ink-muted); border-color: var(--ink-muted); }
+.tile[data-state="wrong"] .photo-slot__caption { color: var(--ink-muted); }
+
+/* aantikken */
+.aantikken__stage { position: relative; width: 100%; background: var(--surface-alt); line-height: 0; }
+.aantikken__img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+.aantikken__zone { position: absolute; min-width: 48px; min-height: 48px; padding: 0; background: transparent; border: 2px dashed transparent; border-radius: 0; cursor: pointer; display: grid; place-items: center; color: var(--ink); line-height: 1; }
+.aantikken__letter { display: grid; place-items: center; width: 36px; height: 36px; border: 2px solid var(--ink); border-radius: 18px; background: var(--surface); font-size: var(--type-subhead-size); font-weight: var(--type-subhead-weight); }
+.aantikken__mark { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: center; align-items: center; gap: 4px; background: var(--surface); color: var(--ink); line-height: 1.4; }
+.aantikken__mark:empty { display: none; }
+.aantikken__mark-text { font-size: var(--type-small-size); font-weight: var(--type-emphasis-weight); }
+.aantikken__zone[data-state="selected"], .aantikken__zone[data-state="correct"], .aantikken__zone[data-state="wrong"] { border: 3px solid var(--surface-brand); }
+.aantikken__zone[data-state="selected"] .aantikken__letter { background: var(--surface-brand); border-color: var(--surface-brand); color: var(--on-brand); }
+.aantikken__zone[data-state="correct"] { border-color: var(--ink); background: rgba(60, 200, 110, 0.35); }
+.aantikken__zone[data-state="wrong"] { border: 3px dashed var(--ink-muted); }

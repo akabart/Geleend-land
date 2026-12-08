@@ -1,13 +1,32 @@
 // Gedeelde schermwissel voor de puntstroom (geen scherm zelf).
 // Verwerkt het scherm dat de engine teruggeeft; `walk` met `klaar` = punt is af → volgend doelpunt.
+// Fase 3: na het laatste punt → `museum`; het eindvraagstuk (punt "eind") eindigt met `finish` → `statement`.
+export const END_ID = 'eind';
+const isEnd = (id) => String(id) === END_ID;
+
+/** Pure vertaling van een motorscherm voor het eindvraagstuk: zijn `now` is E.1 + E.2. */
+export function endScreen(s) {
+  if (s && s.name === 'now' && isEnd(s.params?.punt)) return { name: 'finish', params: { punt: END_ID } };
+  return s;
+}
+
 export function goTo(ctx, s) {
   if (!s) return;
   if (s.name === 'walk' && s.params?.klaar != null) {
-    if (!ctx.app.nextTarget()) ctx.app.resetRoute();
+    if (isEnd(s.params.klaar)) {
+      // Stelling achtergelaten (of geen stelling in de inhoud): blijf op het slotscherm.
+      const punt = ctx.engine?.punt(END_ID);
+      ctx.go(punt?.naarNu ? 'statement' : 'finish', { punt: END_ID });
+      return;
+    }
+    if (ctx.app.nextTarget()) { ctx.go('walk'); return; }
+    if (ctx.engine?.has(END_ID)) { ctx.go('museum'); return; }
+    ctx.app.resetRoute();          // geen eindvraagstuk in de inhoud: fase-1-gedrag
     ctx.go('walk');
     return;
   }
-  ctx.go(s.name, s.params);
+  const e = endScreen(s);
+  ctx.go(e.name, e.params);
 }
 
 // Punt uit de engine halen; null als er geen inhoud is.

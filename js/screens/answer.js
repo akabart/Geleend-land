@@ -1,7 +1,7 @@
 import { t } from '../strings.js';
 import { feedbackBar } from '../components/feedback.js';
 import { el, heading } from './dom.js';
-import { goTo, currentPunt } from './flow.js';
+import { goTo, currentPunt, END_ID } from './flow.js';
 import { stukBody } from './evidence.js';
 
 export function render(ctx) {
@@ -20,6 +20,7 @@ export function render(ctx) {
   if (a.tekst) root.append(el('p', '', a.tekst));
   if (a.onthulling) root.append(stukBody(a.onthulling, { withTitle: false }));
   if (a.brug) root.append(el('p', 'emphasis', a.brug));
-  app.setAction(t('knop.naarNu'), () => goTo(ctx, engine.next()));
+  const label = String(punt.id) === END_ID ? t('knop.bekijkResultaat') : t('knop.naarNu');
+  app.setAction(label, () => goTo(ctx, engine.next()));
   return root;
 }

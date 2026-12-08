@@ -121,7 +121,7 @@ Bouwstenen (typevelden + `juist`; `answer` = wat render() via onChange teruggeef
 
 ### Score en toestand
 - Alleen de laatste stap van een opdracht scoort; eerdere stappen = denkstap: geen +10, geen −2, hints gratis. Laatste stap: goed +10, elke fout −2, hint 1 −2, hint 2 −3. Na 3 fouten in een stap: `onthuld` (oplossing tonen, verder kan). Score per opdracht = `max(0, min(10, (goed?10:0) − 2·fouten − hintkosten))`: **nooit onder 0**, zodat een vastgelopen opdracht de rest niet afstraft. Max. route = 60 (5 punten + eind; E.1).
-- `state()` (JSON, versie `v`; fase 3 bewaart dit als `localStorage['gl.voortgang.v1']`): `{ v:1, actief, punten:{ "4": { fase, stap, stappen:[{fouten,hints,opgelost,onthuld,antwoord,details}], gelezen:["A"], score|null, start, naarNu } }, dossier:[{punt,id}] }`. Onbekende `v` → schone toestand.
+- `state()` (JSON, versie `v`; fase 3 bewaart dit binnen `localStorage['gl.progress.v1']`, zie Fase 3): `{ v:1, actief, punten:{ "4": { fase, stap, stappen:[{fouten,hints,opgelost,onthuld,antwoord,details}], gelezen:["A"], score|null, start, naarNu } }, dossier:[{punt,id}] }`. Onbekende `v` → schone toestand.
 
 ### Log-events (CustomEvent op window via `emit`; log.js gaat hier ook naar luisteren)
 `point:enter {punt}`, `evidence:open {punt, stuk}`, `task:answer {punt, stap, type, correct, poging, fouten, delta, goed, totaal}`, `task:hint {punt, stap, nummer, kosten}`, `task:reveal {punt, stap, fouten}`, `task:done {punt, score, fouten, hints, foutenPerStap, hintsPerStap, onthuld, ms}`, `now:answer {punt, ingevuld}` (nooit de tekst zelf).
@@ -133,4 +133,39 @@ Bouwstenen (typevelden + `juist`; `answer` = wat render() via onChange teruggeef
 ## Aanvullingen na fase 2
 - Bouwstenen staan in een register: `js/tasks/index.js` (type → module). Een onbekend type toont een melding met "Verder".
 - Schermparameters voor teruglezen: `go('evidence', {punt, stuk, terug: 'dossier'|'task'})`; `vanaf` geeft de stap aan waar je naar terugkeert.
-- Score in de actiebalk (Figma) volgt in fase 3: `setAction` krijgt dan een optionele score.
+- Score in de actiebalk: zie Fase 3 (`setScore`).
+
+## Fase 3 · Hele route
+
+### Schermvolgorde
+```
+start (0.1) → group (0.2) → howto (0.3) → walk → arrived → story → dossier|evidence → task… → answer → now
+  → (punt 1–4) walk naar volgend punt · (punt 5) museum (M.1)
+museum → [Ik ben binnen] engine.enter('eind') → task stap 1 (M.2) → task stap 2 (M.3) → answer (M.4)
+  → finish (E.1) → statement (E.2) → statement (geplaatst)
+```
+- Alles via `goTo(ctx, s)` uit `js/screens/flow.js`: `walk{klaar}` van het laatste punt → `museum` (alleen als `engine.has('eind')`, anders fase-1-gedrag: opnieuw bij punt 1). Het `now` van punt `"eind"` wordt `finish` (`endScreen(s)`, puur). `walk{klaar:'eind'}` → `statement` (of `finish` als `eind.naarNu` ontbreekt). `END_ID = 'eind'`.
+- Het eindvraagstuk is een gewoon punt voor de motor (task/answer met `params.punt === 'eind'`); de doel-index (`app.getTarget()`) blijft op het laatste routepunt.
+- Locatie: `start` vraagt nog niets. `howto` roept bij de tik `app.startWalking()` aan (= `geo.start()` + `keepAwake()` + `geo.setTarget(target)`), daarna `go('walk')`.
+
+### Kop en score (app.js regelt dit in `go()`; schermen doen niets)
+- `setProgress(n, total)` zoals fase 0; nieuw: `setProgress('tekst')` toont een vaste kop. Kop per scherm: puntschermen "Punt n/5"; `group` `kop.groep`, `howto` `kop.uitleg`, `museum` en alle schermen met `params.punt === 'eind'` `kop.eindvraagstuk`, `finish` `kop.routeKlaar`, `statement` `kop.totSlot`; `start`/`resume`/`denied` geen.
+- `setScore(n|null)`: totaalscore links in de actiebalk (`<span class="action-bar__score" id="score">`, tekst `actie.score` "{punten} punten"). Gekozen boven een derde argument van `setAction`: de score is per scherm(type) en niet per knop. Zichtbaar op `walk arrived story dossier evidence task answer now museum` (midfi 4.x, M.1–M.4); niet op 0.x, E.1, E.2. Ververst bij `task:done`. `setAction(null)` verbergt de hele balk, dus ook de score.
+
+### Nieuwe schermen (bouwer: Sonnet). ctx zoals fase 2; app-API hieronder.
+- **start** (0.1, bestaat): actie `start.actie` → alleen `go('group')`; `geo.start()`/`keepAwake()` verhuizen naar howto (bouwer past start.js aan, samen met group/howto).
+- **group** (0.2): kop `groep.eyebrow`/`groep.titel`; tekstveld `groep.naam.label` + placeholder `groep.naam.placeholder` (vooringevuld met `app.getGroup().naam`); keuzes `groep.aantal.1..4` (4 pillen, één selecteerbaar, `aria-pressed`); tipblok `groep.tip.label`/`groep.tip.tekst`. Elke wijziging → `app.setGroup({naam, aantal})` (aantal = 1..4 of null). Actie `knop.groepVerder` → `go('howto')`.
+- **howto** (0.3): kop `uitleg.titel`/`uitleg.sub`; genummerde lijst 1–5 `uitleg.stap.{n}.titel/.tekst`; blok `uitleg.punten.titel` met drie rijen `uitleg.punten.{goed|fout|hint}.label/.waarde` en `uitleg.punten.noot`. Actie `knop.beginPunt1` → `app.startWalking(); go('walk')` (tik = toestemming + wake lock).
+- **museum** (M.1): zoals `walk` maar zonder geofence/afstand en zonder `geo:arrived`: eyebrow `museum.eyebrow`, titel `museum.titel`, kaart met `createMap(route)` + `setCurrent(route.punten.length)` (alles afgevinkt), paneel `walk.zoek` + `engine.punt('eind').lopen.zoek`, noot `museum.noot`; secundaire knop `museum.nietGevonden` → toont `museum.nietGevonden.tekst`. Actie `knop.ikBenBinnen` → `goTo(ctx, engine.enter('eind'))`.
+- **finish** (E.1): eyebrow `einde.titel`, titel `einde.punten` met `engine.score()`, `einde.vergelijking` met `{pct: t('einde.pct')}` (voorlopig nepgetal); schematische SVG-grafiek (zee stijgt, land zakt, punt 1–5, vak 2100 met "?"), labels `einde.grafiek.*`, `einde.grafiek.noot`; slottekst `einde.tekst`. Actie `knop.naarStelling` → `go('statement', {punt:'eind'})` (alleen als `engine.punt('eind').naarNu`, anders geen actiebalk).
+- **statement** (E.2): eyebrow `stelling.eyebrow`, titel `stelling.titel`; blok `stelling.label` + stellingtekst = `engine.punt('eind').naarNu.vraag`; textarea `stelling.antwoord.label`/`.placeholder`; radio "Plaats als" `stelling.plaats.anoniem` / `stelling.plaats.groep` met `{groep: app.getGroup().naam}` (groepsoptie alleen als er een naam is); `stelling.moderatie`. Herstel invoer uit `engine.progress('eind').naarNu` = `{tekst, plaats:'anoniem'|'groep'}`. Op `change` van het veld → `engine.setNow({tekst, plaats})` (alleen lokaal; log ziet alleen `ingevuld`). Actie `knop.achterlaten` → `engine.setNow(…); goTo(ctx, engine.next())`. Geplaatst = `engine.progress('eind').fase === 'done'`: velden alleen-lezen, melding `stelling.bedankt`, geen actiebalk.
+- `answer` van `eind` gebruikt `knop.bekijkResultaat` (al gedaan); `now` van punt 5 heeft `knop.naarMuseum` (bestond al).
+
+### Voortgang (`js/progress.js`, geen DOM)
+- `localStorage['gl.progress.v1']` = `{ v:1, route, content, savedAt, engine: engine.state(), target, screen:{name, params}, group:{naam, aantal}, score }`. `content` = `contentVersion(tekst van punten.json)` = `"<versie>:<fnv-hash>"`: elke wijziging in punten.json geldt als andere inhoud.
+- `createProgress({route, content, storage?, delay=400})` → `load()` → `{status:'ok', data}` of `{status:'geen'|'kapot'|'versie'|'route'|'inhoud'}` (bij alles behalve ok/geen wordt de opslag gewist), `save(snapshot)` (debounced), `flush()`, `reset()`. Nooit een exception naar buiten.
+- `restoreScreen(saved, engine)`: direct terug naar `start group howto walk arrived museum finish statement`; puntschermen (`story dossier evidence task answer now`) → `engine.current()` (begin van de huidige stap; `evidence` vanuit de opdracht wordt dus `task`); al afgerond punt, `denied`, `resume`, onbekend → `walk`.
+- app.js: schrijft na elke `go()` en bij `point:enter evidence:open task:* now:answer` en `setGroup`; `flush()` bij `pagehide`/verbergen. Herstel: intro-schermen direct; anders scherm **resume** ("Ga verder", `hervat.*`, `knop.gaVerder`): één tik → `app.startWalking()` → het herstelde scherm. Nooit automatisch `geo.start()`.
+- `app.resetProgress()`: wist voortgang, motor, groep, doelpunt, stopt geo, `go('start')`. Debug-menu: knop "Voortgang wissen". Het logboek blijft.
+- Log-events: `progress:restore {status, scherm, naar, doel, score}` (bij elke opstart), `progress:reset {}`.
+- Nieuwe app-API: `setScore(n)`, `setProgress('tekst')`, `startWalking()`, `getGroup()`, `setGroup({naam, aantal})`, `resetProgress()`, `isLastTarget()`.

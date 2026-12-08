@@ -258,7 +258,9 @@ export function createEngine({ punten, checks = {}, emit = defaultEmit, now = Da
       const p = prog();
       if (!p) return;
       p.naarNu = clone(value) ?? null;
-      const ingevuld = typeof value === 'string' ? value.trim().length > 0 : value != null;
+      // Stelling (eind): { tekst, plaats }; telt als ingevuld als de tekst niet leeg is.
+      const v = value && typeof value === 'object' && !Array.isArray(value) && 'tekst' in value ? value.tekst : value;
+      const ingevuld = typeof v === 'string' ? v.trim().length > 0 : v != null;
       emit('now:answer', { punt: s.actief, ingevuld });
     },
 
