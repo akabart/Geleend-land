@@ -1,0 +1,24 @@
+# Werkt de offline-lijst in sw.js automatisch bij als iemand iets wijzigt
+# (bijv. een tekst in data/*.json via de GitHub-website) zonder `node tools/precache.mjs`.
+name: Offline-lijst bijwerken
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  precache:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/precache.mjs
+      - name: Commit als sw.js is veranderd
+        run: |
+          if git diff --quiet sw.js; then echo "sw.js is actueel"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Offline-lijst bijgewerkt (automatisch)"
+          git push
