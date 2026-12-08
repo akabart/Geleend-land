@@ -169,3 +169,16 @@ museum → [Ik ben binnen] engine.enter('eind') → task stap 1 (M.2) → task s
 - `app.resetProgress()`: wist voortgang, motor, groep, doelpunt, stopt geo, `go('start')`. Debug-menu: knop "Voortgang wissen". Het logboek blijft.
 - Log-events: `progress:restore {status, scherm, naar, doel, score}` (bij elke opstart), `progress:reset {}`.
 - Nieuwe app-API: `setScore(n)`, `setProgress('tekst')`, `startWalking()`, `getGroup()`, `setGroup({naam, aantal})`, `resetProgress()`, `isLastTarget()`.
+
+## Fase 4 · Offline
+- `sw.js` (root, scope = map van de app; werkt op `/Geleend-land/` en lokaal op `/`). Eén cache per versie `geleend-land:precache:<versie>` met alle app-bestanden (`index.html css/ js/ data/ assets/`, ook dynamisch geladen schermen/tasks/debug/leader); fonts apart in `geleend-land:fonts`. Geen GPS-/logdata in caches (die blijven in localStorage).
+- Precache-lijst + versie staan in `sw.js` tussen `// <precache>` en `// </precache>`, gegenereerd door `node tools/precache.mjs` (`--check` = alleen controleren). Bewust in sw.js en niet in een los json-bestand: de browser ziet een update alleen als de bytes van sw.js veranderen. Versie = hash over alle bestandshashes (SHA-256, tekst CRLF→LF).
+- Installeren is alles-of-niets: elk bestand wordt opgehaald als `pad?v=<hash>` (langs browser- en CDN-cache) en op hash gecontroleerd; één afwijking → installatie mislukt, de oude versie blijft draaien. Een afgebroken poging hergebruikt al goede bestanden.
+- Ophalen: app-bestanden cache-first uit de eigen versie (ook `data/*.json`, ondanks `cache:'no-cache'`); navigatie naar `./` of `index.html` (met elke query) → `index.html` uit de cache; onbekende paden → netwerk, niets bewaren. Google Fonts stale-while-revalidate; zonder cache en zonder antwoord binnen 3 s een lege stylesheet → `system-ui`.
+- Updates: eerste installatie neemt de pagina meteen over (`clients.claim`). Een nieuwe versie wacht (geen automatische `skipWaiting`). Alleen op een veilig scherm (`start`, `finish`) toont `js/offline.js` boven het scherm een melding `update.titel`/`update.tekst` met secundaire knop `update.knop` → `SKIP_WAITING` → herladen. Anders wordt hij actief zodra alle tabbladen van de app dicht zijn geweest. Op een veilig scherm kijkt de app hooguit eens per 10 min of er een update is.
+- `js/offline.js` (app.js laadt het na `boot()` en roept `registerSW()` aan; alleen op https of localhost):
+  - `registerSW()` – één keer; registreert `sw.js` met `updateViaCache:'none'`.
+  - `swInfo()` → `Promise<{ supported, controlled, version, files, cached, fonts, offlineReady, updateWaiting }>` – nooit een exception. `files` = aantal in de lijst, `cached` = aantal daarvan in de cache, `offlineReady` = pagina bediend door de sw én `cached === files`. Voor het testleider-menu: toon versie, `cached/files` en offline-klaar ja/nee.
+  - `applyUpdate()` – nieuwe versie activeren en herladen (alleen vanuit een tik op een veilig moment); `updateWaiting()` → boolean; `SAFE_SCREENS`.
+- Log-events: `sw:status {versie, offline}` (bij opstart), `sw:update {}` (nieuwe versie klaar), `sw:apply {}` (tik op herladen).
+- Werkwijze: na elke wijziging aan app-bestanden `node tools/precache.mjs` vóór commit; `node test/precache.test.mjs` faalt anders. Browsertest (headless Chrome): `node test/sw.browser.mjs`.

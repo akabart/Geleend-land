@@ -32,3 +32,7 @@
 - Volledige doorloop in headless Chrome (393x852, ?route=demo&debug=1): start t/m stelling zonder crash of console-fout; herladen midden in punt 3 geeft "Ga verder" en hervat de opdracht.
 - Nog [ontbreekt] in de inhoud: stap 2 uitleg, stelling, bevestiging na achterlaten, tekst "Kom je er niet?", audiolabel, Ortt-citaat, afleiders punt 5 en eindvraagstuk-antwoorden voor punt 2 en 4 ("wat gebeurde er").
 - Review: voortgang blijft bewaard bij tekstcorrecties in `punten.json` (alleen een andere opbouw start opnieuw); eindvraagstuk punt 2 en 4 "wat gebeurde er" telt voorlopig elk antwoord goed tot de juiste keuze vaststaat.
+
+## Fase 4 · Testklaar
+- Testleider-menu (`js/leader.js`, `css/leader.css`): 3× tikken op het logo binnen 1,5 s opent een volledig-scherm-blad met springen naar elk scherm, reset (met bevestiging in het menu), export CSV/JSON, routewissel, testmodus aan/uit en info; logt `leader:open` en `leader:action`.
+- Review: offline-status (offline-klaar, bestanden in cache, versie) zichtbaar in het testleider-menu.

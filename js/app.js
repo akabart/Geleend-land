@@ -8,6 +8,7 @@ import { createEngine } from './engine.js';
 import { checks } from './tasks/index.js';
 import { createProgress, contentVersion, restoreScreen, INTRO_SCREENS } from './progress.js';
 import { END_ID } from './screens/flow.js';
+import { initLeader } from './leader.js';
 
 const progressEl = document.getElementById('progress');
 const barEl = document.getElementById('action-bar');
@@ -239,6 +240,8 @@ async function boot() {
   }
   window.addEventListener('task:done', () => { if (!scoreEl.hidden) setScore(engine.score()); });
 
+  initLeader({ route, geo, app, config, log, go, engine });
+
   if (isDebug()) {
     try { (await import('./debug.js')).initDebug({ route, geo, app, config, log, go, engine }); }
     catch (e) { console.error('Testmodus niet geladen', e); }
@@ -249,3 +252,6 @@ async function boot() {
 }
 
 boot();
+
+// Offline (fase 4.2): service worker + update-melding op een veilig moment; zie js/offline.js.
+import('./offline.js').then((m) => m.registerSW()).catch((e) => console.error('Offline niet geladen', e));

@@ -14,4 +14,5 @@ Wandelroute-app voor Museum Schokland. Volledig plan: `plan.md` (lees alleen de 
 ## Werken
 - Lees `docs/contracten.md` voor module-API's en naamgeving; wijzig het contract niet zelf, meld het voorstel terug.
 - Figma: `docs/figma-index.md` heeft de node-id's. Haal alleen de schermen/componenten op die je taak noemt.
+- Na elke wijziging aan app-bestanden `node tools/precache.mjs` draaien vóór commit (werkt de offline-lijst en versie in `sw.js` bij; `test/precache.test.mjs` faalt als je het vergeet).
 - Terugmelding aan de regisseur: max. 10 regels (bestanden, wat werkt, open vragen). Zeg expliciet wat niet op een apparaat getest is.

@@ -163,5 +163,8 @@
   "hervat.eyebrow": "[ontbreekt: bovenregel scherm verder gaan na herladen]",
   "hervat.titel": "[ontbreekt: titel scherm verder gaan na herladen]",
   "hervat.tekst": "[ontbreekt: uitleg verder gaan na herladen (locatie gaat weer aan)]",
-  "knop.gaVerder": "Ga verder"
+  "knop.gaVerder": "Ga verder",
+  "update.titel": "Nieuwe versie beschikbaar",
+  "update.tekst": "Herlaad de app om de nieuwste versie te gebruiken.",
+  "update.knop": "Nu herladen"
 }

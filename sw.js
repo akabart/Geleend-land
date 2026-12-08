@@ -1,0 +1,222 @@
+// Service worker (fase 4.2): de hele app offline, in één versie tegelijk.
+// - Installeren: alle bestanden uit PRECACHE ophalen, elk controleren op inhoudshash. Pas als
+//   ALLES klopt is de nieuwe versie klaar; anders blijft de oude gewoon draaien (atomair).
+// - De pagina krijgt altijd bestanden uit de cache van de versie die haar bedient: nooit half oud/half nieuw.
+// - Nieuwe versie wacht tot de app daar om vraagt (SKIP_WAITING) of alle tabbladen dicht zijn.
+// - Google Fonts: stale-while-revalidate in een eigen cache; zonder netwerk valt Inter terug op system-ui.
+// - Er komt nooit GPS- of logdata in een cache (die staan alleen in localStorage).
+// De lijst hieronder NIET met de hand aanpassen: `node tools/precache.mjs`.
+
+// <precache> (gegenereerd door tools/precache.mjs, niet met de hand aanpassen)
+const PRECACHE = {
+  version: "135a9539e20b",
+  fonts: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap",
+  files: [
+    ["assets/bewijs/p1-kaart-3850.jpg", "e5665852ae9d416d"],
+    ["assets/bewijs/p1-vondstkaart.svg", "421e502477e3b1e7"],
+    ["assets/bewijs/p2-slootprofiel.jpg", "d34ddd54d60affec"],
+    ["assets/bewijs/p3-kaart-1100.jpg", "e206382ca0371abe"],
+    ["assets/bewijs/p3-kaart-1400.jpg", "01d199d7dedcb5a0"],
+    ["assets/bewijs/p3-landschapskaart-terpen.jpg", "7011e38856c7e4b9"],
+    ["assets/bewijs/p4-kaart-1825.jpg", "b5a3f623237f0364"],
+    ["assets/bewijs/p4-publicatie-1859.jpg", "3d45e2ee167c7f33"],
+    ["assets/icons/arrow-left.svg", "6cfd69ecae910ccd"],
+    ["assets/icons/arrow-right.svg", "d3d26839fcc48e5b"],
+    ["assets/icons/check.svg", "f851cae8bc82f6c4"],
+    ["assets/icons/chevron-down.svg", "b6a7d144e13daebf"],
+    ["assets/icons/chevron-left.svg", "372871cc2532df93"],
+    ["assets/icons/chevron-right.svg", "dd4a2d2b0f485977"],
+    ["assets/icons/close.svg", "0fa1bc4630b19214"],
+    ["assets/icons/menu.svg", "2e18f1df19f97d1e"],
+    ["assets/icons/pause.svg", "61b5d16ca390ce9f"],
+    ["assets/icons/play.svg", "644ceb0de7555647"],
+    ["assets/icons/warning.svg", "f6a6ece6ddf173f1"],
+    ["assets/logo.svg", "e266cbf52a7f89dd"],
+    ["css/app.css", "472203fc41d63d37"],
+    ["css/components.css", "364fe8780001fa06"],
+    ["css/leader.css", "d9cfd470cb467036"],
+    ["css/screens.css", "2579b9d39a437f30"],
+    ["css/tokens.css", "b478c61f28bf1044"],
+    ["data/content.json", "a5c161c310bab6d6"],
+    ["data/punten.json", "d60574d8e16458a0"],
+    ["data/punten.voorbeeld.json", "dd51cc7896efc749"],
+    ["data/route-demo.json", "fdf378fb615a434c"],
+    ["data/route-schokland.json", "bc90d97105600cc2"],
+    ["data/route-test.json", "28845471258f2d59"],
+    ["index.html", "256d7fd902a6af70"],
+    ["js/app.js", "ea829eb435ab8819"],
+    ["js/components/audio.js", "eff6708ddb3ae76a"],
+    ["js/components/dom.js", "112843a76e45e765"],
+    ["js/components/evidence.js", "21427ece13f549a2"],
+    ["js/components/feedback.js", "45354380ff82c543"],
+    ["js/components/option.js", "8977e01fc7974733"],
+    ["js/components/photo.js", "24a69c9aeeb03b5b"],
+    ["js/components/select.js", "f57cdad6acef87cf"],
+    ["js/config.js", "c3be1671de216a70"],
+    ["js/debug.js", "359ead506f9ab655"],
+    ["js/engine.js", "5bc0e56660116433"],
+    ["js/geo.js", "1ea169abb000e121"],
+    ["js/leader.js", "c3304bdf2ae48c37"],
+    ["js/log.js", "0c64a52154deeb88"],
+    ["js/map.js", "358d778f61a7b87a"],
+    ["js/offline.js", "1155d6720bad7f2e"],
+    ["js/progress.js", "2e409b0f90f02c24"],
+    ["js/route.js", "0c0b5c81c0378891"],
+    ["js/screens/answer.js", "8039cfe8ab7e7445"],
+    ["js/screens/arrived.js", "eac506e796ce7f15"],
+    ["js/screens/denied.js", "695f2539cb5bbcae"],
+    ["js/screens/dom.js", "c20c5956f043cbde"],
+    ["js/screens/dossier.js", "3fa90b8cfc2b8b89"],
+    ["js/screens/evidence.js", "9b92db18d8166f96"],
+    ["js/screens/finish.js", "24b28d79d470e268"],
+    ["js/screens/flow.js", "192a2d4c198ec872"],
+    ["js/screens/group.js", "f90a0d40b4664f7b"],
+    ["js/screens/howto.js", "44bd4608fe332841"],
+    ["js/screens/museum.js", "225fec6bcf6caa51"],
+    ["js/screens/now.js", "f5fe2dc5abdc6ffe"],
+    ["js/screens/resume.js", "c141b0c407d1e855"],
+    ["js/screens/start.js", "f407d95d2af19dd2"],
+    ["js/screens/statement.js", "ee3df8880c412dad"],
+    ["js/screens/story.js", "ff45dbbd87208232"],
+    ["js/screens/task.js", "8c4e3c2df8b0caf5"],
+    ["js/screens/walk.js", "ad10a9476186a112"],
+    ["js/strings.js", "feb90c553eac1d54"],
+    ["js/tasks/aantikken.js", "e2bcb6cffd025dc6"],
+    ["js/tasks/fototegels.js", "86eb4db267e0e40d"],
+    ["js/tasks/index.js", "a42007acac23d7de"],
+    ["js/tasks/keuze.js", "3df4a4a6d918bae9"],
+    ["js/tasks/kiesN.js", "37e7235bc5d77c3f"],
+    ["js/tasks/koppelen.js", "bc46d4c10f775709"],
+  ],
+};
+// </precache>
+
+const PREFIX = 'geleend-land:';
+const CACHE = `${PREFIX}precache:${PRECACHE.version}`;
+const FONTS = `${PREFIX}fonts`;
+const FONT_HOSTS = new Set(['fonts.googleapis.com', 'fonts.gstatic.com']);
+const FONT_TIMEOUT_MS = 3000;
+const TEXT = /\.(html|css|js|mjs|json|svg|md|txt)$/i;
+
+const scope = () => self.registration.scope;
+const abs = (path) => new URL(path, scope()).href;
+const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+
+// Zelfde hash als tools/precache.mjs (SHA-256, tekst CRLF → LF, 16 hex).
+async function hashOf(res, path) {
+  let bytes = await res.clone().arrayBuffer();
+  if (TEXT.test(path)) {
+    const text = new TextDecoder('utf-8', { ignoreBOM: true }).decode(bytes).replace(/\r\n/g, '\n');
+    bytes = new TextEncoder().encode(text);
+  }
+  return hex(await crypto.subtle.digest('SHA-256', bytes)).slice(0, 16);
+}
+
+// ── Installeren: alles of niets ─────────────────────────────
+async function precache() {
+  const cache = await caches.open(CACHE);
+  await Promise.all(PRECACHE.files.map(async ([path, hash]) => {
+    const url = abs(path);
+    // Een eerdere, afgebroken poging (slecht bereik) hoeft goede bestanden niet opnieuw te halen.
+    const have = await cache.match(url);
+    if (have && (await hashOf(have, path)) === hash) return;
+    // ?v=hash + reload: langs browser- en CDN-cache, zodat we echt deze inhoud krijgen.
+    const res = await fetch(`${url}?v=${hash}`, { cache: 'reload' });
+    if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`);
+    const got = await hashOf(res, path);
+    if (got !== hash) throw new Error(`${path}: inhoud wijkt af (${got} ≠ ${hash}); deploy nog bezig?`);
+    // Zonder ?v= in response.url: anders krijgen modules een afwijkende import.meta.url.
+    await cache.put(url, new Response(await res.blob(), { status: res.status, statusText: res.statusText, headers: res.headers }));
+  }));
+}
+
+self.addEventListener('install', (e) => { e.waitUntil(precache()); });
+
+// ── Activeren: oude versies weg, pagina's overnemen ─────────
+self.addEventListener('activate', (e) => {
+  e.waitUntil((async () => {
+    for (const key of await caches.keys()) {
+      if (key.startsWith(`${PREFIX}precache:`) && key !== CACHE) await caches.delete(key);
+    }
+    await self.clients.claim();
+    warmFonts().catch(() => {});
+  })());
+});
+
+// Lettertype alvast ophalen (best effort): bij de allereerste opstart liep dat nog buiten de sw om.
+async function warmFonts() {
+  if (!PRECACHE.fonts) return;
+  const cache = await caches.open(FONTS);
+  if (await cache.match(PRECACHE.fonts)) return;
+  const css = await fetch(PRECACHE.fonts, { mode: 'cors' });
+  if (!css.ok) return;
+  const text = await css.clone().text();
+  const urls = [...text.matchAll(/url\((https:\/\/fonts\.gstatic\.com\/[^)]+)\)/g)].map((m) => m[1]);
+  await Promise.all(urls.map(async (u) => {
+    if (await cache.match(u)) return;
+    const r = await fetch(u, { mode: 'cors' });
+    if (r.ok) await cache.put(u, r);
+  }));
+  await cache.put(PRECACHE.fonts, css);
+}
+
+// ── Ophalen ─────────────────────────────────────────────────
+self.addEventListener('fetch', (e) => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin === self.location.origin) {
+    if (url.href.startsWith(scope())) e.respondWith(fromPrecache(req, url));
+  } else if (FONT_HOSTS.has(url.hostname)) {
+    e.respondWith(fromFonts(e, url));
+  }
+});
+
+// App-bestanden: cache-first uit de eigen versie. Navigatie naar de app (ook ?route=…&debug=1) → index.html.
+async function fromPrecache(req, url) {
+  const root = new URL(scope()).pathname;
+  const isApp = req.mode === 'navigate' && (url.pathname === root || url.pathname === `${root}index.html`);
+  const key = isApp ? abs('index.html') : url.origin + url.pathname;
+  const cache = await caches.open(CACHE);
+  const hit = await cache.match(key);
+  return hit || fetch(req);           // niet in de lijst (bijv. test/): gewoon netwerk, niets bewaren
+}
+
+// Fonts: stale-while-revalidate; zonder cache en zonder (snel) netwerk geen blokkade.
+async function fromFonts(e, url) {
+  const cache = await caches.open(FONTS);
+  const hit = await cache.match(e.request);
+  const net = fetch(e.request).then(async (res) => {
+    if (res.ok || res.type === 'opaque') await cache.put(e.request, res.clone());
+    return res;
+  });
+  e.waitUntil(net.then(() => {}, () => {}));
+  if (hit) return hit;
+  const timeout = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), FONT_TIMEOUT_MS));
+  try {
+    return await Promise.race([net, timeout]);
+  } catch {
+    // Lege stylesheet: de pagina rendert meteen met system-ui.
+    if (url.hostname === 'fonts.googleapis.com') return new Response('', { headers: { 'Content-Type': 'text/css' } });
+    return Response.error();
+  }
+}
+
+// ── Berichten van de app (js/offline.js) ────────────────────
+self.addEventListener('message', (e) => {
+  const type = e.data?.type;
+  if (type === 'SKIP_WAITING') self.skipWaiting();
+  else if (type === 'INFO' && e.ports[0]) e.waitUntil(info().then((i) => e.ports[0].postMessage(i)));
+});
+
+async function info() {
+  const have = new Set();
+  if (await caches.has(CACHE)) for (const r of await (await caches.open(CACHE)).keys()) have.add(r.url);
+  const fonts = (await caches.has(FONTS)) ? (await (await caches.open(FONTS)).keys()).length : 0;
+  return {
+    version: PRECACHE.version,
+    files: PRECACHE.files.length,
+    cached: PRECACHE.files.filter(([p]) => have.has(abs(p))).length,
+    fonts,
+  };
+}

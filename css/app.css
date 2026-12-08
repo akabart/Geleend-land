@@ -171,6 +171,10 @@ img { display: block; }
 .notice { display: flex; gap: var(--space-1); align-items: flex-start; padding: var(--space-2); border: 2px solid var(--ink); background: var(--surface); color: var(--ink); }
 .notice[hidden] { display: none; }
 .notice p { margin: 0; font-weight: var(--type-emphasis-weight); }
+/* Update-melding (js/offline.js), alleen op start en Route klaar */
+.update-notice { margin-bottom: var(--space-2); }
+.update-notice__body { display: flex; flex-direction: column; gap: var(--space-1); }
+.update-notice p.update-notice__text { font-weight: var(--type-body-weight); }
 
 .btn-secondary {
   display: flex; align-items: center; justify-content: space-between; align-self: flex-start;

@@ -1,0 +1,17 @@
+/* Testleider-menu (fase 4.1): volledig scherm-blad, alleen tokens, geen schaduwen. */
+.leader { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--surface); color: var(--ink); font-family: var(--font); font-size: var(--type-body-size); line-height: var(--type-body-line); }
+.leader::backdrop { background: var(--surface); }
+.leader__inner { display: flex; flex-direction: column; height: 100%; padding: env(safe-area-inset-top) calc(var(--page-margin) + env(safe-area-inset-right)) env(safe-area-inset-bottom) calc(var(--page-margin) + env(safe-area-inset-left)); overflow-y: auto; overscroll-behavior: contain; }
+.leader__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding: var(--space-2) 0; }
+.leader__title { margin: 0; font-size: var(--type-subhead-size); font-weight: var(--type-subhead-weight); line-height: 1.2; }
+.leader h3 { margin: var(--space-3) 0 var(--space-1); font-size: var(--type-small-size); font-weight: var(--type-emphasis-weight); line-height: var(--type-small-line); }
+.leader__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); margin-bottom: var(--space-1); }
+.leader__label { min-width: 56px; font-weight: var(--type-emphasis-weight); }
+.leader__btn { display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap); min-width: var(--tap); padding: 0 var(--space-2); background: var(--surface); color: var(--ink); border: 1px solid var(--ink); border-radius: var(--radius-secondary); font: inherit; font-size: var(--type-small-size); cursor: pointer; text-decoration: none; }
+.leader__btn[aria-pressed="true"], .leader__btn[aria-current="true"] { background: var(--surface-brand); color: var(--on-brand); border-color: var(--surface-brand); }
+.leader__btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.leader__confirm { margin: var(--space-1) 0; padding: var(--space-2); background: var(--surface-alt); border-left: 4px solid var(--ink); }
+.leader__confirm p { margin: 0 0 var(--space-1); }
+.leader__info { display: grid; grid-template-columns: auto 1fr; gap: 2px var(--space-2); margin: 0 0 var(--space-4); font-size: var(--type-small-size); }
+.leader__info dt { color: var(--ink-muted); }
+.leader__info dd { margin: 0; font-weight: var(--type-emphasis-weight); }

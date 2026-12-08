@@ -14,3 +14,6 @@ export function routeName() {
 export function isDebug() {
   return params().get('debug') === '1';
 }
+
+// Versie van de testbouw (getoond in het testleider-menu).
+export const APP_VERSION = 'fase 4 · 0.4';
