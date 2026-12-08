@@ -126,6 +126,17 @@ Bron: het document "Geleend land – opdrachten en bewijsstukken (voor Henk)" (C
 | 4.4 | testchecklist voor op het eiland (uit alle "Klaar als"-punten) | Haiku |
 | ✔ | eindreview | Opus |
 
+### Fase 5 · Na het testen (verzamelfase)
+
+Nieuwe wensen uit de tests komen hier als losse taken. Per wens dezelfde aanpak: Opus beslist of het contract verandert, Sonnet bouwt, Haiku controleert.
+
+| # | taak | model | waarom |
+|---|---|---|---|
+| 5.1a | kaartkeuze en contract: Leaflet + PDOK (BRT of luchtfoto), dezelfde API als `createMap` zodat `walk.js` niet verandert; tegels vooraf opslaan voor het routegebied; schetskaart als terugval | **Opus** | raakt offline-gedrag en de service worker; één verkeerde keuze kost tegels, data en batterij |
+| 5.1b | `js/map-leaflet.js` bouwen achter dezelfde API, punten/route/positie/nauwkeurigheid tonen, tik-simulatie in debug | Sonnet | goed omschreven bouwwerk |
+| 5.1c | lijst met tegel-URL's voor het routegebied genereren voor de precache | Haiku | mechanisch |
+| ✔ | review: werkt zonder bereik, geen externe verzoeken buiten PDOK/Leaflet, batterij en snelheid op iPhone | Opus | |
+
 ## 4. Kwaliteitsbewaking
 
 **Opus-poorten** (verplicht, op de diff): einde fase 0, 1, 2, 3, 4, en na 1.1, 2.3, 3.4, 4.2. Opus toetst aan de "Klaar als"-punten uit plan.md en aan `docs/contracten.md`, en geeft per bevinding: bestand, regel, wat, waarom. Kleine fixes laat de regisseur door Sonnet (of Haiku bij echt mechanisch) doen; Opus herschrijft zelf alleen kritieke logica.

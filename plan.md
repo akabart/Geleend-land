@@ -139,6 +139,12 @@ Eén scherm "Lopen" dat echt werkt, plus een testmodus. Nog geen opdrachten.
 - Werkt bij slecht bereik: service worker die de app en afbeeldingen vooraf opslaat.
 - Een korte testcheck op het eiland zelf, minimaal één keer, vóór de echte test.
 
+## Fase 5 · Na het testen (verzamelfase)
+
+Hier komt alle functionaliteit die tijdens het testen wordt bedacht. Pas oppakken na fase 4, of eerder als een test laat zien dat het nodig is.
+
+1. **Echte kaart in plaats van de schetskaart.** Leaflet met een achtergrondkaart van PDOK (BRT-achtergrondkaart of luchtfoto, gratis, Nederlands). Toont de punten, de route, je positie met nauwkeurigheidscirkel en "Ik ben er"-status. De schetskaart blijft als terugval bij geen bereik. Kaarttegels van het routegebied vooraf opslaan in de service worker, zodat het op het eiland werkt.
+
 ## Later (niet nu) · Beeldherkenning
 
 Pas na fase 1–3, als losse proef met één goed herkenbaar object (bijv. de kerk op de Middelbuurt of de paalwering), niet de terp of het dijkje. Locatie blijft dan de basis en beeldherkenning een extra.
