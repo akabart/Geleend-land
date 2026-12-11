@@ -1,5 +1,6 @@
 // Testmodus (?debug=1). Wordt door app.js alleen bij debug geladen.
 // Testleider-gereedschap: teksten staan bewust hier, geen content.
+import { routeName } from './config.js';
 
 const M_LAT = 110540;
 const M_LNG = 111320;
@@ -107,7 +108,7 @@ export function initDebug({ route, geo, app, config, log, go, engine }) {
 
   // ── Schuiven ──
   const tuneTitle = document.createElement('h2'); tuneTitle.textContent = 'Instellingen (live)';
-  const radius = slider('Straal huidig punt', 10, 100, (v) => { const p = target(); if (p) p.straal = v; });
+  const radius = slider('Straal huidig punt', 5, 100, (v) => { const p = target(); if (p) p.straal = v; });
   const accMax = slider('Nauwkeurigheidsgrens (accuracyMax)', 10, 60, (v) => { config.accuracyMax = v; });
   function syncSliders() {
     const p = target();
@@ -125,8 +126,8 @@ export function initDebug({ route, geo, app, config, log, go, engine }) {
     button('Voortgang wissen', () => app.resetProgress?.()),
   );
   const routeRow = document.createElement('div'); routeRow.className = 'dbg__row';
-  const current = new URLSearchParams(location.search).get('route') || 'test';
-  for (const name of ['test', 'schokland', 'demo']) {
+  const current = routeName();
+  for (const name of ['schokland', 'thuis', 'test', 'demo']) {
     const a = document.createElement('a');
     a.className = 'dbg__btn';
     a.href = `?route=${name}&debug=1`;

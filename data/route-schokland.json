@@ -1,5 +1,6 @@
 {
   "naam": "Schokland zuid",
+  "_uitleg": "Standaardroute voor bezoekers. Vul per punt lat/lng in (decimale graden, bv. 52.6385 en 5.7718); null = nog onbekend, dan werkt alleen 'Ik ben er'. straal = activatieradius in meters.",
   "standaardStraal": 35,
   "punten": [
     {

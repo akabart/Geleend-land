@@ -1,0 +1,12 @@
+{
+  "naam": "Thuis",
+  "_uitleg": "Testroute in de tuin. Zelfde punten en inhoud als Schokland, alleen andere coördinaten. Kleine straal omdat de stops 18-38 m uit elkaar liggen.",
+  "standaardStraal": 8,
+  "punten": [
+    { "id": 1, "naam": "Komen", "lat": 52.752982, "lng": 5.740937, "zoek": "stop 1 in de tuin", "hint": "" },
+    { "id": 2, "naam": "Gaan", "lat": 52.753011, "lng": 5.741345, "zoek": "stop 2 in de tuin", "hint": "" },
+    { "id": 3, "naam": "Land kwijt", "lat": 52.753064, "lng": 5.741600, "zoek": "stop 3 in de tuin", "hint": "" },
+    { "id": 4, "naam": "Gaan (1859)", "lat": 52.752729, "lng": 5.741509, "zoek": "stop 4 in de tuin", "hint": "" },
+    { "id": 5, "naam": "Blijven", "lat": 52.752722, "lng": 5.741032, "zoek": "stop 5 in de tuin", "hint": "" }
+  ]
+}

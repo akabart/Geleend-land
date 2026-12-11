@@ -31,7 +31,10 @@ assets/               logo, icons/, bewijs/
 ## Fase 1 · Locatie
 
 ### Config en route
-- URL-parameters: `?route=test|schokland|demo` (standaard `test`), `?debug=1`.
+- URL-parameters: `?route=schokland|thuis|test|demo`, `?debug=1`. Routekeuze: `?route=` wint en wordt onthouden in `localStorage['gl.route.v1']`; zonder parameter de onthouden keuze, anders `schokland` (`DEFAULT_ROUTE`, voor bezoekers). Laadt de route niet, dan vergeet de app de keuze (`forgetRoute()`). Elke route behalve `schokland` toont rechtsboven het label `testroute.label` ("Testmodus: {naam}").
+- `route-thuis.json` = testroute in Barts tuin: zelfde punten (id, naam) als Schokland, andere coördinaten, `standaardStraal` 8 (stops 18–38 m uit elkaar). Inhoud komt voor beide uit `punten.json`.
+- Kompas (`js/compass.js`, geen DOM): `bearing(a,b)`, `angleDiff`, `smoothAngle`, `headingFromEvent(e, schermhoek)`, `prepare()` (Android start meteen, iOS → status `vraag`), `enable()` (iOS: alleen vanuit een tik), `getStatus()` `uit|vraag|zoeken|aan|geweigerd|geen`, `getHeading()`. Events `compass:heading {heading}`, `compass:status {status}`. Walk toont een pijl naar het doelpunt (peiling − kompasrichting); onder 10 m geen pijl maar `kompas.bijna`; status `geen` (geen kompasmeting binnen 3 s) → blok verborgen, kaart + afstand blijven. Teksten `kompas.*`.
+- Testleider-menu opent ook met 0,8 s lang drukken op het logo (naast 3× tikken); daar wissel je van route.
 - `js/config.js` exporteert `config = { accuracyMax: 30, weakTimeoutMs: 20000, logRoute: false }` (live aanpasbaar in debug).
 - `data/route-<naam>.json`:
   ```json

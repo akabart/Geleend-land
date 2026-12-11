@@ -1,5 +1,5 @@
 // App-schil: voortgang, primaire actie, schermwissel en opstart (zie docs/contracten.md).
-import { config, routeName, isDebug } from './config.js';
+import { config, routeName, isDebug, isTestRoute, forgetRoute } from './config.js';
 import { loadRoute } from './route.js';
 import { loadStrings, t } from './strings.js';
 import { log } from './log.js';
@@ -189,6 +189,14 @@ function showError(msg) {
   showScreen(el);
 }
 
+// Testroute (bv. ?route=thuis): altijd zichtbaar label, zodat niemand per ongeluk thuis-coördinaten gebruikt.
+function showTestRoute() {
+  const badge = document.getElementById('test-route');
+  if (!badge) return;
+  badge.hidden = !isTestRoute();
+  if (!badge.hidden) badge.textContent = t('testroute.label', { naam: route.naam || routeName() });
+}
+
 // ── Opstart ─────────────────────────────────────────────────
 async function boot() {
   try {
@@ -199,8 +207,10 @@ async function boot() {
   try {
     route = await loadRoute(routeName());
   } catch (e) {
+    forgetRoute();                     // onthouden testroute laadt niet: volgende start weer de standaardroute
     return showError(t('fout.route', { fout: e.message }));
   }
+  showTestRoute();
   let punten = [];
   let version = 'geen';
   try {
