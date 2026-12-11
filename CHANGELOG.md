@@ -44,3 +44,4 @@
 - Label "Testmodus: Thuis" rechtsboven zolang een testroute actief is.
 - Testleider-menu opent ook met lang drukken op het logo.
 - Testmodus: straal-schuif kan nu vanaf 5 m.
+- Kompaspijl op het loopscherm (`js/compass.js`): wijst naar het volgende punt; op iPhone eerst "Kompas aanzetten"; onder 10 m "Je bent er bijna"; zonder kompas valt hij weg en blijven kaart en afstand.

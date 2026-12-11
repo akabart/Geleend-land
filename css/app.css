@@ -88,6 +88,14 @@ img { display: block; }
 }
 .test-route[hidden] { display: none; }
 
+/* Kompaspijl op het loopscherm */
+.compass { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); padding: var(--space-2); border: 2px solid var(--ink); }
+.compass[hidden], .compass [hidden] { display: none; }
+.compass__dial { flex: none; display: grid; place-items: center; width: 72px; height: 72px; background: var(--surface-brand); }
+.compass__dial svg { width: 56px; height: 56px; fill: var(--on-brand); transition: transform 200ms linear; }
+.compass__text { flex: 1 1 160px; margin: 0; font-weight: var(--type-emphasis-weight); }
+@media (prefers-reduced-motion: reduce) { .compass__dial svg { transition: none; } }
+
 /* Scherm */
 .screen {
   overflow-y: auto;

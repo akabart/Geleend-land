@@ -321,6 +321,27 @@ test('route: thuis, op stop 2 staan opent stop 3 niet; op stop 3 wel', async () 
   assert.equal(c.of('geo:arrived')[0].detail.pointId, 3);
 });
 
+// ── kompas ──────────────────────────────────────────────────
+test('kompas: peiling, hoekverschil, gladstrijken, richting uit event', async () => {
+  await setup();
+  const k = await import(new URL(`compass.js?v=${++ver}`, root));
+  const near = (a, b) => assert.ok(Math.abs(a - b) < 0.5, `${a} ≈ ${b}`);
+  near(k.bearing({ lat: 52.6, lng: 5.7 }, { lat: 52.601, lng: 5.7 }), 0);
+  near(k.bearing({ lat: 52.6, lng: 5.7 }, { lat: 52.6, lng: 5.701 }), 90);
+  near(k.bearing({ lat: 52.6, lng: 5.7 }, { lat: 52.599, lng: 5.7 }), 180);
+  near(k.bearing({ lat: 52.6, lng: 5.7 }, { lat: 52.6, lng: 5.699 }), 270);
+  assert.equal(k.angleDiff(350, 10), 20);
+  assert.equal(k.angleDiff(10, 350), -20);
+  near(k.smoothAngle(350, 10, 0.5), 0);
+  assert.equal(k.smoothAngle(null, 370), 10);
+  assert.equal(k.headingFromEvent({ webkitCompassHeading: 45 }), 45);
+  assert.equal(k.headingFromEvent({ absolute: true, alpha: 90 }), 270);
+  assert.equal(k.headingFromEvent({ absolute: false, alpha: 90 }), null, 'relatieve alpha is onbruikbaar');
+  assert.equal(k.headingFromEvent({ webkitCompassHeading: 350 }, 90), 80, 'liggend scherm');
+  // zonder DeviceOrientationEvent: geen kompas, geen fout
+  assert.equal(k.prepare(), 'geen');
+});
+
 // ── uitvoeren ───────────────────────────────────────────────
 let pass = 0, fail = 0;
 for (const t of tests) {

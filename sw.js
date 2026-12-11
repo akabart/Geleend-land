@@ -9,7 +9,7 @@
 
 // <precache> (gegenereerd door tools/precache.mjs, niet met de hand aanpassen)
 const PRECACHE = {
-  version: "fcca8d7e14cf",
+  version: "464a8081b9e6",
   fonts: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap",
   files: [
     ["assets/bewijs/p1-kaart-3850.jpg", "e5665852ae9d416d"],
@@ -33,12 +33,12 @@ const PRECACHE = {
     ["assets/icons/play.svg", "644ceb0de7555647"],
     ["assets/icons/warning.svg", "f6a6ece6ddf173f1"],
     ["assets/logo.svg", "e266cbf52a7f89dd"],
-    ["css/app.css", "4284dec9c63a0250"],
+    ["css/app.css", "dbe65404e9114ac8"],
     ["css/components.css", "364fe8780001fa06"],
     ["css/leader.css", "d9cfd470cb467036"],
     ["css/screens.css", "2579b9d39a437f30"],
     ["css/tokens.css", "b478c61f28bf1044"],
-    ["data/content.json", "36146e4e8a295744"],
+    ["data/content.json", "3bd9da4a0951ce25"],
     ["data/punten.json", "d60574d8e16458a0"],
     ["data/punten.voorbeeld.json", "dd51cc7896efc749"],
     ["data/route-demo.json", "fdf378fb615a434c"],
@@ -47,6 +47,7 @@ const PRECACHE = {
     ["data/route-thuis.json", "b4512a0f8dffda11"],
     ["index.html", "c3dc856ac67789e5"],
     ["js/app.js", "e3fdd57f17051719"],
+    ["js/compass.js", "1aef60c14a49801c"],
     ["js/components/audio.js", "eff6708ddb3ae76a"],
     ["js/components/dom.js", "112843a76e45e765"],
     ["js/components/evidence.js", "21427ece13f549a2"],
@@ -81,7 +82,7 @@ const PRECACHE = {
     ["js/screens/statement.js", "ee3df8880c412dad"],
     ["js/screens/story.js", "ff45dbbd87208232"],
     ["js/screens/task.js", "8c4e3c2df8b0caf5"],
-    ["js/screens/walk.js", "ad10a9476186a112"],
+    ["js/screens/walk.js", "e49f8a87eebb5f13"],
     ["js/strings.js", "feb90c553eac1d54"],
     ["js/tasks/aantikken.js", "e2bcb6cffd025dc6"],
     ["js/tasks/fototegels.js", "86eb4db267e0e40d"],
