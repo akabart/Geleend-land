@@ -34,6 +34,7 @@
   "denied.uitleg": "Zet je locatie aan: Instellingen › Privacy en beveiliging › Locatievoorzieningen › Safari-websites › “Tijdens gebruik” en zet “Nauwkeurige locatie” aan.",
   "denied.alternatief": "Je kunt ook doorgaan met alleen “Ik ben er”.",
   "denied.actie": "Verder met “Ik ben er”",
+  "testroute.label": "Testmodus: {naam}",
   "fout.route": "De route kan niet worden geladen. {fout}",
   "fout.scherm": "Dit scherm kan niet worden geladen.",
   "fout.strings": "De teksten kunnen niet worden geladen.",

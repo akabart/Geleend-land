@@ -1,11 +1,13 @@
-// Verborgen testleider-menu (fase 4.1). Openen: 3× tikken op het logo binnen 1,5 s (ook zonder ?debug).
+// Verborgen testleider-menu (fase 4.1). Openen: 3× tikken op het logo binnen 1,5 s of het logo
+// 0,8 s ingedrukt houden (ook zonder ?debug).
 // Testleider-gereedschap: teksten staan bewust hier (net als in debug.js), geen content.
 import { routeName, isDebug, APP_VERSION } from './config.js';
 import { swInfo } from './offline.js';
 
 const TAPS = 3;
 const WINDOW_MS = 1500;
-const ROUTES = ['test', 'schokland', 'demo'];
+const ROUTES = ['schokland', 'thuis', 'test', 'demo'];
+const LONG_PRESS_MS = 800;
 const PHASES = [
   ['walk', 'Lopen'], ['arrived', 'Aankomst'], ['story', 'Verhaal'], ['bewijs', 'Bewijs'],
   ['task', 'Opdracht'], ['answer', 'Antwoord'], ['now', 'Naar nu'],
@@ -24,6 +26,24 @@ export function initLeader({ route, geo, app, log, go, engine, config }) {
     taps.push(now);
     if (taps.length >= TAPS) { taps = []; open(e.target.closest('.app-header__logo')); }
   });
+
+  // ── Of: lang drukken op het logo ──
+  let pressTimer = null;
+  let pressAt = null;
+  const cancelPress = () => { clearTimeout(pressTimer); pressTimer = null; };
+  document.addEventListener('pointerdown', (e) => {
+    const logo = e.target.closest?.('.app-header__logo');
+    if (!logo) return;
+    cancelPress();
+    pressAt = { x: e.clientX, y: e.clientY };
+    pressTimer = setTimeout(() => { pressTimer = null; taps = []; open(logo); }, LONG_PRESS_MS);
+  });
+  document.addEventListener('pointermove', (e) => {
+    if (pressTimer && pressAt && Math.hypot(e.clientX - pressAt.x, e.clientY - pressAt.y) > 10) cancelPress();
+  });
+  for (const type of ['pointerup', 'pointercancel']) document.addEventListener(type, cancelPress);
+  // Geen contextmenu/afbeeldingsmenu op het logo (Android lang drukken).
+  document.addEventListener('contextmenu', (e) => { if (e.target.closest?.('.app-header__logo')) e.preventDefault(); });
 
   function open(from) {
     if (dialog) return;
@@ -200,7 +220,7 @@ export function initLeader({ route, geo, app, log, go, engine, config }) {
     for (const name of ROUTES) {
       if (name === cur) continue;
       const h = document.createElement('div');
-      confirmable(h, `Wissel naar ${name}`, `Je wisselt naar route "${name}". De voortgang begint dan opnieuw.`, () => {
+      confirmable(h, `Wissel naar ${name}`, `Je wisselt naar route "${name}". De voortgang begint dan opnieuw. De keuze blijft bewaard tot je weer wisselt.`, () => {
         act('route', { naar: name });
         const q = new URLSearchParams({ route: name });
         if (isDebug()) q.set('debug', '1');

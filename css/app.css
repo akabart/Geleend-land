@@ -46,6 +46,9 @@ img { display: block; }
   left: calc(var(--page-margin) + env(safe-area-inset-left));
   width: 72px;
   height: auto;
+  -webkit-touch-callout: none;   /* lang drukken opent het testleider-menu, niet "Bewaar afbeelding" */
+  -webkit-user-select: none;
+  user-select: none;
 }
 .app-header__progress {
   display: flex;
@@ -67,6 +70,23 @@ img { display: block; }
   border: 0;
   cursor: pointer;
 }
+
+/* Label bij een testroute (?route=thuis): rechtsboven onder de kop, haaks, niet aantikbaar */
+.test-route {
+  position: fixed;
+  z-index: 3;
+  top: calc(var(--header-height) + env(safe-area-inset-top) + var(--space-1));
+  right: calc(var(--page-margin) + env(safe-area-inset-right));
+  margin: 0;
+  padding: 2px var(--space-1);
+  background: var(--ink);
+  color: var(--on-brand);
+  font-size: var(--type-small-size);
+  line-height: var(--type-small-line);
+  font-weight: var(--type-eyebrow-weight);
+  pointer-events: none;
+}
+.test-route[hidden] { display: none; }
 
 /* Scherm */
 .screen {

@@ -266,6 +266,61 @@ test('log: opslag in localStorage, screen/arrived/reset/CSV', async () => {
   assert.notEqual(JSON.parse(localStorage.getItem('gl.log.v1')).sessionId, old);
 });
 
+// ── routekeuze (config.routeName) en thuisroute ─────────────
+test('route: standaard schokland, ?route wint en wordt onthouden, forgetRoute', async () => {
+  define('localStorage', makeLocalStorage());
+  define('location', { search: '' });
+  const cfg = await import(new URL(`config.js?v=${++ver}`, root));
+  assert.equal(cfg.routeName(), 'schokland');
+  assert.equal(cfg.isTestRoute(), false);
+  location.search = '?route=Thuis';
+  assert.equal(cfg.routeName(), 'thuis');
+  location.search = '';
+  assert.equal(cfg.routeName(), 'thuis', 'keuze onthouden zonder parameter');
+  assert.equal(cfg.isTestRoute(), true);
+  location.search = '?route=../x';
+  assert.equal(cfg.routeName(), 'thuis', 'ongeldige naam genegeerd');
+  location.search = '?route=schokland';
+  assert.equal(cfg.routeName(), 'schokland');
+  location.search = '';
+  assert.equal(cfg.routeName(), 'schokland');
+  localStorage.setItem(cfg.ROUTE_KEY, 'thuis');
+  cfg.forgetRoute();
+  assert.equal(cfg.routeName(), 'schokland');
+  define('localStorage', undefined);
+  assert.equal(cfg.routeName(), 'schokland', 'zonder opslag geen fout');
+});
+
+test('route: thuis en schokland hebben dezelfde punten (id, naam), thuis straal 8', async () => {
+  const fs = await import('node:fs');
+  const read = (n) => JSON.parse(fs.readFileSync(new URL(`../data/route-${n}.json`, import.meta.url)));
+  const c = await setup();
+  const thuis = c.route.normalizeRoute(read('thuis'));
+  const sk = c.route.normalizeRoute(read('schokland'));
+  assert.deepEqual(thuis.punten.map((p) => [p.id, p.naam]), sk.punten.map((p) => [p.id, p.naam]));
+  assert.equal(thuis.missingCoords, false);
+  assert.ok(thuis.punten.every((p) => p.straal === 8));
+  // Stops liggen verder uit elkaar dan twee keer de straal: cirkels overlappen niet.
+  for (let i = 1; i < thuis.punten.length; i++) {
+    assert.ok(c.geo.haversine(thuis.punten[i - 1], thuis.punten[i]) > 2 * 8 + 1);
+  }
+});
+
+test('route: thuis, op stop 2 staan opent stop 3 niet; op stop 3 wel', async () => {
+  const fs = await import('node:fs');
+  const c = await setup();
+  const thuis = c.route.normalizeRoute(JSON.parse(fs.readFileSync(new URL('../data/route-thuis.json', import.meta.url))));
+  c.geo.init(thuis, c.cfg);
+  c.geo.setTarget(2);
+  const [p2, p3] = [thuis.punten[1], thuis.punten[2]];
+  for (let i = 0; i < 5; i++) c.geo.simulate({ ...p2, accuracy: 10 });
+  assert.equal(c.of('geo:arrived').length, 0);
+  c.geo.simulate({ ...p3, accuracy: 8 });
+  c.geo.simulate({ ...p3, accuracy: 8 });
+  assert.equal(c.of('geo:arrived').length, 1);
+  assert.equal(c.of('geo:arrived')[0].detail.pointId, 3);
+});
+
 // ── uitvoeren ───────────────────────────────────────────────
 let pass = 0, fail = 0;
 for (const t of tests) {

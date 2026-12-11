@@ -36,3 +36,11 @@
 ## Fase 4 · Testklaar
 - Testleider-menu (`js/leader.js`, `css/leader.css`): 3× tikken op het logo binnen 1,5 s opent een volledig-scherm-blad met springen naar elk scherm, reset (met bevestiging in het menu), export CSV/JSON, routewissel, testmodus aan/uit en info; logt `leader:open` en `leader:action`.
 - Review: offline-status (offline-klaar, bestanden in cache, versie) zichtbaar in het testleider-menu.
+
+## Routes wisselen (thuis en Schokland)
+
+- Nieuwe testroute `data/route-thuis.json` (vijf stops in de tuin, straal 8 m). Schokland is nu de standaardroute; coördinaten daar nog `null` (in te vullen in `data/route-schokland.json`).
+- Routekeuze via `?route=thuis` of het testleider-menu wordt onthouden (`gl.route.v1`); terug met `?route=schokland` of het menu.
+- Label "Testmodus: Thuis" rechtsboven zolang een testroute actief is.
+- Testleider-menu opent ook met lang drukken op het logo.
+- Testmodus: straal-schuif kan nu vanaf 5 m.
