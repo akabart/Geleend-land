@@ -10,7 +10,7 @@ export function render(ctx) {
   if (!punt?.verhaal) { root.append(el('p', '', t('melding.geenInhoud'))); app.setAction(t('arrived.verder'), () => goTo(ctx, engine.next())); return root; }
   const v = punt.verhaal;
   root.append(heading(v.eyebrow || t('story.eyebrow', { n: app.getTarget() + 1, thema: punt.thema, periode: punt.periode }), v.titel));
-  if (v.audio) root.append(audioBar({ label: v.audio.label, duration: v.audio.duur || 30 }));
+  if (v.audio) root.append(audioBar({ label: v.audio.label, duration: v.audio.duur || 30, src: v.audio.bestand || null }));
   for (const a of v.alineas || []) root.append(el('p', '', a));
 
   const n = (punt.bewijsstukken || []).length;
