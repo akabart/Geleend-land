@@ -9,14 +9,14 @@
 
 // <precache> (gegenereerd door tools/precache.mjs, niet met de hand aanpassen)
 const PRECACHE = {
-  version: "b69130f1eeb9",
+  version: "3bc22758cb0f",
   fonts: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap",
   files: [
-    ["assets/audio/punt-1.mp3", "c7bfbcca675ee83a"],
-    ["assets/audio/punt-2.mp3", "644691df9e8da875"],
-    ["assets/audio/punt-3.mp3", "22afc415346e7246"],
-    ["assets/audio/punt-4.mp3", "a441fe5185ce7d03"],
-    ["assets/audio/punt-5.mp3", "ed041fa650f8c317"],
+    ["assets/audio/punt-1.mp3", "2240961c07b7a27d"],
+    ["assets/audio/punt-2.mp3", "8c5f7eb3c96cbb0a"],
+    ["assets/audio/punt-3.mp3", "d93f8a77a9c5cb0f"],
+    ["assets/audio/punt-4.mp3", "e085b639cf46c2b4"],
+    ["assets/audio/punt-5.mp3", "f7a3a1f22466c97e"],
     ["assets/bewijs/p1-kaart-3850.jpg", "e5665852ae9d416d"],
     ["assets/bewijs/p1-vondstkaart.svg", "421e502477e3b1e7"],
     ["assets/bewijs/p2-slootprofiel.jpg", "d34ddd54d60affec"],
@@ -44,7 +44,7 @@ const PRECACHE = {
     ["css/screens.css", "2579b9d39a437f30"],
     ["css/tokens.css", "b478c61f28bf1044"],
     ["data/content.json", "3bd9da4a0951ce25"],
-    ["data/punten.json", "d2e672faf0c42df2"],
+    ["data/punten.json", "94808cc3540a97ae"],
     ["data/punten.voorbeeld.json", "dd51cc7896efc749"],
     ["data/route-demo.json", "fdf378fb615a434c"],
     ["data/route-schokland.json", "17920246fa6c6859"],

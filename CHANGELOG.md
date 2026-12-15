@@ -51,3 +51,4 @@
 - Voice-overs punt 1–5 in `assets/audio/punt-<n>.mp3` (ElevenLabs, mono 128 kbps, 33–47 s); `verhaal.audio` in `data/punten.json` verwijst ernaar, label "Luister naar het verhaal".
 - `audioBar` speelt met `src` echt af (play/pauze, voortgang, tijd "0:12 / 0:47"); zonder `src` blijft de nep-voortgang. Stopt bij elke schermwissel.
 - `sw.js` geeft audio uit de cache als 206 bij een Range-verzoek (nodig voor Safari op iPhone, ook offline).
+- Fix: op iPhone viel het eerste woord weg (iOS zet de geluidsuitgang pas op gang als het afspelen al begonnen is). Elke voice-over begint nu met 0,6 s stilte.

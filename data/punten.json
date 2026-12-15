@@ -21,7 +21,7 @@
         "audio": {
           "label": "Luister naar het verhaal",
           "bestand": "assets/audio/punt-1.mp3",
-          "duur": 47
+          "duur": 48
         }
       },
       "dossier": null,
@@ -208,7 +208,7 @@
         "audio": {
           "label": "Luister naar het verhaal",
           "bestand": "assets/audio/punt-2.mp3",
-          "duur": 37
+          "duur": 38
         }
       },
       "dossier": null,
@@ -383,7 +383,7 @@
         "audio": {
           "label": "Luister naar het verhaal",
           "bestand": "assets/audio/punt-3.mp3",
-          "duur": 36
+          "duur": 37
         }
       },
       "dossier": null,
@@ -555,7 +555,7 @@
         "audio": {
           "label": "Luister naar het verhaal",
           "bestand": "assets/audio/punt-4.mp3",
-          "duur": 35
+          "duur": 36
         }
       },
       "dossier": {
