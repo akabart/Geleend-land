@@ -13,7 +13,8 @@
 .audio-bar__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-1); }
 .audio-bar__track { height: 4px; background: var(--line); }
 .audio-bar__fill { height: 100%; width: 0; background: var(--surface-brand); }
-.audio-bar__label { margin: 0; font-size: var(--type-small-size); line-height: var(--type-small-line); color: var(--ink-muted); }
+.audio-bar__label { margin: 0; display: flex; justify-content: space-between; gap: var(--space-2); font-size: var(--type-small-size); line-height: var(--type-small-line); color: var(--ink-muted); }
+.audio-bar__time { flex: none; font-variant-numeric: tabular-nums; }
 
 /* Optie */
 .option { display: flex; align-items: center; gap: var(--space-2); width: 100%; min-height: 64px; padding: 12px var(--space-2); text-align: left; background: var(--surface); color: var(--ink); border: 1px solid var(--ink); border-radius: 0; cursor: pointer; font-size: var(--type-body-size); line-height: var(--type-body-line); }
