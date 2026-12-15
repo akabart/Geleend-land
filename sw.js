@@ -9,7 +9,7 @@
 
 // <precache> (gegenereerd door tools/precache.mjs, niet met de hand aanpassen)
 const PRECACHE = {
-  version: "3bc22758cb0f",
+  version: "15544d3d7e77",
   fonts: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap",
   files: [
     ["assets/audio/punt-1.mp3", "2240961c07b7a27d"],
@@ -44,7 +44,7 @@ const PRECACHE = {
     ["css/screens.css", "2579b9d39a437f30"],
     ["css/tokens.css", "b478c61f28bf1044"],
     ["data/content.json", "3bd9da4a0951ce25"],
-    ["data/punten.json", "94808cc3540a97ae"],
+    ["data/punten.json", "f45ba85a728c6b63"],
     ["data/punten.voorbeeld.json", "dd51cc7896efc749"],
     ["data/route-demo.json", "fdf378fb615a434c"],
     ["data/route-schokland.json", "17920246fa6c6859"],

@@ -14,15 +14,22 @@
       "verhaal": {
         "titel": "Een plek om te blijven",
         "alineas": [
-          "Stel je voor: geen polder, geen dijk, geen zee. Na de laatste ijstijd is dit een moeras vol rivieren. Een oude tak van de IJssel stroomt hier langs.",
-          "Rond 4500 voor Christus komen hier mensen wonen. Archeologen vonden hun sporen terug: vuursteen, aardewerk en resten van fuiken.",
-          "Maar waar woonden ze precies, in dit natte land? En waarom juist daar?"
+          "Kijk eens om je heen. Vlak, groen, akkers tot aan de horizon. Maar zesduizend jaar geleden stond je hier niet in een polder. Je stond in een landschap van water.",
+          "Een tak van de IJssel kronkelde hier langs. Rondom: riet, moeras, natte grond die bij elke flinke regenbui verder onderliep.",
+          "En toch kwamen er mensen. Ze vingen vis met fuiken van gevlochten twijgen. Ze maakten werktuigen van vuursteen. Ze bouwden huizen en bleven.",
+          "Maar waar dan? In een landschap dat zo nat was, kon je niet zomaar overal gaan wonen. Archeologen hebben hier de grond onderzocht en alles op een kaart gezet: waar ze vuursteen vonden, waar de fuiken lagen, hoe het land toen liep.",
+          "Nu is het aan jullie. Bekijk de vondstkaart, en zoek uit waar deze eerste bewoners hun huizen bouwden. En waarom juist daar."
         ],
         "audio": {
           "label": "Luister naar het verhaal",
           "bestand": "assets/audio/punt-1.mp3",
           "duur": 48
-        }
+        },
+        "_alineasVoorVoiceOver": [
+          "Stel je voor: geen polder, geen dijk, geen zee. Na de laatste ijstijd is dit een moeras vol rivieren. Een oude tak van de IJssel stroomt hier langs.",
+          "Rond 4500 voor Christus komen hier mensen wonen. Archeologen vonden hun sporen terug: vuursteen, aardewerk en resten van fuiken.",
+          "Maar waar woonden ze precies, in dit natte land? En waarom juist daar?"
+        ]
       },
       "dossier": null,
       "bewijsstukken": [
@@ -201,15 +208,21 @@
       "verhaal": {
         "titel": "Het duin raakt leeg",
         "alineas": [
-          "Duizenden jaren wonen hier mensen op het duin, in een landschap van rivieren en moeras. Generatie na generatie.",
-          "Maar langzaam verandert er iets. Rond 1000 voor Christus woont hier niemand meer.",
-          "Daarna is het hier lang stil. Wat dreef hen weg? Het antwoord zit in de grond onder je voeten."
+          "Generaties lang woonden hier mensen. Ze visten, ze verbouwden wat, ze begroeven hun doden op de hoge plekken.",
+          "En toen, ergens rond drieduizend jaar geleden, waren ze weg. Wat was er gebeurd? Een ramp? Een overstroming in één nacht? Of iets heel anders?",
+          "Niemand schreef het op. Maar de grond onder je voeten weet het nog. Laag op laag heeft het landschap zijn eigen geschiedenis bewaard: zand, iets donkers, iets grijs. Elke laag vertelt hoe het land er toen uitzag.",
+          "Lees het bodemprofiel van onder naar boven, net als een geoloog. Wat was hier eerst? Wat kwam daarna? En wat dreef de mensen weg?"
         ],
         "audio": {
           "label": "Luister naar het verhaal",
           "bestand": "assets/audio/punt-2.mp3",
           "duur": 38
-        }
+        },
+        "_alineasVoorVoiceOver": [
+          "Duizenden jaren wonen hier mensen op het duin, in een landschap van rivieren en moeras. Generatie na generatie.",
+          "Maar langzaam verandert er iets. Rond 1000 voor Christus woont hier niemand meer.",
+          "Daarna is het hier lang stil. Wat dreef hen weg? Het antwoord zit in de grond onder je voeten."
+        ]
       },
       "dossier": null,
       "bewijsstukken": [
@@ -376,15 +389,21 @@
       "verhaal": {
         "titel": "Terug naar het veen",
         "alineas": [
-          "Rond het jaar 1000 komen er weer mensen, uit Friesland en Overijssel. Ze willen het veen in gebruik nemen om op te boeren.",
-          "Ze bouwen boerderijen, dorpen en kerken. Rond 1100 is hier een groot veengebied met bewoning.",
-          "Maar rond 1450 is van al dat land nog maar één smalle strook over. Schokland is een eiland geworden. Wat is er gebeurd?"
+          "Na eeuwen van stilte kwamen er weer mensen. Rond het jaar 1100 lag hier een enorm veengebied. Ze groeven sloten, maakten akkers, bouwden boerderijen. Het ging goed. Een tijd lang.",
+          "Want driehonderd jaar later was er van dat grote gebied nog maar een smalle strook over. Een eiland in een binnenzee.",
+          "De bewoners vochten terug. Ze wierpen terpen op en legden dijken aan. En toch verloren ze steeds meer land. Hoe kan dat? En hadden ze er zelf iets mee te maken?",
+          "Leg de twee kaarten naast elkaar: rond 1100 en rond 1400. Zoek wat er veranderde. En wat de bewoners zelf deden waardoor hun land verdween."
         ],
         "audio": {
           "label": "Luister naar het verhaal",
           "bestand": "assets/audio/punt-3.mp3",
           "duur": 37
-        }
+        },
+        "_alineasVoorVoiceOver": [
+          "Rond het jaar 1000 komen er weer mensen, uit Friesland en Overijssel. Ze willen het veen in gebruik nemen om op te boeren.",
+          "Ze bouwen boerderijen, dorpen en kerken. Rond 1100 is hier een groot veengebied met bewoning.",
+          "Maar rond 1450 is van al dat land nog maar één smalle strook over. Schokland is een eiland geworden. Wat is er gebeurd?"
+        ]
       },
       "dossier": null,
       "bewijsstukken": [
@@ -548,15 +567,21 @@
       "verhaal": {
         "titel": "Hier zit geen toekomst",
         "alineas": [
-          "Rond 1800 is Schokland een smalle strook veen in de Zuiderzee. De mensen wonen op terpen aan de oostkant, uit de westenwind. Het eiland overstroomt vaak en wordt steeds kleiner.",
-          "Boeren lukt niet meer: het land is te nat. Dus wordt er gevist, met kleine, oude schuiten. Maar er zit weinig vis in de Zuiderzee. Elke winter is er honger.",
-          "In 1825 raast een zware stormvloed over het eiland. Huizen en kerken worden vernield. In 1859 besluit de regering dat het eiland ontruimd wordt. Waarom eigenlijk?"
+          "1855. Op het smalle eiland wonen nog bijna zeshonderd mensen. Vissers, vooral. Vier jaar later is iedereen weg. Op bevel van de regering.",
+          "Waarom? Daarover zijn de bronnen het niet eens. Er was een zware stormvloed geweest. Er was armoede. Er waren ingenieurs met rapporten, en ministers met rekensommen.",
+          "Elk stuk in het archief vertelt een deel van het verhaal. En soms spreken ze elkaar tegen. Dus wat was nou dé reden?",
+          "Open het dossier. Koppel elk stuk aan de reden die het laat zien, en weeg ze tegen elkaar af. Net zoals een historicus dat doet."
         ],
         "audio": {
           "label": "Luister naar het verhaal",
           "bestand": "assets/audio/punt-4.mp3",
           "duur": 36
-        }
+        },
+        "_alineasVoorVoiceOver": [
+          "Rond 1800 is Schokland een smalle strook veen in de Zuiderzee. De mensen wonen op terpen aan de oostkant, uit de westenwind. Het eiland overstroomt vaak en wordt steeds kleiner.",
+          "Boeren lukt niet meer: het land is te nat. Dus wordt er gevist, met kleine, oude schuiten. Maar er zit weinig vis in de Zuiderzee. Elke winter is er honger.",
+          "In 1825 raast een zware stormvloed over het eiland. Huizen en kerken worden vernield. In 1859 besluit de regering dat het eiland ontruimd wordt. Waarom eigenlijk?"
+        ]
       },
       "dossier": {
         "eyebrow": "Opdracht · het dossier",
@@ -814,15 +839,21 @@
       "verhaal": {
         "titel": "Het eiland dat bleef",
         "alineas": [
-          "Na 1859 is het eiland bijna leeg. De overheid denkt erover een deel op te geven aan de zee. Maar vissers en schippers willen de haven houden, als vluchthaven bij storm. Hun lobby redt het eiland.",
-          "Er blijven een paar mensen achter: havenmeesters, een kantonnier in de lege pastorie, en hier op de Zuidpunt een lichtwachter. Zijn licht wijst schepen de weg naar de IJssel.",
-          "In de jaren veertig wordt de Noordoostpolder drooggelegd. Het eiland ligt ineens midden in het land. Maar blijft het hier vanzelf droog?"
+          "Het water dat Schokland eeuwenlang bedreigde, is verdwenen. Sinds de polder droogviel, staat het eiland op het droge. Klaar, zou je denken. Probleem opgelost.",
+          "Maar dit land blijft niet vanzelf droog. En het veen onder je voeten blijft niet vanzelf nat genoeg. Overal om je heen wordt het water geregeld, dag en nacht. Je moet alleen weten waar je moet kijken.",
+          "En de bodem? Die zakt nog steeds.",
+          "Kijk om je heen en zoek drie dingen die het water hier regelen. Bekijk daarna de kaart van 2100. Wat gebeurt er met dit land als de bodem blijft dalen?"
         ],
         "audio": {
           "label": "Luister naar het verhaal",
           "bestand": "assets/audio/punt-5.mp3",
           "duur": 33
-        }
+        },
+        "_alineasVoorVoiceOver": [
+          "Na 1859 is het eiland bijna leeg. De overheid denkt erover een deel op te geven aan de zee. Maar vissers en schippers willen de haven houden, als vluchthaven bij storm. Hun lobby redt het eiland.",
+          "Er blijven een paar mensen achter: havenmeesters, een kantonnier in de lege pastorie, en hier op de Zuidpunt een lichtwachter. Zijn licht wijst schepen de weg naar de IJssel.",
+          "In de jaren veertig wordt de Noordoostpolder drooggelegd. Het eiland ligt ineens midden in het land. Maar blijft het hier vanzelf droog?"
+        ]
       },
       "dossier": null,
       "bewijsstukken": [
