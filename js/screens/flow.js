@@ -33,3 +33,15 @@ export function goTo(ctx, s) {
 export function currentPunt(ctx) {
   return ctx.engine?.punt(ctx.params?.punt) || null;
 }
+
+// Aangekomen bij het huidige doelpunt: met inhoud direct het punt in (verhaal), zonder tussenscherm.
+// Zonder inhoud (fase-1-punten) blijft het oude `arrived`-scherm de terugval.
+export function startPoint(ctx) {
+  const punt = ctx.route.punten[ctx.app.getTarget()];
+  if (ctx.engine?.has(punt.id)) {
+    const s = ctx.engine.enter(punt.id);
+    if (s) { goTo(ctx, s); return; }
+    if (ctx.app.nextTarget()) { ctx.go('walk'); return; }
+  }
+  ctx.go('arrived');
+}
