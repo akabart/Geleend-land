@@ -1,5 +1,6 @@
 import { t } from '../strings.js';
 import { photoSlot } from '../components/photo.js';
+import { audioBar } from '../components/audio.js';
 import { el, backLink } from './dom.js';
 import { goTo, currentPunt } from './flow.js';
 
@@ -17,6 +18,7 @@ export function stukBody(stuk, { withTitle = true } = {}) {
   const img = stuk.afbeelding;
   const blokBeeld = (stuk.inhoud || []).some((b) => b.afbeelding);
   if (img || !blokBeeld) wrap.append(photoSlot({ caption: null, image: img?.src || null, alt: img?.alt || stuk.titel, ratio: img ? null : '3/2', snede: false }));
+  if (stuk.audio?.bestand) wrap.append(audioBar({ label: stuk.audio.label, duration: stuk.audio.duur || 30, src: stuk.audio.bestand }));
   const cap = [stuk.bijschrift, stuk.bron].filter(Boolean).join(' ');
   if (cap) wrap.append(el('p', 'small', cap));
   for (const b of stuk.inhoud || []) {

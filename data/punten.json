@@ -784,6 +784,11 @@
             },
             "bijschrift": "Publicatie van de burgemeester van Schokland.",
             "bron": "Afbeelding via Schokland door de eeuwen heen. Transcriptie: eigen lezing.",
+            "audio": {
+              "label": "Luister naar de publicatie",
+              "bestand": "assets/audio/punt-4-besluit-1859.mp3",
+              "duur": 31
+            },
             "inhoud": [
               {
                 "kop": "Transcriptie",

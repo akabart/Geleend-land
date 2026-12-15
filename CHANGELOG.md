@@ -53,3 +53,4 @@
 - `sw.js` geeft audio uit de cache als 206 bij een Range-verzoek (nodig voor Safari op iPhone, ook offline).
 - Fix: op iPhone viel het eerste woord weg (iOS zet de geluidsuitgang pas op gang als het afspelen al begonnen is). Elke voice-over begint nu met 0,6 s stilte.
 - Verhaaltekst punt 1–5 = de voice-overtekst, zodat lezen en luisteren gelijk lopen. De oude tekst staat nog in `verhaal._alineasVoorVoiceOver` (genegeerd door de app).
+- Punt 4, antwoordscherm: de publicatie van 1 maart 1859 heeft een eigen voorleesopname met krakend, ouderwets geluid (`assets/audio/punt-4-besluit-1859.mp3`). Een bewijsstuk kan nu een `audio`-veld hebben (`{label, bestand, duur}`), getoond onder de afbeelding.
