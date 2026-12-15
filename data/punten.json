@@ -19,9 +19,9 @@
           "Maar waar woonden ze precies, in dit natte land? En waarom juist daar?"
         ],
         "audio": {
-          "label": "[ontbreekt: label audiobalk]",
-          "bestand": null,
-          "duur": null
+          "label": "Luister naar het verhaal",
+          "bestand": "assets/audio/punt-1.mp3",
+          "duur": 47
         }
       },
       "dossier": null,
@@ -206,9 +206,9 @@
           "Daarna is het hier lang stil. Wat dreef hen weg? Het antwoord zit in de grond onder je voeten."
         ],
         "audio": {
-          "label": "[ontbreekt: label audiobalk]",
-          "bestand": null,
-          "duur": null
+          "label": "Luister naar het verhaal",
+          "bestand": "assets/audio/punt-2.mp3",
+          "duur": 37
         }
       },
       "dossier": null,
@@ -381,9 +381,9 @@
           "Maar rond 1450 is van al dat land nog maar één smalle strook over. Schokland is een eiland geworden. Wat is er gebeurd?"
         ],
         "audio": {
-          "label": "[ontbreekt: label audiobalk]",
-          "bestand": null,
-          "duur": null
+          "label": "Luister naar het verhaal",
+          "bestand": "assets/audio/punt-3.mp3",
+          "duur": 36
         }
       },
       "dossier": null,
@@ -553,9 +553,9 @@
           "In 1825 raast een zware stormvloed over het eiland. Huizen en kerken worden vernield. In 1859 besluit de regering dat het eiland ontruimd wordt. Waarom eigenlijk?"
         ],
         "audio": {
-          "label": "[ontbreekt: label audiobalk]",
-          "bestand": null,
-          "duur": null
+          "label": "Luister naar het verhaal",
+          "bestand": "assets/audio/punt-4.mp3",
+          "duur": 35
         }
       },
       "dossier": {
@@ -819,9 +819,9 @@
           "In de jaren veertig wordt de Noordoostpolder drooggelegd. Het eiland ligt ineens midden in het land. Maar blijft het hier vanzelf droog?"
         ],
         "audio": {
-          "label": "[ontbreekt: label audiobalk]",
-          "bestand": null,
-          "duur": null
+          "label": "Luister naar het verhaal",
+          "bestand": "assets/audio/punt-5.mp3",
+          "duur": 33
         }
       },
       "dossier": null,

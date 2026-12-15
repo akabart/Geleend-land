@@ -146,7 +146,7 @@ try {
   check('na tik: nieuwe versie actief, nieuwe inhoud', !!after && newTitle === 'Geleend land v2', `${JSON.stringify(after)} ${newTitle}`);
   const cacheNames = await evaluate(`caches.keys()`);
   check('oude cache opgeruimd', cacheNames.filter((k) => k.includes(':precache:')).length === 1, JSON.stringify(cacheNames));
-  const leaks = await evaluate(`(async () => { const out = []; for (const k of await caches.keys()) for (const r of await (await caches.open(k)).keys()) { const u = new URL(r.url); if (!(/fonts\\.(googleapis|gstatic)\\.com$/.test(u.host) || /\\.(html|css|js|json|svg|jpg|png)$/.test(u.pathname))) out.push(r.url); }; return out; })()`);
+  const leaks = await evaluate(`(async () => { const out = []; for (const k of await caches.keys()) for (const r of await (await caches.open(k)).keys()) { const u = new URL(r.url); if (!(/fonts\\.(googleapis|gstatic)\\.com$/.test(u.host) || /\\.(html|css|js|json|svg|jpg|png|mp3)$/.test(u.pathname))) out.push(r.url); }; return out; })()`);
   check('geen andere data in caches', leaks.length === 0, JSON.stringify(leaks));
 } catch (e) {
   console.log('FOUT', e.stack);

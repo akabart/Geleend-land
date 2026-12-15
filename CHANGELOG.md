@@ -45,3 +45,9 @@
 - Testleider-menu opent ook met lang drukken op het logo.
 - Testmodus: straal-schuif kan nu vanaf 5 m.
 - Kompaspijl op het loopscherm (`js/compass.js`): wijst naar het volgende punt; op iPhone eerst "Kompas aanzetten"; onder 10 m "Je bent er bijna"; zonder kompas valt hij weg en blijven kaart en afstand.
+
+## Voice-overs
+
+- Voice-overs punt 1–5 in `assets/audio/punt-<n>.mp3` (ElevenLabs, mono 128 kbps, 33–47 s); `verhaal.audio` in `data/punten.json` verwijst ernaar, label "Luister naar het verhaal".
+- `audioBar` speelt met `src` echt af (play/pauze, voortgang, tijd "0:12 / 0:47"); zonder `src` blijft de nep-voortgang. Stopt bij elke schermwissel.
+- `sw.js` geeft audio uit de cache als 206 bij een Range-verzoek (nodig voor Safari op iPhone, ook offline).
