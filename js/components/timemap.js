@@ -4,7 +4,7 @@
 //
 // timeMap({ src }) → HTMLElement      src = data/tijdkaart-*.json (zie data/tijdkaart-punt3.json)
 //   data = { breed, hoog, bron, alt, legenda{veen,land,water,polder}, slider{label,jaar},
-//            standen:[{ jaar, tekst, land: SVG-pad, veen?: SVG-pad }, { … }], noordoostpolder: SVG-pad,
+//            standen:[{ jaar, land: SVG-pad, veen?: SVG-pad }, { … }], noordoostpolder: SVG-pad,
 //            plaatsen:[{ naam, x, y, punt, kant:'links'|'midden'|'rechts' }] }
 import { h } from './dom.js';
 
@@ -73,14 +73,6 @@ function build(root, data, src) {
 
   stage.append(base, top, over, tagB, tagA, divider, knob, range);
 
-  // Onder de kaart: wat je links en rechts ziet
-  const keys = h('div', 'timemap__years');
-  for (const [st, cls] of [[a, 'a'], [b, 'b']]) {
-    const col = h('div', `timemap__year timemap__year--${cls}`);
-    col.append(h('p', 'timemap__year-title', fmt(st.jaar)), h('p', 'timemap__year-text', st.tekst || ''));
-    keys.append(col);
-  }
-
   const legend = h('ul', 'timemap__legend');
   for (const [k, label] of [['veen', data.legenda?.veen], ['land', data.legenda?.land], ['water', data.legenda?.water], ['polder', data.legenda?.polder]]) {
     if (!label) continue;
@@ -90,7 +82,7 @@ function build(root, data, src) {
     li.append(sw, h('span', '', label));
     legend.append(li);
   }
-  root.append(stage, keys, legend, h('figcaption', 'timemap__source', data.bron || ''));
+  root.append(stage, legend, h('figcaption', 'timemap__source', data.bron || ''));
   root.removeAttribute('aria-busy');
 
   function set(p) {

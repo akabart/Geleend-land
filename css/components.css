@@ -128,7 +128,7 @@
 .slepen__ghost { position: fixed; z-index: 1000; transform: translate(-50%, -60%); pointer-events: none; display: inline-flex; align-items: center; }
 
 /* tijdkaart (punt 3): 1100 en 1400 over elkaar; schuif naar rechts = 1400 schuift over 1100 */
-.timemap { margin: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.timemap { margin: 0; display: flex; flex-direction: column; gap: var(--space-1); }
 .timemap__stage { position: relative; width: 100%; overflow: hidden; border: 1px solid var(--ink); touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: ew-resize; }
 .timemap__layer { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .timemap__water { fill: var(--map-water); }
@@ -146,15 +146,11 @@
 .timemap__knob { position: absolute; top: 50%; left: 0; display: grid; place-items: center; width: var(--tap); height: var(--tap); transform: translate(-50%, -50%); pointer-events: none; background: var(--surface); color: var(--ink); border: 3px solid var(--ink); border-radius: var(--radius-secondary); }
 .timemap__range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; pointer-events: none; }
 .timemap__stage:has(.timemap__range:focus-visible) { outline: 2px solid var(--focus); outline-offset: 2px; }
-.timemap__years { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
-.timemap__year p { margin: 0; }
-.timemap__year-title { margin-bottom: 4px !important; font-weight: var(--type-emphasis-weight); }
-.timemap__year--b { text-align: right; }
-.timemap__legend { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); margin: 0; padding: 0; list-style: none; font-size: var(--type-small-size); line-height: var(--type-small-line); }
-.timemap__key { display: flex; align-items: center; gap: var(--space-1); }
-.timemap__swatch { width: 20px; height: 14px; border: 1px solid var(--ink); }
+.timemap__legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; padding: 0; list-style: none; font-size: var(--type-small-size); line-height: var(--type-small-line); }
+.timemap__key { display: flex; align-items: center; gap: 6px; }
+.timemap__swatch { width: 16px; height: 12px; border: 1px solid var(--ink); }
 .timemap__key--veen .timemap__swatch { background: var(--map-peat); }
 .timemap__key--land .timemap__swatch { background: var(--map-land); }
 .timemap__key--water .timemap__swatch { background: var(--map-water); }
-.timemap__key--polder .timemap__swatch { width: 24px; height: 0; border: 0; border-top: 2.5px dashed var(--ink); }
+.timemap__key--polder .timemap__swatch { width: 20px; height: 0; border: 0; border-top: 2.5px dashed var(--ink); }
 .timemap__source { font-size: var(--type-small-size); line-height: var(--type-small-line); color: var(--ink-muted); }
