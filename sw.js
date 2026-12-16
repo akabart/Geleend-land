@@ -9,7 +9,7 @@
 
 // <precache> (gegenereerd door tools/precache.mjs, niet met de hand aanpassen)
 const PRECACHE = {
-  version: "010d0e01016d",
+  version: "57878a0d30b4",
   fonts: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap",
   files: [
     ["assets/audio/punt-1.mp3", "2240961c07b7a27d"],
@@ -47,7 +47,7 @@ const PRECACHE = {
     ["css/screens.css", "6f87d18173a6f609"],
     ["css/tokens.css", "a451c0f1438867e9"],
     ["data/content.json", "e291739ab292e14b"],
-    ["data/punten.json", "288691d6ab303788"],
+    ["data/punten.json", "1e5f597265b13511"],
     ["data/punten.voorbeeld.json", "dd51cc7896efc749"],
     ["data/route-demo.json", "fdf378fb615a434c"],
     ["data/route-schokland.json", "17920246fa6c6859"],
@@ -73,7 +73,7 @@ const PRECACHE = {
     ["js/offline.js", "1155d6720bad7f2e"],
     ["js/progress.js", "2e409b0f90f02c24"],
     ["js/route.js", "0c0b5c81c0378891"],
-    ["js/screens/answer.js", "20eac079fd933c5b"],
+    ["js/screens/answer.js", "d022e7891e69f3d1"],
     ["js/screens/arrived.js", "f953b4a77decde79"],
     ["js/screens/denied.js", "695f2539cb5bbcae"],
     ["js/screens/dom.js", "c20c5956f043cbde"],

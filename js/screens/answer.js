@@ -14,6 +14,16 @@ export function render(ctx) {
   const p = engine.progress(punt.id);
   const last = p.stappen.at(-1);
   const punten = engine.taskScore(punt.id) ?? 0;
+  // Held: grote afbeelding bovenaan (zoals de luchtfoto op het startscherm), zonder bijschrift.
+  if (a.held?.src) {
+    const foto = el('div', 'fotovak');
+    const img = document.createElement('img');
+    img.className = 'fotovak__img';
+    img.src = a.held.src;
+    img.alt = a.held.alt || '';
+    foto.append(img);
+    root.append(foto);
+  }
   root.append(last.opgelost
     ? feedbackBar({ kind: 'correct', title: t('answer.goed', { punten }) })
     : feedbackBar({ kind: 'wrong', title: t('answer.onthuld', { punten }) }));

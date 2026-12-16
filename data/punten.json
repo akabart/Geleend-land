@@ -154,29 +154,25 @@
             "duur": null,
             "_bestandStraks": "assets/audio/uitleg-1.mp3"
           },
+          "held": {
+            "src": "assets/bewijs/p1-nederzetting.jpg",
+            "alt": "Getekende reconstructie: hutten met rieten daken op het zandduin, mensen bij een vuur, aan de waterkant fuiken van gevlochten twijgen en een kano"
+          },
           "tekst": "Op de hoge plek, waar de bewoningssporen liggen; de fuiken liggen in het water ernaast. De redenen: hoog en droog, en dicht bij vis en drinkwater.",
           "onthulling": {
             "id": "duin",
-            "kort": "Wonen op het duin",
-            "titel": "Wonen op het duin",
-            "type": "tekening",
+            "kort": "Waar die duin nu ligt",
+            "titel": "Waar die duin nu ligt",
+            "type": "kaart",
             "afbeelding": {
-              "src": "assets/bewijs/p1-nederzetting.jpg",
-              "alt": "Getekende reconstructie: hutten met rieten daken op het zandduin, mensen bij een vuur, aan de waterkant fuiken van gevlochten twijgen en een kano"
+              "src": "assets/bewijs/p1-kaart-3850.jpg",
+              "alt": "Paleogeografische kaart 3850 v.Chr. (RCE) met de omtrek van het eiland: rivierduin op de Zuidpunt, keileem dwars door het midden"
             },
-            "_afbeeldingNaam": "p1-nederzetting.jpg",
-            "bijschrift": "Zo kan het er rond 4000 v.Chr. uitgezien hebben: huizen op het droge duin, fuiken en een kano in het water ernaast.",
-            "bron": "Reconstructietekening (AI-illustratie, Nano Banana). Kaart: RCE, eigen bewerking.",
+            "_afbeeldingNaam": "p1-kaart-3850.jpg",
+            "_afbeeldingAlt": "Paleogeografische kaart 3850 v.Chr. (RCE) met de omtrek van het eiland: rivierduin op de Zuidpunt, keileem dwars door het midden",
+            "bijschrift": "Alleen onder aan het eiland lag een rivierduin, langs een oude tak van de IJssel. De duin is niet meer te zien: het ligt onder veen en klei.",
+            "bron": "Kaart: RCE, eigen bewerking.",
             "inhoud": [
-              {
-                "kop": "Waar dat duin nu ligt",
-                "bijschrift": "Alleen onder aan het eiland lag een rivierduin, langs een oude tak van de IJssel. Het duin is niet meer te zien: het ligt onder veen en klei.",
-                "afbeelding": {
-                  "src": "assets/bewijs/p1-kaart-3850.jpg",
-                  "alt": "Paleogeografische kaart 3850 v.Chr. (RCE) met de omtrek van het eiland: rivierduin op de Zuidpunt, keileem dwars door het midden"
-                },
-                "_afbeeldingNaam": "p1-kaart-3850.jpg"
-              },
               {
                 "tekst": "Paleogeografische kaart 3850 v.Chr. (RCE) over de kadastrale minuutplans 1811–1832. Grijze lijn = omtrek van het eiland, geel = rivierduin, oranje = keileem, lichtblauw = rivier, bruin = veen."
               }
@@ -222,7 +218,7 @@
         "noot": null
       },
       "verhaal": {
-        "titel": "Het duin raakt leeg",
+        "titel": "De duin raakt leeg",
         "alineas": [
           "Generaties lang woonden hier mensen. Ze visten, ze verbouwden wat, ze begroeven hun doden op de hoge plekken.",
           "En toen, ergens rond drieduizend jaar geleden, waren ze weg. Wat was er gebeurd? Een ramp? Een overstroming in één nacht? Of iets heel anders?",
