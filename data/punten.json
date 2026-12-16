@@ -241,7 +241,8 @@
         ]
       },
       "dossier": null,
-      "bewijsstukken": [
+      "bewijsstukken": [],
+      "_bewijsstukkenUit": [
         {
           "id": "A",
           "kort": "Bodemprofiel",
@@ -263,63 +264,78 @@
           ]
         }
       ],
+      "_bewijsstukkenUitNoot": "Los fotoscherm weggelaten op verzoek van Bart (16 dec): de foto is nu meteen de sleepopdracht.",
       "opdracht": {
         "status": "concept",
         "stappen": [
           {
             "id": "2-1",
-            "type": "koppelen",
+            "type": "slepen",
             "vraag": "Wat was het landschap per laag?",
-            "instructie": "Zet bij elke laag wat het landschap toen was. Begin onderaan: dat is het oudst.",
-            "items": [
+            "instructie": "Sleep bij elke laag wat het landschap toen was. Of tik een woord aan en tik dan op de laag.",
+            "afbeelding": {
+              "src": "assets/bewijs/p2-slootprofiel.jpg",
+              "alt": "Slootkant op de Zuidpunt van Schokland: bovenaan grijze klei, daaronder een zwarte laag veen, onderaan wit en geel zand",
+              "breed": 1442,
+              "hoog": 990
+            },
+            "uitsnede": {
+              "x": 0,
+              "y": 27,
+              "w": 52,
+              "h": 46
+            },
+            "zones": [
               {
-                "id": "laag1",
-                "tekst": "Laag 1 · zand (onderaan)"
+                "id": "laag3",
+                "label": "Klei",
+                "x": 0,
+                "y": 0,
+                "w": 100,
+                "h": 34
               },
               {
                 "id": "laag2",
-                "tekst": "Laag 2 · veen"
+                "label": "Veen",
+                "x": 0,
+                "y": 34,
+                "w": 100,
+                "h": 24
               },
               {
-                "id": "laag3",
-                "tekst": "Laag 3 · klei (bovenaan)"
+                "id": "laag1",
+                "label": "Zand",
+                "x": 0,
+                "y": 58,
+                "w": 100,
+                "h": 42
               }
             ],
-            "kolommen": [
+            "labels": [
               {
-                "id": "landschap",
-                "labels": [
-                  {
-                    "id": "droog",
-                    "tekst": "Droog land om te wonen"
-                  },
-                  {
-                    "id": "moeras",
-                    "tekst": "Nat moeras"
-                  },
-                  {
-                    "id": "zee",
-                    "tekst": "Zee"
-                  }
-                ]
+                "id": "droog",
+                "tekst": "Droog land"
+              },
+              {
+                "id": "moeras",
+                "tekst": "Nat moeras"
+              },
+              {
+                "id": "zee",
+                "tekst": "Zee"
               }
             ],
             "juist": {
-              "laag1": [
-                "droog"
-              ],
-              "laag2": [
-                "moeras"
-              ],
-              "laag3": [
-                "zee"
-              ]
+              "laag1": "droog",
+              "laag2": "moeras",
+              "laag3": "zee"
             },
             "hints": [],
             "feedback": {
               "goed": null,
               "fout": null
-            }
+            },
+            "bron": "Foto: Museum Schokland, uit Laban & Kloosterman (2017), Fietsen rond Schokland, afb. 12."
           },
           {
             "id": "2-2",

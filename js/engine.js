@@ -6,7 +6,7 @@ export const STATE_VERSION = 1;
 
 // Vaste puntopbouw. Een fase zonder inhoud wordt overgeslagen.
 const FASES = ['story', 'bewijs', 'task', 'answer', 'now', 'done'];
-const TYPES = ['keuze', 'kiesN', 'koppelen', 'aantikken', 'fototegels'];
+const TYPES = ['keuze', 'kiesN', 'koppelen', 'aantikken', 'fototegels', 'slepen'];
 
 const clone = (v) => (v === undefined ? undefined : JSON.parse(JSON.stringify(v)));
 const key = (id) => String(id);
@@ -289,9 +289,15 @@ export function validatePunt(punt) {
     if (st.juist === undefined) err.push(`${w}: juist ontbreekt`);
     if (!st.vraag) err.push(`${w}: vraag ontbreekt`);
     const opties = st.opties || st.tegels || st.zones;
-    if (opties) {
+    if (opties && st.type !== 'slepen') {
       const oids = new Set(opties.map((o) => o.id));
       for (const j of [].concat(st.juist ?? [])) if (!oids.has(j)) err.push(`${w}: juist "${j}" bestaat niet`);
+    }
+    if (st.type === 'slepen') {
+      const zones = new Set((st.zones || []).map((z) => z.id));
+      const labels = new Set((st.labels || []).map((l) => l.id));
+      for (const z of zones) if (!labels.has(st.juist?.[z])) err.push(`${w}: geen geldig juist label voor zone ${z}`);
+      for (const k of Object.keys(st.juist || {})) if (!zones.has(k)) err.push(`${w}: zone "${k}" bestaat niet`);
     }
     if (st.type === 'koppelen') {
       const labels = (st.kolommen || []).map((k) => new Set((k.labels || []).map((l) => l.id)));

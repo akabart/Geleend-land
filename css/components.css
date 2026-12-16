@@ -91,3 +91,38 @@
 .aantikken__zone[data-state="selected"] .aantikken__letter { background: var(--surface-brand); border-color: var(--surface-brand); color: var(--on-brand); }
 .aantikken__zone[data-state="correct"] { border-color: var(--ink); background: rgba(60, 200, 110, 0.35); }
 .aantikken__zone[data-state="wrong"] { border: 3px dashed var(--ink-muted); }
+
+/* slepen: woorden op een foto slepen (punt 2, grondlagen) */
+.slepen { display: flex; flex-direction: column; gap: var(--space-2); }
+.slepen__stage { position: relative; width: 100%; overflow: hidden; background: var(--surface-alt); line-height: 0; }
+.slepen__img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.slepen__zone {
+  position: absolute; min-height: var(--tap); padding: 0 var(--space-1);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-1);
+  background: transparent; border: 2px dashed var(--surface); border-radius: 0;
+  color: var(--ink); line-height: 1.2; cursor: pointer; text-align: left;
+}
+.slepen__zone + .slepen__zone { border-top-width: 0; }
+.slepen__stage--kies .slepen__zone, .slepen__zone--over { border: 3px solid var(--surface-brand); }
+.slepen__laag { padding: 2px 6px; background: var(--surface); color: var(--ink); font-size: var(--type-small-size); font-weight: var(--type-emphasis-weight); }
+.slepen__plek:empty { display: none; }
+.slepen__placed {
+  display: inline-flex; align-items: center; gap: 4px; padding: 4px 12px;
+  background: var(--surface); color: var(--ink); border: 2px solid var(--ink); border-radius: var(--radius-secondary);
+  font-size: var(--type-body-size);
+}
+.slepen__placed .icon { width: 20px; height: 20px; }
+.slepen__zone[data-state="filled"] .slepen__placed { background: var(--surface-brand); border-color: var(--surface-brand); color: var(--on-brand); }
+.slepen__zone[data-state="correct"] .slepen__placed { background: var(--surface-signal); border-color: var(--ink); color: var(--ink); }
+.slepen__zone[data-state="wrong"] .slepen__placed { border-style: dashed; }
+.slepen__tray { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.slepen__tray[hidden] { display: none; }
+.slepen__chip {
+  min-height: var(--tap); padding: 0 var(--space-2);
+  background: var(--surface); color: var(--ink); border: 2px solid var(--ink); border-radius: var(--radius-secondary);
+  font: inherit; font-size: var(--type-button-size); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.slepen__chip[hidden] { display: none; }
+.slepen__chip[aria-pressed="true"] { background: var(--surface-brand); border-color: var(--surface-brand); color: var(--on-brand); }
+.slepen__chip--weg { opacity: 0.4; }
+.slepen__ghost { position: fixed; z-index: 1000; transform: translate(-50%, -60%); pointer-events: none; display: inline-flex; align-items: center; }

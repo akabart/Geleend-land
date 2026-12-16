@@ -9,7 +9,7 @@
 
 // <precache> (gegenereerd door tools/precache.mjs, niet met de hand aanpassen)
 const PRECACHE = {
-  version: "010d0e01016d",
+  version: "0f23ed8b9856",
   fonts: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap",
   files: [
     ["assets/audio/punt-1.mp3", "2240961c07b7a27d"],
@@ -42,12 +42,12 @@ const PRECACHE = {
     ["assets/icons/warning.svg", "f6a6ece6ddf173f1"],
     ["assets/logo.svg", "e266cbf52a7f89dd"],
     ["css/app.css", "0a756986c68c15a6"],
-    ["css/components.css", "8fffa304785d0463"],
+    ["css/components.css", "b2828e98dfff2bd5"],
     ["css/leader.css", "d9cfd470cb467036"],
     ["css/screens.css", "6f87d18173a6f609"],
     ["css/tokens.css", "a451c0f1438867e9"],
-    ["data/content.json", "e291739ab292e14b"],
-    ["data/punten.json", "288691d6ab303788"],
+    ["data/content.json", "ea98a565fc0c3787"],
+    ["data/punten.json", "3fc9efe0795d6dcb"],
     ["data/punten.voorbeeld.json", "dd51cc7896efc749"],
     ["data/route-demo.json", "fdf378fb615a434c"],
     ["data/route-schokland.json", "17920246fa6c6859"],
@@ -65,7 +65,7 @@ const PRECACHE = {
     ["js/components/select.js", "f57cdad6acef87cf"],
     ["js/config.js", "60db07893c63481d"],
     ["js/debug.js", "ebf713e8f25647fc"],
-    ["js/engine.js", "5bc0e56660116433"],
+    ["js/engine.js", "fd443660abcb0cb7"],
     ["js/geo.js", "6a69a1693d8bb7bb"],
     ["js/leader.js", "ffd0a5d5c94a61f4"],
     ["js/log.js", "0c64a52154deeb88"],
@@ -89,15 +89,16 @@ const PRECACHE = {
     ["js/screens/start.js", "ebb014ad71c82616"],
     ["js/screens/statement.js", "ee3df8880c412dad"],
     ["js/screens/story.js", "82125de701b39892"],
-    ["js/screens/task.js", "8c4e3c2df8b0caf5"],
+    ["js/screens/task.js", "b8c0b850bc7848ba"],
     ["js/screens/walk.js", "9bd4d41e67195ad4"],
     ["js/strings.js", "feb90c553eac1d54"],
     ["js/tasks/aantikken.js", "e2bcb6cffd025dc6"],
     ["js/tasks/fototegels.js", "86eb4db267e0e40d"],
-    ["js/tasks/index.js", "a42007acac23d7de"],
+    ["js/tasks/index.js", "d3a9c18e4012a4c7"],
     ["js/tasks/keuze.js", "3df4a4a6d918bae9"],
     ["js/tasks/kiesN.js", "37e7235bc5d77c3f"],
     ["js/tasks/koppelen.js", "bc46d4c10f775709"],
+    ["js/tasks/slepen.js", "e6defb95633fc690"],
   ],
 };
 // </precache>
