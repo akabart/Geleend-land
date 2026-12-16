@@ -68,3 +68,7 @@
 - Nieuw: `js/components/timemap.js` (`timeMap({src})`), inhoud in `data/tijdkaart-punt3.json`. Een opdrachtstap kan een veld `tijdkaart` hebben; het opdrachtscherm toont de kaart dan boven de bouwsteen.
 - Punt 3: los kaartenscherm weggelaten; de kaart staat meteen bij stap 1 ("Wat gebeurde er tussen 1100 en 1400?"). Het oude bewijsstuk staat in `_bewijsstukkenUit`.
 - Vormen opnieuw natekenen: `python3 tools/tijdkaart-trace.py` (numpy + opencv; geen onderdeel van de app).
+
+## Punt 3 · Knop "Geef antwoord"
+
+- Op een opdrachtstap met een kaart erboven (punt 3) heet de knop eerst "Geef antwoord" en scrollt hij naar de antwoorden. Zodra je iets kiest, wordt het "Controleer". Haal je alles weer weg, dan wordt het opnieuw "Geef antwoord".

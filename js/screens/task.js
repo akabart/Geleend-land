@@ -67,6 +67,14 @@ export function render(ctx) {
       return;
     }
     const retry = result?.status === 'fout';
+    // Met een kaart erboven zie je de antwoorden eerst niet: de knop brengt je er dan heen.
+    if (kaart && !retry && !hasAnswer(answer)) {
+      app.setAction(t('knop.geefAntwoord'), () => {
+        const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        answersEl?.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+      });
+      return;
+    }
     const label = !retry ? t('knop.controleer') : (KOPPEL.has(st.data.type) ? t('knop.opnieuwControleren') : t('knop.probeerOpnieuw'));
     app.setAction(label, () => check());
   }
@@ -74,6 +82,8 @@ export function render(ctx) {
   // Optionele tijdkaart boven de bouwsteen (punt 3). Eén keer maken, zodat hij bij opnieuw
   // tekenen (na controleren) zijn stand houdt.
   const kaart = first.data.tijdkaart ? timeMap({ src: first.data.tijdkaart }) : null;
+  let answersEl = null;   // begin van de antwoorden (instructie of bouwsteen), doel van "Geef antwoord"
+  const hasAnswer = (a) => a != null && (!Array.isArray(a) || a.length > 0) && (typeof a !== 'object' || Array.isArray(a) || Object.keys(a).length > 0);
 
   const slot = { feedback: el('div', 'task-feedback'), notice: el('div', 'task-notice') };
   slot.feedback.setAttribute('aria-live', 'polite');
@@ -154,16 +164,20 @@ export function render(ctx) {
     root.replaceChildren();
     root.append(heading(eyebrow(st), st.data.vraag));
     if (kaart) root.append(kaart);
-    if (st.data.instructie) root.append(el('p', '', st.data.instructie));
-    root.append(mod.render({
+    const intro = st.data.instructie ? el('p', '', st.data.instructie) : null;
+    if (intro) root.append(intro);
+    const body = mod.render({
       step: st.data,
       state: { ...st, tried },
       onChange: (a) => {
         answer = a;
         if (result?.status === 'fout') { result = null; slot.feedback.replaceChildren(); setPrimary(engine.step()); }
         slot.notice.replaceChildren();
+        if (kaart) setPrimary(engine.step());
       },
-    }));
+    });
+    root.append(body);
+    answersEl = intro || body;
     slot.feedback.replaceChildren();
     const fb = feedbackFor(st);
     if (fb) slot.feedback.append(fb);
