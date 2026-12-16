@@ -1,9 +1,10 @@
 // Schuifkaart: twee standen van dezelfde kaart over elkaar (land en water in twee kleuren).
-// Een verticale schuif laat links de eerste stand zien en rechts de tweede.
+// Bij openen staat de schuif links en zie je de eerste stand (1100). Schuif je naar rechts, dan
+// schuift de tweede stand (1400) er van links overheen: je ziet het land verdwijnen.
 //
 // timeMap({ src }) → HTMLElement      src = data/tijdkaart-*.json (zie data/tijdkaart-punt3.json)
-//   data = { breed, hoog, bron, alt, legenda{land,water,polder}, slider{label,jaar},
-//            standen:[{ jaar, tekst, land: SVG-pad }, { … }], noordoostpolder: SVG-pad,
+//   data = { breed, hoog, bron, alt, legenda{veen,land,water,polder}, slider{label,jaar},
+//            standen:[{ jaar, tekst, land: SVG-pad, veen?: SVG-pad }, { … }], noordoostpolder: SVG-pad,
 //            plaatsen:[{ naam, x, y, punt, kant:'links'|'midden'|'rechts' }] }
 import { h } from './dom.js';
 
@@ -29,18 +30,19 @@ function layer(data, stand, cls) {
   const s = svg('svg', { viewBox: `0 0 ${data.breed} ${data.hoog}`, class: `timemap__layer ${cls}`, 'aria-hidden': 'true' });
   s.append(svg('rect', { width: data.breed, height: data.hoog, class: 'timemap__water' }));
   s.append(svg('path', { d: stand.land, 'fill-rule': 'evenodd', class: 'timemap__land' }));
+  if (stand.veen) s.append(svg('path', { d: stand.veen, 'fill-rule': 'evenodd', class: 'timemap__veen' }));
   return s;
 }
 
 function build(root, data, src) {
   const [a, b] = data.standen;
   const fmt = (y) => (data.slider?.jaar || 'rond {jaar}').replace('{jaar}', y);
-  let pos = lastPos.get(src) ?? 50;
+  let pos = lastPos.get(src) ?? 0;
 
   const stage = h('div', 'timemap__stage');
   stage.style.aspectRatio = `${data.breed} / ${data.hoog}`;
-  const left = layer(data, a, 'timemap__layer--a');
-  const right = layer(data, b, 'timemap__layer--b');
+  const base = layer(data, a, 'timemap__layer--a');   // 1100, helemaal
+  const top = layer(data, b, 'timemap__layer--b');    // 1400, links van de lijn
 
   // Bovenlaag: Noordoostpolder en plaatsnamen, voor beide standen gelijk
   const over = svg('svg', { viewBox: `0 0 ${data.breed} ${data.hoog}`, class: 'timemap__layer timemap__overlay', 'aria-hidden': 'true' });
@@ -57,8 +59,8 @@ function build(root, data, src) {
     over.append(tx);
   }
 
-  const tagA = h('span', 'timemap__tag timemap__tag--a', fmt(a.jaar));
-  const tagB = h('span', 'timemap__tag timemap__tag--b', fmt(b.jaar));
+  const tagB = h('span', 'timemap__tag timemap__tag--left', fmt(b.jaar));
+  const tagA = h('span', 'timemap__tag timemap__tag--right', fmt(a.jaar));
   const divider = h('div', 'timemap__divider');
   const knob = h('span', 'timemap__knob');
   knob.setAttribute('aria-hidden', 'true');
@@ -69,7 +71,7 @@ function build(root, data, src) {
   range.type = 'range'; range.min = '0'; range.max = '100'; range.step = '1';
   range.setAttribute('aria-label', `${data.slider?.label || ''}. ${data.alt || ''}`.trim());
 
-  stage.append(left, right, over, tagA, tagB, divider, knob, range);
+  stage.append(base, top, over, tagB, tagA, divider, knob, range);
 
   // Onder de kaart: wat je links en rechts ziet
   const keys = h('div', 'timemap__years');
@@ -80,7 +82,7 @@ function build(root, data, src) {
   }
 
   const legend = h('ul', 'timemap__legend');
-  for (const [k, label] of [['land', data.legenda?.land], ['water', data.legenda?.water], ['polder', data.legenda?.polder]]) {
+  for (const [k, label] of [['veen', data.legenda?.veen], ['land', data.legenda?.land], ['water', data.legenda?.water], ['polder', data.legenda?.polder]]) {
     if (!label) continue;
     const li = h('li', `timemap__key timemap__key--${k}`);
     const sw = h('span', 'timemap__swatch');
@@ -94,14 +96,14 @@ function build(root, data, src) {
   function set(p) {
     pos = Math.max(0, Math.min(100, p));
     lastPos.set(src, pos);
-    right.style.clipPath = `inset(0 0 0 ${pos}%)`;
-    right.style.webkitClipPath = right.style.clipPath;
+    top.style.clipPath = `inset(0 ${100 - pos}% 0 0)`;
+    top.style.webkitClipPath = top.style.clipPath;
     divider.style.left = `${pos}%`;
     knob.style.left = `clamp(24px, ${pos}%, calc(100% - 24px))`;   // knop blijft heel zichtbaar aan de rand
     range.value = String(Math.round(pos));
-    range.setAttribute('aria-valuetext', pos <= 5 ? fmt(b.jaar) : pos >= 95 ? fmt(a.jaar) : `${fmt(a.jaar)} links, ${fmt(b.jaar)} rechts`);
-    tagA.hidden = pos < 20;
-    tagB.hidden = pos > 80;
+    range.setAttribute('aria-valuetext', pos <= 5 ? fmt(a.jaar) : pos >= 95 ? fmt(b.jaar) : `${fmt(b.jaar)} links, ${fmt(a.jaar)} rechts`);
+    tagB.hidden = pos < 22;
+    tagA.hidden = pos > 78;
   }
   range.addEventListener('input', () => set(Number(range.value)));
 
