@@ -3,7 +3,8 @@
 
 Bron: Van Popta, Cohen, Vos & Spek (2020), fig. 8 (rond 1100) en fig. 9 (rond 1400),
 in assets/bewijs/p3-kaart-1100.jpg en p3-kaart-1400.jpg (zelfde uitsnede, zelfde pixels).
-Land = veen, terpen, oeverwallen, stuwwallen; water = open water en verdronken veen.\nVeen = het veen apart (bruin op de bron), zodat de kaart laat zien dat het land veen was.
+Land = veen, terpen, oeverwallen, stuwwallen; water = open water en verdronken veen.\nVerdronken veen = lichtgroen op de bron (nat, onbegaanbaar).
+Veen = het veen apart (bruin op de bron), zodat de kaart laat zien dat het land veen was.
 
 Geen onderdeel van de app (die heeft geen bouwstap). Opnieuw draaien:
   pip install numpy opencv-python-headless
@@ -59,7 +60,11 @@ def segment(year):
     big = cv2.morphologyEx(big, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (25, 25))) > 0
     veen = clean(land.astype(bool) & ~big, close=5, hole=300, speck=200)
     veen &= land
-    return land, veen
+    # verdronken veen (lichtgroen op de bron): natte, onbegaanbare veengrond
+    wet = (g > r+20) & (g < r+60) & (g > b+30) & (b > 85) & (g > 140) & (yy >= 62) & (xx >= 14) & ~outside_ne
+    nat = clean(wet, close=9, hole=600, speck=300)
+    nat[land > 0] = 0
+    return land, veen, nat
 
 def to_path(m):
     x0, y0, x1, y1 = CROP
@@ -85,10 +90,11 @@ def main():
     for s in data.get('standen', []):
         s['land'] = vormen[str(s['jaar'])]
         s['veen'] = to_path(seg[s['jaar']][1])
+        s['nat'] = to_path(seg[s['jaar']][2])
     if not data.get('standen'): data['_vormen'] = vormen
     data.pop('_vormen', None) if data.get('standen') else None
     if '--debug' in sys.argv:
-        for y, (l, v) in seg.items(): cv2.imwrite(f'/tmp/tijdkaart-{y}.png', np.where(v > 0, 255, np.where(l > 0, 128, 0)).astype(np.uint8))
+        for y, (l, v, n) in seg.items(): cv2.imwrite(f'/tmp/tijdkaart-{y}.png', np.where(v > 0, 255, np.where(l > 0, 128, np.where(n > 0, 60, 0))).astype(np.uint8))
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
     print({y: len(v) for y, v in vormen.items()})
 

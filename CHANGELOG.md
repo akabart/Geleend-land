@@ -63,7 +63,7 @@
 
 ## Punt 3 · Schuifkaart 1100 ↔ 1400
 
-- De twee Engelstalige kaarten (1100 en 1400) zijn nagetekend met weinig kleuren: veen (bruin, `--map-peat`), ander land (zand, `--map-land`) en water (`--map-water`), met de Noordoostpolder van nu als stippellijn en Urk, Schokland, Vollenhove en Kampen als plaatsnamen.
+- De twee Engelstalige kaarten (1100 en 1400) zijn nagetekend met weinig kleuren: veen (bruin, `--map-peat`), verdronken veen (bruine arcering over het water), ander land (zand, `--map-land`) en water (`--map-water`), met de Noordoostpolder van nu als stippellijn en Urk, Schokland, Vollenhove en Kampen als plaatsnamen.
 - Beide kaarten liggen over elkaar met een verticale schuif (before-after). Bij openen staat de schuif links en zie je rond 1100; schuif je naar rechts, dan schuift rond 1400 er van links overheen en verdwijnt het veen. Slepen of tikken op de kaart verschuift de lijn; met toetsen via een verborgen schuifregelaar.
 - Nieuw: `js/components/timemap.js` (`timeMap({src})`), inhoud in `data/tijdkaart-punt3.json`. Een opdrachtstap kan een veld `tijdkaart` hebben; het opdrachtscherm toont de kaart dan boven de bouwsteen.
 - Punt 3: los kaartenscherm weggelaten; de kaart staat meteen bij stap 1 ("Wat gebeurde er tussen 1100 en 1400?"). Het oude bewijsstuk staat in `_bewijsstukkenUit`.

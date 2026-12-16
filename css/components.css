@@ -134,6 +134,7 @@
 .timemap__water { fill: var(--map-water); }
 .timemap__land { fill: var(--map-land); }
 .timemap__veen { fill: var(--map-peat); }
+.timemap__nat-streep { fill: var(--map-peat); }
 .timemap__polder { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-dasharray: 8 6; vector-effect: non-scaling-stroke; }
 .timemap__dot { fill: var(--ink); stroke: var(--surface); stroke-width: 2; vector-effect: non-scaling-stroke; }
 .timemap__label { font-family: var(--font); font-size: 26px; font-weight: 500; fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-width: 6px; stroke-linejoin: round; }
@@ -150,6 +151,7 @@
 .timemap__key { display: flex; align-items: center; gap: 6px; }
 .timemap__swatch { width: 16px; height: 12px; border: 1px solid var(--ink); }
 .timemap__key--veen .timemap__swatch { background: var(--map-peat); }
+.timemap__key--nat .timemap__swatch { background: repeating-linear-gradient(45deg, var(--map-peat) 0 2px, var(--map-water) 2px 5px); }
 .timemap__key--land .timemap__swatch { background: var(--map-land); }
 .timemap__key--water .timemap__swatch { background: var(--map-water); }
 .timemap__key--polder .timemap__swatch { width: 20px; height: 0; border: 0; border-top: 2.5px dashed var(--ink); }

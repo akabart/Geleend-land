@@ -3,8 +3,8 @@
 // schuift de tweede stand (1400) er van links overheen: je ziet het land verdwijnen.
 //
 // timeMap({ src }) → HTMLElement      src = data/tijdkaart-*.json (zie data/tijdkaart-punt3.json)
-//   data = { breed, hoog, bron, alt, legenda{veen,land,water,polder}, slider{label,jaar},
-//            standen:[{ jaar, land: SVG-pad, veen?: SVG-pad }, { … }], noordoostpolder: SVG-pad,
+//   data = { breed, hoog, bron, alt, legenda{veen,nat,land,water,polder}, slider{label,jaar},
+//            standen:[{ jaar, land: SVG-pad, veen?: SVG-pad, nat?: SVG-pad }, { … }], noordoostpolder: SVG-pad,
 //            plaatsen:[{ naam, x, y, punt, kant:'links'|'midden'|'rechts' }] }
 import { h } from './dom.js';
 
@@ -26,9 +26,19 @@ function svg(tag, attrs = {}) {
   return e;
 }
 
+let uid = 0;
 function layer(data, stand, cls) {
   const s = svg('svg', { viewBox: `0 0 ${data.breed} ${data.hoog}`, class: `timemap__layer ${cls}`, 'aria-hidden': 'true' });
   s.append(svg('rect', { width: data.breed, height: data.hoog, class: 'timemap__water' }));
+  if (stand.nat) {
+    // verdronken veen: schuine bruine arcering over het water (veen onder water)
+    const id = `timemap-nat-${++uid}`;
+    const defs = svg('defs');
+    const pat = svg('pattern', { id, width: 7, height: 7, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' });
+    pat.append(svg('rect', { width: 7, height: 7, class: 'timemap__water' }), svg('rect', { width: 3, height: 7, class: 'timemap__nat-streep' }));
+    defs.append(pat);
+    s.append(defs, svg('path', { d: stand.nat, 'fill-rule': 'evenodd', fill: `url(#${id})` }));
+  }
   s.append(svg('path', { d: stand.land, 'fill-rule': 'evenodd', class: 'timemap__land' }));
   if (stand.veen) s.append(svg('path', { d: stand.veen, 'fill-rule': 'evenodd', class: 'timemap__veen' }));
   return s;
@@ -74,7 +84,7 @@ function build(root, data, src) {
   stage.append(base, top, over, tagB, tagA, divider, knob, range);
 
   const legend = h('ul', 'timemap__legend');
-  for (const [k, label] of [['veen', data.legenda?.veen], ['land', data.legenda?.land], ['water', data.legenda?.water], ['polder', data.legenda?.polder]]) {
+  for (const [k, label] of [['veen', data.legenda?.veen], ['nat', data.legenda?.nat], ['land', data.legenda?.land], ['water', data.legenda?.water], ['polder', data.legenda?.polder]]) {
     if (!label) continue;
     const li = h('li', `timemap__key timemap__key--${k}`);
     const sw = h('span', 'timemap__swatch');
