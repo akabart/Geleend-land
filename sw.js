@@ -9,7 +9,7 @@
 
 // <precache> (gegenereerd door tools/precache.mjs, niet met de hand aanpassen)
 const PRECACHE = {
-  version: "8b6229e3d23d",
+  version: "64194dbf862c",
   fonts: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap",
   files: [
     ["assets/audio/punt-1.mp3", "2240961c07b7a27d"],
@@ -42,7 +42,7 @@ const PRECACHE = {
     ["assets/icons/warning.svg", "f6a6ece6ddf173f1"],
     ["assets/logo.svg", "e266cbf52a7f89dd"],
     ["css/app.css", "0a756986c68c15a6"],
-    ["css/components.css", "9177d5cce841c479"],
+    ["css/components.css", "9ed82bdece32d846"],
     ["css/leader.css", "d9cfd470cb467036"],
     ["css/screens.css", "6f87d18173a6f609"],
     ["css/tokens.css", "9ef82536d7671507"],
@@ -53,7 +53,7 @@ const PRECACHE = {
     ["data/route-schokland.json", "17920246fa6c6859"],
     ["data/route-test.json", "28845471258f2d59"],
     ["data/route-thuis.json", "b4512a0f8dffda11"],
-    ["data/tijdkaart-punt3.json", "050145089529d0ee"],
+    ["data/tijdkaart-punt3.json", "22a8f2d708ea055a"],
     ["index.html", "c3dc856ac67789e5"],
     ["js/app.js", "583a833007cdca0a"],
     ["js/compass.js", "1aef60c14a49801c"],
@@ -64,7 +64,7 @@ const PRECACHE = {
     ["js/components/option.js", "8977e01fc7974733"],
     ["js/components/photo.js", "e69e42a526566816"],
     ["js/components/select.js", "f57cdad6acef87cf"],
-    ["js/components/timemap.js", "37dea44c886aa5a4"],
+    ["js/components/timemap.js", "6b08457bde90b63d"],
     ["js/config.js", "60db07893c63481d"],
     ["js/debug.js", "ebf713e8f25647fc"],
     ["js/engine.js", "fd443660abcb0cb7"],

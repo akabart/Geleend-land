@@ -4,7 +4,6 @@
 Bron: Van Popta, Cohen, Vos & Spek (2020), fig. 8 (rond 1100) en fig. 9 (rond 1400),
 in assets/bewijs/p3-kaart-1100.jpg en p3-kaart-1400.jpg (zelfde uitsnede, zelfde pixels).
 Land = veen, terpen, oeverwallen, stuwwallen; water = open water en verdronken veen.
-1859 = 1400 met Schokland als smalle strook (met de hand, naar de kaart van 1825) en een kleiner Urk.
 
 Geen onderdeel van de app (die heeft geen bouwstap). Opnieuw draaien:
   pip install numpy opencv-python-headless
@@ -40,33 +39,15 @@ def segment(year):
     land &= inside
     land |= outside_ne & (yy >= 62)
     m = land.astype(np.uint8) * 255
-    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15)))
-    m = cv2.morphologyEx(m, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7)))
+    m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
+    m = cv2.morphologyEx(m, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3)))
     n, lab, st, _ = cv2.connectedComponentsWithStats(255 - m)
     for i in range(1, n):
-        if st[i, cv2.CC_STAT_AREA] < 4000: m[lab == i] = 255
+        if st[i, cv2.CC_STAT_AREA] < 600: m[lab == i] = 255
     n, lab, st, _ = cv2.connectedComponentsWithStats(m)
     for i in range(1, n):
-        if st[i, cv2.CC_STAT_AREA] < 1500: m[lab == i] = 0
-    m = cv2.GaussianBlur(m, (9, 9), 0); m = np.where(m > 127, 255, 0).astype(np.uint8)
-    return m
-
-def make_1859(m1400):
-    m = m1400.copy()
-    n, lab, st, _ = cv2.connectedComponentsWithStats(m)
-    for i in range(1, n):
-        x, y, w, h = st[i, :4]
-        cx, cy = x + w/2, y + h/2
-        if 420 < cx < 560 and 650 < cy < 950:          # Schokland-strook 1400 → weg
-            m[lab == i] = 0
-        if cx < 220 and 600 < cy < 820:                # Urk → kleiner
-            comp = (lab == i).astype(np.uint8) * 255
-            m[lab == i] = 0
-            m |= cv2.erode(comp, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (17, 17)))
-    # Schokland rond 1859: smalle, iets gebogen strook van Emmeloord tot Zuidert (±4 km × 400 m)
-    strook = np.array([(521, 742), (528, 765), (530, 798), (527, 830), (521, 860), (512, 886), (502, 904),
-                       (495, 899), (505, 873), (512, 842), (515, 808), (514, 776), (514, 752)], np.int32)
-    cv2.fillPoly(m, [strook], 255)
+        if st[i, cv2.CC_STAT_AREA] < 150: m[lab == i] = 0
+    m = cv2.GaussianBlur(m, (5, 5), 0); m = np.where(m > 127, 255, 0).astype(np.uint8)
     return m
 
 def to_path(m):
@@ -76,7 +57,7 @@ def to_path(m):
     cs, _ = cv2.findContours(sub, cv2.RETR_CCOMP, cv2.CHAIN_APPROX_NONE)
     parts = []
     for c in cs:
-        c = cv2.approxPolyDP(c, 1.2, True).reshape(-1, 2)
+        c = cv2.approxPolyDP(c, 0.7, True).reshape(-1, 2)
         if len(c) < 3: continue
         pts = [f'{(px-1)*SCALE:.1f} {(py-1)*SCALE:.1f}'.replace('.0 ', ' ').replace('.0', '') for px, py in c]
         parts.append('M' + 'L'.join(pts) + 'Z')
@@ -84,7 +65,6 @@ def to_path(m):
 
 def main():
     m = {y: segment(y) for y in (1100, 1400)}
-    m[1859] = make_1859(m[1400])
     data = json.loads(OUT.read_text()) if OUT.exists() else {}
     x0, y0, x1, y1 = CROP
     data['breed'] = (x1 - x0) * SCALE
