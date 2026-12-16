@@ -695,9 +695,12 @@
           "kort": "Ontruimingswet, 1858",
           "titel": "Toelichting bij de ontruimingswet",
           "type": "wet",
-          "afbeelding": null,
-          "bijschrift": null,
-          "bron": "Bron: Kamerstuk Tweede Kamer 1858–1859, nr. IX (Memorie van Toelichting).",
+          "afbeelding": {
+            "src": "assets/bewijs/p4-memorie-1858.jpg",
+            "alt": "Gedrukte Memorie van Toelichting bij de wet tot ontruiming van Schokland, 1858. Geel gemarkeerd: 50 duim boven volzee, 588 zielen, de grond levert niets op, geen bestaan meer, f 8820 per jaar."
+          },
+          "bijschrift": "Eerste pagina van de Memorie van Toelichting, ondertekend door minister Van Tets. Geel: de redenen die hij noemt.",
+          "bron": "Bron: Kamerstuk Tweede Kamer 1858–1859, IX nr. 3 (Memorie van Toelichting). Staten-Generaal Digitaal.",
           "inhoud": [
             {
               "kop": "Wat minister Van Tets schrijft",
@@ -710,7 +713,8 @@
                 "De ontruiming kost f 140.000."
               ]
             }
-          ]
+          ],
+          "_afbeeldingNaam": "p4-memorie-1858.jpg"
         }
       ],
       "opdracht": {
