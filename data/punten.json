@@ -657,15 +657,20 @@
           "type": "akte",
           "afbeelding": {
             "src": "assets/bewijs/p4-geboorteakte-1838.jpg",
-            "alt": "Handgeschreven geboorteakte nr. 14 van Schokland, 13 maart 1838: vader Floris Klasen Botter en beide getuigen zijn van beroep visscher"
+            "alt": "Handgeschreven geboorteakte nr. 14 van Schokland, 13 maart 1838. Drie keer is het woord visscher geel gemarkeerd: bij de vader en bij de twee getuigen."
           },
           "bijschrift": "Akte nr. 14: de geboorte van Aagje Botter, 12 maart 1838.",
           "bron": "Bron: burgerlijke stand van Schokland. Het Flevolands Archief, archief 0709, inv.nr. 28, akte 14.",
           "inhoud": [
             {
               "kop": "Wat erin staat",
-              "tekst": "De vader en allebei de getuigen hebben als beroep:",
-              "citaat": "visscher"
+              "tekst": "Drie keer hetzelfde beroep (geel op de akte):",
+              "citaat": "visscher",
+              "lijst": [
+                "De vader, 40 jaar: van beroep visscher",
+                "De eerste getuige, 55 jaar: van beroep visscher",
+                "De tweede getuige, 28 jaar: van beroep visscher"
+              ]
             }
           ],
           "_afbeeldingNaam": "p4-geboorteakte-1838.jpg"
