@@ -680,15 +680,24 @@
           "kort": "Rapport van Ortt, 1857",
           "titel": "Rapport van waterstaatsingenieur Jacob Ortt",
           "type": "rapport",
-          "afbeelding": null,
-          "bijschrift": null,
-          "bron": "Genoemd in De Groene Amsterdammer, “Weerloos in de wind”.",
+          "afbeelding": {
+            "src": "assets/bewijs/p4-rapport-ortt.svg",
+            "alt": "Documentkaart van het rapport over Schokland door ingenieur J.R.T. Ortt, 1857. Geen scan: het origineel is nog niet teruggevonden."
+          },
+          "bijschrift": "Het rapport zelf is nog niet teruggevonden. Hieronder staat wat erover bekend is.",
+          "bron": "Bron: Eva Vriend, “Weerloos in de wind”, De Groene Amsterdammer (2024).",
           "inhoud": [
             {
               "kop": "Wat erin staat",
-              "tekst": "[ontbreekt: citaat uit het rapport van Ortt (origineel nog niet gevonden, B11)]"
+              "lijst": [
+                "Ortt is ingenieur bij de Waterstaat in Kampen en moet de zeeweringen van Schokland onderhouden.",
+                "Hij is de eerste ambtenaar die voorstelt het eiland te ontruimen.",
+                "Dat is volgens hem beter voor de eilanders zelf. En het Rijk hoeft dan geen geld meer in het versterken van de dijken te steken.",
+                "Elk gezin zou duizend gulden krijgen om te verhuizen."
+              ]
             }
-          ]
+          ],
+          "_afbeeldingNaam": "p4-rapport-ortt.svg"
         },
         {
           "id": "D",

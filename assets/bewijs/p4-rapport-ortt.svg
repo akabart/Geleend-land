@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 361 300" width="361" height="300" font-family="Inter, system-ui, sans-serif">
+  <title>Documentkaart: rapport van ingenieur Ortt, 1857</title>
+  <desc>Geen scan: het originele rapport is nog niet teruggevonden. De kaart geeft alleen de gegevens van het rapport.</desc>
+  <rect width="361" height="300" fill="#F4EEDF"/>
+  <rect x="16" y="16" width="329" height="268" fill="none" stroke="#000" stroke-width="2"/>
+  <line x1="16" y1="64" x2="345" y2="64" stroke="#000" stroke-width="1"/>
+  <text x="32" y="47" font-size="13" font-weight="700" letter-spacing="1.5">ARCHIEFKAART</text>
+  <text x="329" y="47" font-size="13" text-anchor="end">1857</text>
+  <text x="32" y="100" font-size="24" font-weight="700">Rapport over</text>
+  <text x="32" y="130" font-size="24" font-weight="700">het eiland Schokland</text>
+  <text x="32" y="164" font-size="14">J.R.T. (Jacob) Ortt</text>
+  <text x="32" y="184" font-size="14">Ingenieur van den Waterstaat, Kampen</text>
+  <g stroke="#000" stroke-width="1">
+    <line x1="32" y1="206" x2="329" y2="206"/>
+  </g>
+  <rect x="32" y="222" width="297" height="44" fill="#FFE040" stroke="#000" stroke-width="2"/>
+  <text x="180.5" y="249" font-size="14" font-weight="700" text-anchor="middle">Origineel nog niet teruggevonden</text>
+</svg>
