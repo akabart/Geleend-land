@@ -1,13 +1,14 @@
 import { t } from '../strings.js';
 import { SCORE } from '../engine.js';
 import { tasks } from '../tasks/index.js';
-import { feedbackBar } from '../components/feedback.js';
+import { feedbackBar, feedbackToast } from '../components/feedback.js';
 import { timeMap } from '../components/timemap.js';
 import { el, heading, notice, secondaryButton, tertiaryButton } from './dom.js';
 import { goTo, currentPunt } from './flow.js';
 
 // params: { punt, stap }. Eén scherm per stap; na controleren tekent het zichzelf opnieuw
 // op basis van engine.step() (de motor is de enige bron van waarheid voor fouten/hints).
+const AUTO_MS = 3500;   // zo lang blijft de groene balk staan voor hij doorgaat
 const KOPPEL = new Set(['koppelen', 'slepen']);   // per stuk goed/fout, geen strafpunten-tekst per poging
 
 export function render(ctx) {
@@ -29,6 +30,7 @@ export function render(ctx) {
   let answer = first.antwoord ?? null;
   let tried = (first.fouten > 0 && !first.klaar && typeof first.antwoord === 'string') ? [first.antwoord] : [];
   let result = null;      // laatste uitkomst van engine.answer (alleen fout/onthuld)
+  let toast = null;       // groene balk na een goed antwoord; gaat na AUTO_MS vanzelf door
   let sheet = null;
 
   const eyebrow = (st) => {
@@ -39,7 +41,7 @@ export function render(ctx) {
   const hintTitle = (st, i) => (st.scored ? t('task.hint', { n: i + 1, kosten: cost(st, i) }) : t('task.hintGratis', { n: i + 1 }));
 
   function feedbackFor(st) {
-    if (st.klaar && st.opgelost) return feedbackBar({ kind: 'correct', title: t('task.goed') });
+    if (st.klaar && st.opgelost) return toast ? null : feedbackBar({ kind: 'correct', title: t('task.goed') });
     if (st.klaar && st.onthuld) return feedbackBar({ kind: 'wrong', title: t('task.onthuld') });
     if (!result || result.status !== 'fout') return null;
     const d = result.details || {};
@@ -58,6 +60,7 @@ export function render(ctx) {
   }
 
   function setPrimary(st) {
+    if (toast) return;
     if (st.klaar) {
       const label = st.index + 1 < st.total ? t('knop.verder') : t('knop.naarAntwoord');
       app.setAction(label, () => goTo(ctx, engine.next()));
@@ -86,11 +89,22 @@ export function render(ctx) {
     }
     const res = engine.answer(answer);
     if (res.status === 'onvolledig') { slot.notice.append(notice(t(st.data.type === 'slepen' ? 'melding.nietCompleetSlepen' : 'melding.nietCompleet'), 'info')); return; }
-    if (res.status === 'goed' && st.scored) { goTo(ctx, engine.next()); return; }
+    if (res.status === 'goed') { result = null; celebrate(st); paint(); return; }
     result = res;
     if (res.status === 'fout' && st.data.type === 'keuze') { tried = [...tried, answer]; answer = null; }
     paint();
     slot.feedback.scrollIntoView?.({ block: 'nearest' });
+  }
+
+  // Goed: groene balk schuift van boven in, blijft even staan en gaat dan zelf door. Tik (balk of knop) = meteen door.
+  function celebrate(st) {
+    const last = st.index + 1 >= st.total;
+    const done = () => { if (!toast) return; clearTimeout(toast.timer); toast.el.remove(); toast = null; goTo(ctx, engine.next()); };
+    const el = feedbackToast({ title: t('task.goed.titel'), text: t(last ? 'task.goed.naarAntwoord' : 'task.goed.volgende', { n: st.index + 2 }), onTap: done });
+    (root.closest('.app') || document.body).append(el);
+    toast = { el, timer: setTimeout(done, AUTO_MS) };
+    window.addEventListener('screen:change', () => { if (toast) { clearTimeout(toast.timer); toast.el.remove(); toast = null; } }, { once: true });
+    app.setAction(t(last ? 'knop.naarAntwoord' : 'knop.verder'), done);
   }
 
   function openHint() {

@@ -8,6 +8,7 @@
   --surface-alt: #F5F5F5;      /* blokken, tegels */
   --surface-brand: #007D96;    /* app-kop, actiebalk, "Naar nu"-scherm */
   --surface-signal: #3CC86E;   /* "Goed"-balk; tekst erop altijd zwart */
+  --surface-error: #F05A50;    /* "Fout"-balk; tekst erop altijd zwart (6,3:1) */
   --ink: #000000;              /* tekst */
   --ink-muted: #595959;        /* metadata, bijschriften */
   --accent-text: #007D96;      /* links */
@@ -62,6 +63,7 @@
   --space-3: 24px;
   --space-4: 32px;
   --space-5: 40px;
+  --space-alinea: 10px;        /* ruimte onder een alinea in de verhaaltekst */
   --page-margin: 16px;
 
   /* Vorm */
