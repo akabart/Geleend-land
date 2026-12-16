@@ -60,3 +60,11 @@
 - Eén gedeelde audiospeler (`js/components/audio.js`). De eerste tik in de app ontgrendelt hem (iPhone staat geluid pas na een tik toe); daarna mogen verhalen zonder tik starten, ook na herladen zodra je ergens tikt.
 - Startscherm: schakelaar "Verhalen vanzelf afspelen" (standaard aan, onthouden in `localStorage['gl.audio.v1']`).
 - Verhaalscherm speelt de voice-over vanzelf af. Antwoordscherm speelt de uitleg vanzelf af zodra `antwoord.audio.bestand` is ingevuld (nu nog `null`; opnames volgen).
+
+## Punt 3 · Tijdkaart
+
+- De twee Engelstalige kaarten (1100 en 1400) zijn nagetekend als tijdkaart in twee kleuren: land (zand, `--map-land`) en water (`--map-water`), met de Noordoostpolder van nu als stippellijn en Urk, Schokland, Vollenhove en Kampen als plaatsnamen. Derde stand: Schokland in 1859.
+- Schuif met jaartallen 1100 · 1400 · 1859; de kustlijn vloeit tijdens het schuiven van de ene stand in de volgende. "Speel af" laat het land vanzelf krimpen (met een pauze op elke stand); tik op een jaartal om erheen te gaan. Bij "minder beweging" springt hij van stand naar stand.
+- Nieuw: `js/components/timemap.js` (`timeMap({src})`), inhoud in `data/tijdkaart-punt3.json`. Een opdrachtstap kan een veld `tijdkaart` hebben; het opdrachtscherm toont de kaart dan boven de bouwsteen.
+- Punt 3: los kaartenscherm weggelaten; de tijdkaart staat meteen bij stap 1 ("Wat gebeurde er tussen 1100 en 1400?"). Het oude bewijsstuk staat in `_bewijsstukkenUit`.
+- Vormen opnieuw natekenen: `python3 tools/tijdkaart-trace.py` (numpy + opencv; geen onderdeel van de app).

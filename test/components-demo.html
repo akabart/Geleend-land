@@ -11,6 +11,7 @@ import { selectField } from '../js/components/select.js';
 import { evidenceCard } from '../js/components/evidence.js';
 import { photoSlot } from '../js/components/photo.js';
 import { feedbackBar } from '../js/components/feedback.js';
+import { timeMap } from '../js/components/timemap.js';
 const d = document.getElementById('d');
 const sec = (t, ...els) => { const h = document.createElement('h2'); h.textContent = t; d.append(h, ...els); };
 sec('Audio', audioBar({ label: 'Luister naar het verhaal (nep)', duration: 20 }));
@@ -24,4 +25,5 @@ sec('Bewijsstuk', evidenceCard({ letter: 'A', type: 'Kaart · 1825', title: 'Nep
   evidenceCard({ letter: 'B', type: 'Akte', title: 'Nep-bevolkingslijst', caption: 'Nep-bijschrift.', source: 'Nep-bron' }));
 sec('Fotovak', photoSlot({ caption: 'Foto: nep-omschrijving', image: null, ratio: '4/3' }), photoSlot({ caption: 'Scan zonder snede', image: null, ratio: '3/2', snede: false }));
 sec('Feedback', feedbackBar({ kind: 'correct', title: 'Goed · +10 punten' }), feedbackBar({ kind: 'wrong', title: 'Fout · −2 punten', text: 'Nep-uitleg: kies opnieuw.' }), feedbackBar({ kind: 'hint', title: 'Hint', text: 'Nep-hint: kijk nog eens naar het rapport.' }));
+sec('Tijdkaart', timeMap({ src: '../data/tijdkaart-punt3.json' }));
 </script></body></html>
