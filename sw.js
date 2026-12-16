@@ -9,7 +9,7 @@
 
 // <precache> (gegenereerd door tools/precache.mjs, niet met de hand aanpassen)
 const PRECACHE = {
-  version: "cd8621d59ecd",
+  version: "5e72c114d567",
   fonts: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap",
   files: [
     ["assets/audio/punt-1.mp3", "2240961c07b7a27d"],
@@ -49,7 +49,7 @@ const PRECACHE = {
     ["css/leader.css", "d9cfd470cb467036"],
     ["css/screens.css", "55ca035a0b77ad9a"],
     ["css/tokens.css", "38e2372e1b81505a"],
-    ["data/content.json", "916834193d37a3f6"],
+    ["data/content.json", "bd5071609466e6d2"],
     ["data/punten.json", "4989411c5bec14e2"],
     ["data/punten.voorbeeld.json", "dd51cc7896efc749"],
     ["data/route-demo.json", "fdf378fb615a434c"],
@@ -94,7 +94,7 @@ const PRECACHE = {
     ["js/screens/start.js", "ebb014ad71c82616"],
     ["js/screens/statement.js", "ee3df8880c412dad"],
     ["js/screens/story.js", "82125de701b39892"],
-    ["js/screens/task.js", "05fa419daa84bd23"],
+    ["js/screens/task.js", "a725831d47e55526"],
     ["js/screens/walk.js", "9bd4d41e67195ad4"],
     ["js/strings.js", "feb90c553eac1d54"],
     ["js/tasks/aantikken.js", "e2bcb6cffd025dc6"],
