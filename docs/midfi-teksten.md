@@ -289,7 +289,7 @@ Automatisch uit `get_metadata`. Laagnamen van tekstlagen = de tekst, maar kunnen
     - Antwoord
     - Hoog en droog, aan het water
   - Op de hoge plek, waar de bewoningssporen liggen; de fuiken liggen in het water ernaast. De redenen: hoog en droog, en dicht bij vis en drinkwater.
-    - Waar dat duin nu ligt
+    - Waar die duin nu ligt
     - Alleen onder aan het eiland lag een rivierduin, langs een oude tak van de IJssel. Het duin is niet meer te zien: het ligt onder veen en klei. Kaart: RCE, eigen bewerking.
   - Het water was de reden om hier te komen. Wat gebeurt er als dat water stijgt?
 
