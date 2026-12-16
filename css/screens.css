@@ -64,3 +64,20 @@
 .switch-row__text { display: flex; flex-direction: column; gap: 4px; }
 .switch-row__label { font-weight: 500; }
 .switch-row .small { margin: 0; }
+
+/* Verhaaltekst: alinea's zonder witregel; ingeklapt met vervaging naar wit en "Lees meer" (op verzoek van Bart). */
+.story-text { display: flex; flex-direction: column; }
+.story-text__clip { position: relative; }
+.story-text__body > p { margin: 0; }
+.story-text--collapsed .story-text__body { overflow: hidden; }
+.story-text__fade { display: none; }
+.story-text--collapsed .story-text__fade {
+  display: block;
+  position: absolute;
+  left: 0; right: 0;
+  bottom: 0;
+  height: 96px;
+  background: linear-gradient(to bottom, transparent, var(--surface));
+  pointer-events: none;
+}
+.story-text .btn-tertiary[hidden] { display: none; }

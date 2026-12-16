@@ -32,7 +32,8 @@
         ]
       },
       "dossier": null,
-      "bewijsstukken": [
+      "bewijsstukken": [],
+      "_bewijsstukkenUit": [
         {
           "id": "A",
           "kort": "Vondstkaart",
@@ -59,6 +60,7 @@
           ]
         }
       ],
+      "_bewijsstukkenUitNoot": "Uitlegscherm vondstkaart weggelaten op verzoek van Bart (16 dec); komt terug als nieuwe visualisatie.",
       "opdracht": {
         "status": "concept",
         "stappen": [
