@@ -68,7 +68,8 @@
 /* Verhaaltekst: alinea's zonder witregel; ingeklapt met vervaging naar wit en "Lees meer" (op verzoek van Bart). */
 .story-text { display: flex; flex-direction: column; }
 .story-text__clip { position: relative; }
-.story-text__body > p { margin: 0; }
+.story-text__body > p { margin: 0 0 14px; }
+.story-text__body > p:last-child { margin-bottom: 0; }
 .story-text--collapsed .story-text__body { overflow: hidden; }
 .story-text__fade { display: none; }
 .story-text--collapsed .story-text__fade {
