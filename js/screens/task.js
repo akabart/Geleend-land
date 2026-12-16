@@ -7,6 +7,8 @@ import { goTo, currentPunt } from './flow.js';
 
 // params: { punt, stap }. Eén scherm per stap; na controleren tekent het zichzelf opnieuw
 // op basis van engine.step() (de motor is de enige bron van waarheid voor fouten/hints).
+const KOPPEL = new Set(['koppelen', 'slepen']);   // per stuk goed/fout, geen strafpunten-tekst per poging
+
 export function render(ctx) {
   const { engine, app, go } = ctx;
   const root = el('div', 'screen-body');
@@ -42,7 +44,7 @@ export function render(ctx) {
     const d = result.details || {};
     const texts = [];
     let title;
-    if (st.data.type === 'koppelen') {
+    if (KOPPEL.has(st.data.type)) {
       title = t('task.koppelen.stand', { goed: d.goed, totaal: d.totaal });
       for (const item of st.data.items || []) if (d.perItem?.[item.id] === false && item.fout) texts.push(item.fout);
       if (result.feedback) texts.push(result.feedback);
@@ -61,7 +63,7 @@ export function render(ctx) {
       return;
     }
     const retry = result?.status === 'fout';
-    const label = !retry ? t('knop.controleer') : (st.data.type === 'koppelen' ? t('knop.opnieuwControleren') : t('knop.probeerOpnieuw'));
+    const label = !retry ? t('knop.controleer') : (KOPPEL.has(st.data.type) ? t('knop.opnieuwControleren') : t('knop.probeerOpnieuw'));
     app.setAction(label, () => check());
   }
 
@@ -74,11 +76,11 @@ export function render(ctx) {
     slot.notice.replaceChildren();
     if (answer == null) {
       if (result?.status === 'fout') { result = null; paint(); return; }
-      slot.notice.append(notice(t(st.data.type === 'koppelen' ? 'melding.nietCompleet' : 'melding.kiesEerst'), 'info'));
+      slot.notice.append(notice(t(st.data.type === 'slepen' ? 'melding.nietCompleetSlepen' : KOPPEL.has(st.data.type) ? 'melding.nietCompleet' : 'melding.kiesEerst'), 'info'));
       return;
     }
     const res = engine.answer(answer);
-    if (res.status === 'onvolledig') { slot.notice.append(notice(t('melding.nietCompleet'), 'info')); return; }
+    if (res.status === 'onvolledig') { slot.notice.append(notice(t(st.data.type === 'slepen' ? 'melding.nietCompleetSlepen' : 'melding.nietCompleet'), 'info')); return; }
     if (res.status === 'goed' && st.scored) { goTo(ctx, engine.next()); return; }
     result = res;
     if (res.status === 'fout' && st.data.type === 'keuze') { tried = [...tried, answer]; answer = null; }
