@@ -9,7 +9,7 @@
 
 // <precache> (gegenereerd door tools/precache.mjs, niet met de hand aanpassen)
 const PRECACHE = {
-  version: "cd40eaa14000",
+  version: "010d0e01016d",
   fonts: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap",
   files: [
     ["assets/audio/punt-1.mp3", "2240961c07b7a27d"],
@@ -19,6 +19,8 @@ const PRECACHE = {
     ["assets/audio/punt-4.mp3", "e085b639cf46c2b4"],
     ["assets/audio/punt-5.mp3", "f7a3a1f22466c97e"],
     ["assets/bewijs/p1-kaart-3850.jpg", "e5665852ae9d416d"],
+    ["assets/bewijs/p1-landschap.jpg", "f5164bc7da0d7b37"],
+    ["assets/bewijs/p1-nederzetting.jpg", "672203b3cf772384"],
     ["assets/bewijs/p1-vondstkaart.svg", "421e502477e3b1e7"],
     ["assets/bewijs/p2-slootprofiel.jpg", "d34ddd54d60affec"],
     ["assets/bewijs/p3-kaart-1100.jpg", "e206382ca0371abe"],
@@ -45,7 +47,7 @@ const PRECACHE = {
     ["css/screens.css", "6f87d18173a6f609"],
     ["css/tokens.css", "a451c0f1438867e9"],
     ["data/content.json", "e291739ab292e14b"],
-    ["data/punten.json", "38a358a041c11fe0"],
+    ["data/punten.json", "288691d6ab303788"],
     ["data/punten.voorbeeld.json", "dd51cc7896efc749"],
     ["data/route-demo.json", "fdf378fb615a434c"],
     ["data/route-schokland.json", "17920246fa6c6859"],
