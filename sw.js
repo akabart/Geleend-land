@@ -9,7 +9,7 @@
 
 // <precache> (gegenereerd door tools/precache.mjs, niet met de hand aanpassen)
 const PRECACHE = {
-  version: "e810b9547aa9",
+  version: "b515507baabd",
   fonts: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap",
   files: [
     ["assets/audio/punt-1.mp3", "2240961c07b7a27d"],
@@ -26,8 +26,11 @@ const PRECACHE = {
     ["assets/bewijs/p3-kaart-1100.jpg", "e206382ca0371abe"],
     ["assets/bewijs/p3-kaart-1400.jpg", "01d199d7dedcb5a0"],
     ["assets/bewijs/p3-landschapskaart-terpen.jpg", "7011e38856c7e4b9"],
+    ["assets/bewijs/p4-geboorteakte-1838.jpg", "d5cab305f0581fe6"],
     ["assets/bewijs/p4-kaart-1825.jpg", "b5a3f623237f0364"],
+    ["assets/bewijs/p4-memorie-1858.jpg", "ed7f1608f83fa614"],
     ["assets/bewijs/p4-publicatie-1859.jpg", "3d45e2ee167c7f33"],
+    ["assets/bewijs/p4-rapport-ortt.svg", "a0f5e7316acb6800"],
     ["assets/foto/schokland-luchtfoto.jpg", "8073e80a24783a2c"],
     ["assets/icons/arrow-left.svg", "6cfd69ecae910ccd"],
     ["assets/icons/arrow-right.svg", "d3d26839fcc48e5b"],
@@ -47,7 +50,7 @@ const PRECACHE = {
     ["css/screens.css", "6f87d18173a6f609"],
     ["css/tokens.css", "a451c0f1438867e9"],
     ["data/content.json", "ea98a565fc0c3787"],
-    ["data/punten.json", "8f19ce2f6956968e"],
+    ["data/punten.json", "f86350b48934e868"],
     ["data/punten.voorbeeld.json", "dd51cc7896efc749"],
     ["data/route-demo.json", "fdf378fb615a434c"],
     ["data/route-schokland.json", "17920246fa6c6859"],
