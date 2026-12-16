@@ -85,6 +85,7 @@
   "walk.kaart.polder": "polder",
   "walk.kaart.zuidpunt": "Zuidpunt",
   "story.eyebrow": "Punt {n} · {thema} · {periode}",
+  "story.leesMeer": "Lees meer",
   "dossier.eyebrow": "Dossier",
   "dossier.gelezen": "{n} van {totaal} gelezen",
   "task.eyebrow": "Opdracht · stap {n} van {totaal}",
