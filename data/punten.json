@@ -440,7 +440,8 @@
         ]
       },
       "dossier": null,
-      "bewijsstukken": [
+      "bewijsstukken": [],
+      "_bewijsstukkenUit": [
         {
           "id": "A",
           "kort": "Kaarten 1100 en 1400",
@@ -480,13 +481,15 @@
           ]
         }
       ],
+      "_bewijsstukkenUitNoot": "Los kaartenscherm weggelaten op verzoek van Bart (16 dec): de kaarten zijn nagetekend als tijdkaart met schuif (data/tijdkaart-punt3.json) en staan nu meteen bij de opdracht.",
       "opdracht": {
         "status": "concept",
         "stappen": [
           {
             "id": "3-1",
             "type": "kiesN",
-            "vraag": "Wat is er tussen de kaarten veranderd?",
+            "tijdkaart": "data/tijdkaart-punt3.json",
+            "vraag": "Wat gebeurde er tussen 1100 en 1400?",
             "instructie": "Kies er twee.",
             "opties": [
               {

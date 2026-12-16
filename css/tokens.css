@@ -16,6 +16,9 @@
   --line: #CBCBCB;             /* scheidingslijnen */
   --surface-fill: #B3D8E0;     /* vulling "Ik ben er"-knop (merkblauw licht); zwarte tekst erop */
   --focus: #005FCC;            /* focusring 2px, 2px afstand */
+  --map-peat: #8C6B4F;         /* tijdkaart: veen (bruin, zoals op de bronkaart); labels met witte rand */
+  --map-land: #E9DFC6;         /* tijdkaart: ander land (zand, klei, stuwwal); zwarte tekst erop */
+  --map-water: var(--surface-fill); /* tijdkaart: water (merkblauw licht) */
 
   /* Letter */
   --font: 'Inter', system-ui, sans-serif;

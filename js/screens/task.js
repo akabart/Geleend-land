@@ -2,6 +2,7 @@ import { t } from '../strings.js';
 import { SCORE } from '../engine.js';
 import { tasks } from '../tasks/index.js';
 import { feedbackBar, feedbackToast } from '../components/feedback.js';
+import { timeMap } from '../components/timemap.js';
 import { el, heading, notice, secondaryButton, tertiaryButton } from './dom.js';
 import { goTo, currentPunt } from './flow.js';
 
@@ -69,6 +70,10 @@ export function render(ctx) {
     const label = !retry ? t('knop.controleer') : (KOPPEL.has(st.data.type) ? t('knop.opnieuwControleren') : t('knop.probeerOpnieuw'));
     app.setAction(label, () => check());
   }
+
+  // Optionele tijdkaart boven de bouwsteen (punt 3). Eén keer maken, zodat hij bij opnieuw
+  // tekenen (na controleren) zijn stand houdt.
+  const kaart = first.data.tijdkaart ? timeMap({ src: first.data.tijdkaart }) : null;
 
   const slot = { feedback: el('div', 'task-feedback'), notice: el('div', 'task-notice') };
   slot.feedback.setAttribute('aria-live', 'polite');
@@ -148,6 +153,7 @@ export function render(ctx) {
     const st = engine.step();
     root.replaceChildren();
     root.append(heading(eyebrow(st), st.data.vraag));
+    if (kaart) root.append(kaart);
     if (st.data.instructie) root.append(el('p', '', st.data.instructie));
     root.append(mod.render({
       step: st.data,
