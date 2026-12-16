@@ -1,9 +1,62 @@
 import { h, icon } from './dom.js';
 
-// Audiobalk. Met `src`: speelt het echte bestand af (voice-over). Zonder `src`: nep-voortgang
-// over `duration` seconden, zodat schermen zonder opname er hetzelfde uitzien.
-// Stopt vanzelf bij een schermwissel (screen:change), zodat er nooit twee verhalen door elkaar lopen.
-export function audioBar({ label, duration = 30, src = null }) {
+// Audiobalk + één gedeelde speler voor de hele app.
+//
+// Waarom één speler: Safari op iPhone laat geluid pas afspelen na een tik. Is een <audio>-element
+// één keer binnen een tik gestart ("ontgrendeld"), dan mag DATZELFDE element daarna ook zonder tik
+// spelen, ook met een ander bestand. Daarom hergebruiken alle balken dit ene element en ontgrendelt
+// de eerste tik in de app het (zie unlockAudio / installUnlock).
+//
+// Met `src` speelt de balk het echte bestand af; zonder `src` loopt een nep-voortgang over `duration`.
+// Een schermwissel (screen:change) stopt het geluid, zodat er nooit twee verhalen door elkaar lopen.
+
+const AUTOPLAY_KEY = 'gl.audio.v1';
+// 0,1 s stilte, ingebakken: geen netwerk of service worker nodig om te ontgrendelen.
+const SILENT = 'data:audio/mpeg;base64,//NwwAAAAAAAAAAAAEluZm8AAAAPAAAABgAAAfAAeHh4eHh4eHh4eHh4eHh4eJSUlJSUlJSUlJSUlJSUlJSUrq6urq6urq6urq6urq6ursnJycnJycnJycnJycnJycnJ5OTk5OTk5OTk5OTk5OTk5OT/////////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQCowAAAAAAAAHwMjWelwAAAAAAAAAAAAAAAAD/8yDEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//MixCcAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/8yDETwAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//MgxHYAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zIMSdAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/8yLExAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ==';
+let player = null;
+let unlocked = false;
+
+const storage = () => { try { return globalThis.localStorage || null; } catch { return null; } };
+
+/** Automatisch afspelen aan? Standaard aan; de keuze op het startscherm wordt onthouden. */
+export function getAutoplay() {
+  try { return JSON.parse(storage()?.getItem(AUTOPLAY_KEY) || '{}').autoplay !== false; } catch { return true; }
+}
+export function setAutoplay(on) {
+  try { storage()?.setItem(AUTOPLAY_KEY, JSON.stringify({ autoplay: !!on })); } catch { /* privémodus */ }
+}
+
+function getPlayer() {
+  if (!player) {
+    player = new Audio();
+    player.preload = 'auto';
+    player.setAttribute('playsinline', '');
+  }
+  return player;
+}
+
+/** Binnen een tik aanroepen: speelt een stil fragment af zodat latere play()-aanroepen mogen. */
+export function unlockAudio() {
+  if (unlocked) return;
+  const a = getPlayer();
+  if (a.src && !a.paused) { unlocked = true; return; }
+  a.src = SILENT;
+  const p = a.play();
+  if (p?.then) p.then(() => { unlocked = true; }, () => {});
+  else unlocked = true;
+}
+export const isAudioUnlocked = () => unlocked;
+
+/** Eén keer bij de opstart: de eerste tik ergens in de app ontgrendelt het geluid (ook na herladen). */
+export function installUnlock(target = document) {
+  const once = () => {
+    unlockAudio();
+    if (unlocked) for (const e of ['pointerdown', 'touchend', 'click', 'keydown']) target.removeEventListener(e, once, true);
+  };
+  for (const e of ['pointerdown', 'touchend', 'click', 'keydown']) target.addEventListener(e, once, true);
+}
+
+export function audioBar({ label, duration = 30, src = null, autoplay = false }) {
   const root = h('div', 'audio-bar');
   const btn = h('button', 'audio-bar__btn');
   btn.type = 'button';
@@ -40,25 +93,35 @@ export function audioBar({ label, duration = 30, src = null }) {
   };
 
   if (src) {
-    const audio = new Audio();
-    audio.preload = 'metadata';
-    audio.src = src;
+    const audio = getPlayer();
+    const url = new URL(src, document.baseURI).href;
+    const mine = () => audio.src === url;
+    const ac = new AbortController();
+    const on = (type, fn) => audio.addEventListener(type, (e) => { if (mine()) fn(e); }, { signal: ac.signal });
     const update = () => {
       if (Number.isFinite(audio.duration) && audio.duration > 0) total = audio.duration;
       paint(total ? Math.min(100, (audio.currentTime / total) * 100) : 0, audio.currentTime);
     };
-    audio.addEventListener('loadedmetadata', update);
-    audio.addEventListener('timeupdate', update);
-    audio.addEventListener('play', () => setPlaying(true));
-    audio.addEventListener('pause', () => setPlaying(false));
-    audio.addEventListener('ended', () => { setPlaying(false); update(); });
-    btn.addEventListener('click', () => {
-      if (!audio.paused) { audio.pause(); return; }
+    on('loadedmetadata', update);
+    on('timeupdate', update);
+    on('play', () => setPlaying(true));
+    on('pause', () => setPlaying(false));
+    on('ended', () => { setPlaying(false); update(); });
+
+    const load = () => { if (!mine()) { audio.pause(); audio.src = url; audio.currentTime = 0; } };
+    const play = () => {
+      load();
       if (audio.ended) audio.currentTime = 0;
-      audio.play().catch(() => setPlaying(false));
-    });
-    window.addEventListener('screen:change', () => { audio.pause(); audio.removeAttribute('src'); audio.load(); }, { once: true });
+      const p = audio.play();
+      if (p?.then) p.then(() => { unlocked = true; }, () => setPlaying(false));
+      return p;
+    };
+    btn.addEventListener('click', () => { if (mine() && !audio.paused) audio.pause(); else play(); });
+    window.addEventListener('screen:change', () => { if (mine()) audio.pause(); ac.abort(); }, { once: true });
+
     paint(0, 0);
+    // Automatisch afspelen: alleen als het mag (keuze startscherm) en zodra de balk in beeld staat.
+    if (autoplay && getAutoplay()) queueMicrotask(play);
     return root;
   }
 

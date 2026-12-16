@@ -13,6 +13,8 @@
   "start.nodig": "één telefoon per groep, geluid aan",
   "start.browser": "Werkt in je browser. Je hoeft niets te installeren of in te loggen.",
   "start.toestemming": "We gebruiken je locatie alleen om te zien of je bij een punt bent. We slaan je route niet op.",
+  "start.autoplay": "Verhalen vanzelf afspelen",
+  "start.autoplay.uitleg": "Het verhaal begint als je bij een punt het verhaal opent. Houd het scherm aan.",
   "start.missingCoords": "De plekken van de punten staan er nog niet in. Je ziet dus nog geen afstand. Met “Ik ben er” kun je wel verder.",
   "start.actie": "Start de route",
   "walk.eyebrow": "Lopen · punt {n}",
