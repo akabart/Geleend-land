@@ -68,4 +68,3 @@
 - Nieuw: `js/components/timemap.js` (`timeMap({src})`), inhoud in `data/tijdkaart-punt3.json`. Een opdrachtstap kan een veld `tijdkaart` hebben; het opdrachtscherm toont de kaart dan boven de bouwsteen.
 - Punt 3: los kaartenscherm weggelaten; de kaart staat meteen bij stap 1 ("Wat gebeurde er tussen 1100 en 1400?"). Het oude bewijsstuk staat in `_bewijsstukkenUit`.
 - Vormen opnieuw natekenen: `python3 tools/tijdkaart-trace.py` (numpy + opencv; geen onderdeel van de app).
-- Verhaaltekst (alle punten): weer 14 px ruimte tussen de alinea's (op verzoek van Bart).

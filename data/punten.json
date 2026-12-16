@@ -655,43 +655,64 @@
         },
         {
           "id": "B",
-          "kort": "Bevolkingslijst",
-          "titel": "Bevolkingslijst van Schokland",
-          "type": "lijst",
-          "afbeelding": null,
-          "bijschrift": null,
-          "bron": "Bron: burgerlijke stand van Schokland. Het Flevolands Archief, archief 0709.",
+          "kort": "Geboorteakte, 1838",
+          "titel": "Geboorteakte uit Schokland, 1838",
+          "type": "akte",
+          "afbeelding": {
+            "src": "assets/bewijs/p4-geboorteakte-1838.jpg",
+            "alt": "Handgeschreven geboorteakte nr. 14 van Schokland, 13 maart 1838. Drie keer is het woord visscher geel gemarkeerd: bij de vader en bij de twee getuigen."
+          },
+          "bijschrift": "Akte nr. 14: de geboorte van Aagje Botter, 12 maart 1838.",
+          "bron": "Bron: burgerlijke stand van Schokland. Het Flevolands Archief, archief 0709, inv.nr. 28, akte 14.",
           "inhoud": [
             {
               "kop": "Wat erin staat",
-              "tekst": "Bij bijna iedereen staat als beroep:",
-              "citaat": "visscher"
+              "tekst": "Drie keer hetzelfde beroep (geel op de akte):",
+              "citaat": "visscher",
+              "lijst": [
+                "De vader, 40 jaar: van beroep visscher",
+                "De eerste getuige, 55 jaar: van beroep visscher",
+                "De tweede getuige, 28 jaar: van beroep visscher"
+              ]
             }
-          ]
+          ],
+          "_afbeeldingNaam": "p4-geboorteakte-1838.jpg"
         },
         {
           "id": "C",
           "kort": "Rapport van Ortt, 1857",
           "titel": "Rapport van waterstaatsingenieur Jacob Ortt",
           "type": "rapport",
-          "afbeelding": null,
-          "bijschrift": null,
-          "bron": "Genoemd in De Groene Amsterdammer, “Weerloos in de wind”.",
+          "afbeelding": {
+            "src": "assets/bewijs/p4-rapport-ortt.svg",
+            "alt": "Documentkaart van het rapport over Schokland door ingenieur J.R.T. Ortt, 1857. Geen scan: het origineel is nog niet teruggevonden."
+          },
+          "bijschrift": "Het rapport zelf is nog niet teruggevonden. Hieronder staat wat erover bekend is.",
+          "bron": "Bron: Eva Vriend, “Weerloos in de wind”, De Groene Amsterdammer (2024).",
           "inhoud": [
             {
               "kop": "Wat erin staat",
-              "tekst": "[ontbreekt: citaat uit het rapport van Ortt (origineel nog niet gevonden, B11)]"
+              "lijst": [
+                "Ortt is ingenieur bij de Waterstaat in Kampen en moet de zeeweringen van Schokland onderhouden.",
+                "Hij is de eerste ambtenaar die voorstelt het eiland te ontruimen.",
+                "Dat is volgens hem beter voor de eilanders zelf. En het Rijk hoeft dan geen geld meer in het versterken van de dijken te steken.",
+                "Elk gezin zou duizend gulden krijgen om te verhuizen."
+              ]
             }
-          ]
+          ],
+          "_afbeeldingNaam": "p4-rapport-ortt.svg"
         },
         {
           "id": "D",
           "kort": "Ontruimingswet, 1858",
           "titel": "Toelichting bij de ontruimingswet",
           "type": "wet",
-          "afbeelding": null,
-          "bijschrift": null,
-          "bron": "Bron: Kamerstuk Tweede Kamer 1858–1859, nr. IX (Memorie van Toelichting).",
+          "afbeelding": {
+            "src": "assets/bewijs/p4-memorie-1858.jpg",
+            "alt": "Gedrukte Memorie van Toelichting bij de wet tot ontruiming van Schokland, 1858. Geel gemarkeerd: 50 duim boven volzee, 588 zielen, de grond levert niets op, geen bestaan meer, f 8820 per jaar."
+          },
+          "bijschrift": "Eerste pagina van de Memorie van Toelichting, ondertekend door minister Van Tets. Geel: de redenen die hij noemt.",
+          "bron": "Bron: Kamerstuk Tweede Kamer 1858–1859, IX nr. 3 (Memorie van Toelichting). Staten-Generaal Digitaal.",
           "inhoud": [
             {
               "kop": "Wat minister Van Tets schrijft",
@@ -704,7 +725,8 @@
                 "De ontruiming kost f 140.000."
               ]
             }
-          ]
+          ],
+          "_afbeeldingNaam": "p4-memorie-1858.jpg"
         }
       ],
       "opdracht": {
@@ -722,7 +744,7 @@
               },
               {
                 "id": "B",
-                "tekst": "B · Bevolkingslijst"
+                "tekst": "B · Geboorteakte, 1838"
               },
               {
                 "id": "C",
