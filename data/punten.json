@@ -68,36 +68,36 @@
             "id": "1-1",
             "type": "aantikken",
             "vraag": "Waar stonden de huizen?",
-            "instructie": "Tik op de tekening waar de mensen woonden.",
+            "instructie": "Tik op de plek waar de mensen woonden.",
             "afbeelding": {
-              "src": "assets/bewijs/p1-vondstkaart.svg",
-              "alt": "Vereenvoudigde opgravingstekening met hoogtelijnen, de oude rivierloop en symbolen voor vondsten (naar Ten Anscher e.a. 2021 en de paleogeografische kaart van 3850 v.Chr.)"
+              "src": "assets/bewijs/p1-landschap.jpg",
+              "alt": "Getekend landschap rond 4000 v.Chr.: links een nat moeras met geulen, in het midden een zandduin met bomen aan het water, rechtsboven een tweede zandrug, vooraan een rivier met riet"
             },
-            "_afbeeldingNaam": "p1-vondstkaart.svg",
+            "_afbeeldingNaam": "p1-landschap.jpg",
             "zones": [
               {
                 "id": "A",
                 "label": "Plek A",
-                "x": 10,
-                "y": 30.7,
-                "w": 15.5,
-                "h": 18.7
+                "x": 4,
+                "y": 21,
+                "w": 22,
+                "h": 18
               },
               {
                 "id": "B",
                 "label": "Plek B",
-                "x": 33.2,
-                "y": 27.7,
-                "w": 31,
-                "h": 29.3
+                "x": 39,
+                "y": 30,
+                "w": 22,
+                "h": 18
               },
               {
                 "id": "C",
                 "label": "Plek C",
-                "x": 77,
-                "y": 5.3,
-                "w": 15.5,
-                "h": 18.7
+                "x": 72,
+                "y": 10,
+                "w": 22,
+                "h": 18
               }
             ],
             "n": 1,
@@ -157,18 +157,26 @@
           "tekst": "Op de hoge plek, waar de bewoningssporen liggen; de fuiken liggen in het water ernaast. De redenen: hoog en droog, en dicht bij vis en drinkwater.",
           "onthulling": {
             "id": "duin",
-            "kort": "Waar dat duin nu ligt",
-            "titel": "Waar dat duin nu ligt",
-            "type": "kaart",
+            "kort": "Wonen op het duin",
+            "titel": "Wonen op het duin",
+            "type": "tekening",
             "afbeelding": {
-              "src": "assets/bewijs/p1-kaart-3850.jpg",
-              "alt": "Paleogeografische kaart 3850 v.Chr. (RCE) met de omtrek van het eiland: rivierduin op de Zuidpunt, keileem dwars door het midden"
+              "src": "assets/bewijs/p1-nederzetting.jpg",
+              "alt": "Getekende reconstructie: hutten met rieten daken op het zandduin, mensen bij een vuur, aan de waterkant fuiken van gevlochten twijgen en een kano"
             },
-            "_afbeeldingNaam": "p1-kaart-3850.jpg",
-            "_afbeeldingAlt": "Paleogeografische kaart 3850 v.Chr. (RCE) met de omtrek van het eiland: rivierduin op de Zuidpunt, keileem dwars door het midden",
-            "bijschrift": "Alleen onder aan het eiland lag een rivierduin, langs een oude tak van de IJssel. Het duin is niet meer te zien: het ligt onder veen en klei.",
-            "bron": "Kaart: RCE, eigen bewerking.",
+            "_afbeeldingNaam": "p1-nederzetting.jpg",
+            "bijschrift": "Zo kan het er rond 4000 v.Chr. uitgezien hebben: huizen op het droge duin, fuiken en een kano in het water ernaast.",
+            "bron": "Reconstructietekening (AI-illustratie, Nano Banana). Kaart: RCE, eigen bewerking.",
             "inhoud": [
+              {
+                "kop": "Waar dat duin nu ligt",
+                "bijschrift": "Alleen onder aan het eiland lag een rivierduin, langs een oude tak van de IJssel. Het duin is niet meer te zien: het ligt onder veen en klei.",
+                "afbeelding": {
+                  "src": "assets/bewijs/p1-kaart-3850.jpg",
+                  "alt": "Paleogeografische kaart 3850 v.Chr. (RCE) met de omtrek van het eiland: rivierduin op de Zuidpunt, keileem dwars door het midden"
+                },
+                "_afbeeldingNaam": "p1-kaart-3850.jpg"
+              },
               {
                 "tekst": "Paleogeografische kaart 3850 v.Chr. (RCE) over de kadastrale minuutplans 1811–1832. Grijze lijn = omtrek van het eiland, geel = rivierduin, oranje = keileem, lichtblauw = rivier, bruin = veen."
               }
