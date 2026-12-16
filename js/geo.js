@@ -195,6 +195,6 @@ export function simulate({ lat, lng, accuracy = 5 }) {
 }
 
 export function state() {
-  const { permission, last, distance, weak, readings, firstFixMs } = s;
-  return { permission, last: last && { ...last }, distance, weak, readings, firstFixMs };
+  const { permission, last, distance, weak, readings, firstFixMs, arrived } = s;
+  return { permission, last: last && { ...last }, distance, weak, readings, firstFixMs, arrived };
 }
