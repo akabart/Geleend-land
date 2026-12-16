@@ -652,19 +652,23 @@
         },
         {
           "id": "B",
-          "kort": "Bevolkingslijst",
-          "titel": "Bevolkingslijst van Schokland",
-          "type": "lijst",
-          "afbeelding": null,
-          "bijschrift": null,
-          "bron": "Bron: burgerlijke stand van Schokland. Het Flevolands Archief, archief 0709.",
+          "kort": "Geboorteakte, 1838",
+          "titel": "Geboorteakte uit Schokland, 1838",
+          "type": "akte",
+          "afbeelding": {
+            "src": "assets/bewijs/p4-geboorteakte-1838.jpg",
+            "alt": "Handgeschreven geboorteakte nr. 14 van Schokland, 13 maart 1838: vader Floris Klasen Botter en beide getuigen zijn van beroep visscher"
+          },
+          "bijschrift": "Akte nr. 14: de geboorte van Aagje Botter, 12 maart 1838.",
+          "bron": "Bron: burgerlijke stand van Schokland. Het Flevolands Archief, archief 0709, inv.nr. 28, akte 14.",
           "inhoud": [
             {
               "kop": "Wat erin staat",
-              "tekst": "Bij bijna iedereen staat als beroep:",
+              "tekst": "De vader en allebei de getuigen hebben als beroep:",
               "citaat": "visscher"
             }
-          ]
+          ],
+          "_afbeeldingNaam": "p4-geboorteakte-1838.jpg"
         },
         {
           "id": "C",
@@ -719,7 +723,7 @@
               },
               {
                 "id": "B",
-                "tekst": "B · Bevolkingslijst"
+                "tekst": "B · Geboorteakte, 1838"
               },
               {
                 "id": "C",
