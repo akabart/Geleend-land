@@ -9,6 +9,7 @@ import { checks } from './tasks/index.js';
 import { createProgress, contentVersion, restoreScreen, INTRO_SCREENS } from './progress.js';
 import { END_ID } from './screens/flow.js';
 import { initLeader } from './leader.js';
+import { installUnlock } from './components/audio.js';
 
 const progressEl = document.getElementById('progress');
 const barEl = document.getElementById('action-bar');
@@ -275,6 +276,8 @@ async function boot() {
   else go('resume', { naar: resume });     // één tik: locatie + wake lock, dan verder
 }
 
+// Geluid: de eerste tik ontgrendelt de gedeelde speler, zodat verhalen daarna vanzelf mogen afspelen.
+installUnlock();
 boot();
 
 // Offline (fase 4.2): service worker + update-melding op een veilig moment; zie js/offline.js.

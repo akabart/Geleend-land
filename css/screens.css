@@ -58,3 +58,9 @@
 .radio { display: flex; align-items: center; gap: 12px; min-height: var(--tap); cursor: pointer; }
 .radio input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--surface-brand); }
 .text-input[readonly] { background: var(--surface-alt); }
+/* Schakelaar automatisch afspelen (startscherm) */
+.switch-row { display: flex; align-items: flex-start; gap: var(--space-2); min-height: var(--tap); padding: var(--space-2) 0; border-top: 1px solid var(--line); cursor: pointer; }
+.switch-row input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--surface-brand); }
+.switch-row__text { display: flex; flex-direction: column; gap: 4px; }
+.switch-row__label { font-weight: 500; }
+.switch-row .small { margin: 0; }

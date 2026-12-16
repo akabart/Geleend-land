@@ -146,6 +146,12 @@
         "antwoord": {
           "label": "Antwoord",
           "titel": "Hoog en droog, aan het water",
+          "audio": {
+            "label": "Luister naar de uitleg",
+            "bestand": null,
+            "duur": null,
+            "_bestandStraks": "assets/audio/uitleg-1.mp3"
+          },
           "tekst": "Op de hoge plek, waar de bewoningssporen liggen; de fuiken liggen in het water ernaast. De redenen: hoog en droog, en dicht bij vis en drinkwater.",
           "onthulling": {
             "id": "duin",
@@ -335,6 +341,12 @@
         "antwoord": {
           "label": "Antwoord",
           "titel": "Geen ramp, maar langzaam te nat",
+          "audio": {
+            "label": "Luister naar de uitleg",
+            "bestand": null,
+            "duur": null,
+            "_bestandStraks": "assets/audio/uitleg-2.mp3"
+          },
           "tekst": "Zand is droog land, veen is moeras, klei is zee. Dus B: geen ramp, maar een landschap dat over vele generaties natter werd.",
           "onthulling": {
             "id": "slootprofiel",
@@ -513,6 +525,12 @@
         "antwoord": {
           "label": "Antwoord",
           "titel": "Ze hielpen zelf mee",
+          "audio": {
+            "label": "Luister naar de uitleg",
+            "bestand": null,
+            "duur": null,
+            "_bestandStraks": "assets/audio/uitleg-3.mp3"
+          },
           "tekst": "Het veen is gezakt en het water is gestegen. De bewoners groeven sloten om het veen droog te krijgen, en droog veen klinkt in. Herhaalde stormen sloegen daarna het lage land weg. Dijken en terpen waren hun verdediging, niet de oorzaak.",
           "onthulling": {
             "id": "terpen-dijken",
@@ -772,6 +790,12 @@
         "antwoord": {
           "label": "Antwoord: D",
           "titel": "Een opeenstapeling",
+          "audio": {
+            "label": "Luister naar de uitleg",
+            "bestand": null,
+            "duur": null,
+            "_bestandStraks": "assets/audio/uitleg-4.mp3"
+          },
           "tekst": "De storm van 1825 was een zware klap, maar daarna bleven de Schokkers nog 34 jaar. Het bestaan werd langzaam onmogelijk, en de regering vond het goedkoper als de bewoners vertrokken.",
           "onthulling": {
             "id": "besluit-1859",
@@ -978,6 +1002,12 @@
         "antwoord": {
           "label": "Antwoord",
           "titel": "Dat werk stopt nooit",
+          "audio": {
+            "label": "Luister naar de uitleg",
+            "bestand": null,
+            "duur": null,
+            "_bestandStraks": "assets/audio/uitleg-5.mp3"
+          },
           "tekst": "Sloot, stuw of gemaal, en de dijk. Bij de kaart: het land wordt natter, en bij zware regen loopt het eerder onder. Rond Schokland wordt juist water bijgepompt, zodat het veen niet uitdroogt; in de rest van de polder wordt het weggepompt.",
           "onthulling": {
             "id": "bodemdaling",
@@ -1165,6 +1195,12 @@
         "antwoord": {
           "label": "Antwoord: A",
           "titel": "We weten de oorzaak, en we kunnen nog kiezen",
+          "audio": {
+            "label": "Luister naar de uitleg",
+            "bestand": null,
+            "duur": null,
+            "_bestandStraks": "assets/audio/uitleg-eind.mp3"
+          },
           "tekst": "Steeds opnieuw moesten mensen hier weg door het water. Op het eind hadden zij geen keuze meer. Wij nog wel.",
           "onthulling": null,
           "brug": "Wat laat jij achter voor wie na ons komt?"
