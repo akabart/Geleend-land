@@ -1,12 +1,25 @@
 import { t } from '../strings.js';
-import { roundDistance } from '../geo.js';
+import { roundDistance, haversine } from '../geo.js';
+import { startPoint } from './flow.js';
 import { isDebug } from '../config.js';
 import { el, heading, notice, secondaryButton } from './dom.js';
 import * as compass from '../compass.js';
 
 const NEAR_M = 10;   // dichterbij dan dit draait de pijl wild (GPS-ruis): dan geen pijl
+const MAX_BEFORE_ARRIVAL = 0.95;   // knop is pas helemaal vol als de geofence het punt opent
 
-export function render({ route, geo, app, go }) {
+// Hoe vol de "Ik ben er"-knop is: 0 bij het begin van het stuk, bijna vol aan de rand van de straal.
+// `start` = lengte van het stuk (vorig punt → dit punt), of de eerste gemeten afstand als die groter is.
+export function fillFraction(meters, start, straal) {
+  if (!Number.isFinite(meters) || !Number.isFinite(start)) return 0;
+  const r = Number.isFinite(straal) ? straal : 0;
+  const span = start - r;
+  if (span <= 0) return MAX_BEFORE_ARRIVAL;
+  return Math.max(0, Math.min(MAX_BEFORE_ARRIVAL, (start - meters) / span));
+}
+
+export function render(ctx) {
+  const { route, geo, app, go } = ctx;
   const ac = new AbortController();
   const { signal } = ac;
   const index = app.getTarget();
@@ -78,12 +91,38 @@ export function render({ route, geo, app, go }) {
   window.addEventListener('geo:permission', (e) => {
     if (e.detail.state === 'denied' && !app.permissionDenied()) { app.acknowledgeDenied(); go('denied'); }
   }, { signal });
-  window.addEventListener('geo:arrived', () => {
-    navigator.vibrate?.(200);
-    go('arrived');
-  }, { signal });
+  // "Ik ben er" loopt vol naarmate je dichterbij komt. Opent de geofence het punt, dan is de knop vol
+  // en wordt hij "Begin de opdracht". Tik je eerder zelf op "Ik ben er", dan begin je meteen.
+  let start = null;
+  if (hasCoords) {
+    const prev = index > 0 ? route.punten[index - 1] : null;
+    if (prev && prev.lat != null && prev.lng != null) start = haversine(prev, punt);
+  }
+  const fill = (meters) => {
+    if (!hasCoords || meters == null) return;
+    if (start == null || meters > start) start = meters;
+    app.setActionFill(fillFraction(meters, start, punt.straal));
+  };
+  const showArrived = () => {
+    app.setAction(t('walk.beginOpdracht'), () => startPoint(ctx));
+    app.setActionFill(1);
+    if (hasCoords) dist.textContent = t('arrived.title');
+  };
 
-  app.setAction(t('walk.ikBenEr'), () => geo.arriveManually());
+  if (geo.state().arrived) {
+    showArrived();
+  } else {
+    app.setAction(t('walk.ikBenEr'), () => geo.arriveManually());
+    fill(geo.state().distance);
+    window.addEventListener('geo:distance', (e) => {
+      if (e.detail.pointId === punt.id) fill(e.detail.meters);
+    }, { signal });
+  }
+  window.addEventListener('geo:arrived', (e) => {
+    if (e.detail.mode === 'manual') { startPoint(ctx); return; }
+    navigator.vibrate?.(200);
+    showArrived();
+  }, { signal });
   return root;
 }
 

@@ -33,10 +33,24 @@ export function setProgress(n, total) {
 }
 
 export function setAction(label, onClick) {
+  setActionFill(null);
   if (label == null) { barEl.hidden = true; onAction = null; return; }
   barEl.hidden = false;
   labelEl.textContent = label;
   onAction = onClick || null;
+}
+
+// Vulling van de primaire knop (0..1) als voortgangsbalk, bv. "Ik ben er" loopt vol naarmate je dichterbij komt.
+// null haalt de vulling weg. setAction() zet hem steeds terug op null.
+export function setActionFill(fraction) {
+  if (fraction == null || !Number.isFinite(fraction)) {
+    actionEl.classList.remove('btn-primary--fill');
+    actionEl.style.removeProperty('--fill');
+    return;
+  }
+  const f = Math.max(0, Math.min(1, fraction));
+  actionEl.classList.add('btn-primary--fill');
+  actionEl.style.setProperty('--fill', `${(f * 100).toFixed(1)}%`);
 }
 
 // Totaalscore links in de actiebalk ("30 punten"); null verbergt. Zichtbaar zolang de actiebalk dat is.
@@ -132,7 +146,7 @@ export function resetProgress() {
 }
 
 const app = {
-  setProgress, setAction, setScore, showScreen, getTarget, nextTarget, resetRoute, isLastTarget,
+  setProgress, setAction, setActionFill, setScore, showScreen, getTarget, nextTarget, resetRoute, isLastTarget,
   keepAwake, startWalking, wake, acknowledgeDenied, permissionDenied,
   getGroup, setGroup, resetProgress,
 };
